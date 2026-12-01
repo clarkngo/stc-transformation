@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Jin's Feedback vs AI 410</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --slate-light: #94a3b8;
+      --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.08);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --green: #16a34a; --green-dim: #f0fdf4;
+      --blue: #1d4ed8; --blue-dim: #eff6ff;
+      --violet: #7c3aed; --violet-dim: #f5f3ff;
+      --amber: #d97706; --amber-dim: #fffbeb;
+      --red: #dc2626; --red-dim: #fef2f2;
+      --teal: #0d9488; --teal-dim: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 900px; margin: 0 auto; padding: 28px 16px 100px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-left: 5px solid var(--teal); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .doc-header h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+    .tldr { background: var(--teal-dim); border: 1px solid rgba(13,148,136,0.25); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 28px; }
+    .tldr h2 { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
+    .tldr ul { margin: 0; padding-left: 20px; }
+    .tldr li { margin-bottom: 6px; }
+    .section { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden; }
+    .section-header { display: flex; align-items: center; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid var(--border); }
+    .section-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .section-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.82rem; color: var(--slate); margin-top: 2px; }
+    .section-body { padding: 18px 24px; }
+    .section-body p { margin: 0 0 10px; }
+    .icon-teal { background: var(--teal-dim); } .icon-violet { background: var(--violet-dim); }
+    .icon-amber { background: var(--amber-dim); } .icon-green { background: var(--green-dim); } .icon-blue { background: var(--blue-dim); } .icon-red { background: var(--red-dim); }
+    .callout { border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin: 14px 0 0; }
+    .callout.blue { background: var(--blue-dim); border-left: 4px solid var(--blue); }
+    .callout.amber { background: var(--amber-dim); border-left: 4px solid var(--amber); }
+    .callout.violet { background: var(--violet-dim); border-left: 4px solid var(--violet); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    ul.tight { margin: 0 0 10px; padding-left: 20px; }
+    ul.tight li { margin-bottom: 4px; }
+    h3 { font-size: 0.95rem; margin: 18px 0 6px; }
+    h3:first-child { margin-top: 0; }
+    .fit { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; padding: 1px 8px; white-space: nowrap; }
+    .fit.ok { background: #dcfce7; color: #15803d; }
+    .fit.gap { background: var(--red-dim); color: #b91c1c; border: 1px solid rgba(220,38,38,0.25); }
+    .fit.part { background: var(--amber-dim); color: #b45309; border: 1px solid rgba(217,119,6,0.3); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    .pane { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .pane .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+    .pane p:last-child, .pane ul:last-child { margin-bottom: 0; }
+    .take { border-left: 4px solid var(--teal); background: var(--teal-dim); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin-bottom: 14px; }
+    .take .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .take p:last-child { margin-bottom: 0; }
+    fieldset.choice { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px 12px; margin: 0; }
+    fieldset.choice legend { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); padding: 0 6px; }
+    .opt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 4px; font-size: 0.9rem; border-radius: 6px; cursor: pointer; }
+    .opt:hover { background: var(--bg); }
+    .opt input { margin-top: 5px; flex-shrink: 0; }
+    .rec { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); background: var(--teal-dim); border: 1px solid rgba(13,148,136,0.3); border-radius: 20px; padding: 0 7px; margin-left: 4px; white-space: nowrap; }
+    textarea { width: 100%; min-height: 54px; margin-top: 8px; font: inherit; font-size: 0.88rem; padding: 8px 10px; border: 1px solid rgba(15,23,42,0.15); border-radius: 6px; resize: vertical; background: #fff; color: var(--ink); }
+    textarea:focus, .opt input:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .summary-box { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; max-height: 360px; overflow: auto; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    button { font: inherit; font-size: 0.85rem; font-weight: 600; border-radius: 8px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink); }
+    button.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .status { font-size: 0.8rem; color: var(--slate); align-self: center; }
+    code { font-size: 0.85em; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 640px) { .doc-header { padding: 22px 18px; } .section-body { padding: 16px; } .two-col { grid-template-columns: 1fr; } td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav-row"><a href="index.html">← STC Docs Hub</a><span>·</span><a href="bsai-hub.html">BSAI Hub</a><span>·</span><a href="teaching-framework-hub.html">Teaching Framework Hub</a><span>·</span><a href="ai410-revamp-plan.html">AI 410 revamp plan</a></nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Staff meeting prep · AI 410 · Input needed from Clark</div>
+    <h1>Jin's Course-Activity Feedback, Read Against AI 410</h1>
+    <p class="subtitle">Jin Chang (teaching at CityU since 2018–19) sent Sam Chung seven thoughts on consolidating course activities. Sam forwarded them to Brian to share with the team, noting that they match what the STC team discussed except on MP and TP. This page sets each point next to what AI 410 does today, gives a take on each, and collects your position before the STC staff meeting.</p>
+    <div class="meta-row">
+      <span class="meta-chip">📅 Dec 1, 2026</span>
+      <span class="meta-chip">✉️ Jin → Sam → Brian</span>
+      <span class="meta-chip">7 points · 4 aligned · 3 to discuss</span>
+      <span class="meta-chip">🔒 No changes to AI 410 yet</span>
+    </div>
+  </header>
+
+  <div class="callout blue" style="margin: 0 0 14px;"><strong>BSAI reminder:</strong> the standing rules for AI 410 / 420 / 430 / 440 are in the <a href="bsai-course-design-constraints.html">course design constraints</a>. None of Jin's points breaks a rule. Two would change AI 410's grading (bringing MP back, merging CD into KC), and AI 410 is the structural reference for 420–440 (rule 4), so any change would carry over to all four courses.</div>
+  <div class="callout amber" style="margin: 0 0 28px;"><strong>Scope:</strong> discussion only. Nothing here has been applied to the AI 410 syllabus, rubrics or Lesson Lab, and nothing will be until after the meeting and your decision.</div>
+
+  <div class="tldr">
+    <h2>In short</h2>
+    <ul>
+      <li><strong>AI 410 already moved in Jin's direction.</strong> The Nov 17 revamp folded the Application Challenge into the HOS (now the AI Challenge, AIC) and the MP into each AIC's Post Mortem. It also added an individual Interview, which answers Jin's "own understanding, not AI" concern more directly than anything else in the course.</li>
+      <li><strong>Aligned (4):</strong> HOS, PE, KC and Virtual Office. For these, AI 410 is a worked example to show the team, not something to change.</li>
+      <li><strong>MP:</strong> Jin says keep it, while the team and AI 410 dropped it. Jin's strongest argument is timing, not content: a Wednesday deadline gets students into the module early. In AI 410, <em>Concept Debate Stage 1 (due Tuesday)</em> already does that job.</li>
+      <li><strong>CD, the real tension:</strong> Jin would merge CD into KC, and by Sam's note the team agrees. AI 410 went the other way in November (weekly CD, 10%). If CD goes <em>and</em> MP stays gone, AI 410 has no early-week deadline left. Decide MP and CD together.</li>
+      <li><strong>TP:</strong> Jin would merge Weeks 3 and 7 into one Week 5 milestone. The team disagrees, and so would I. In AI 410, Week 3 is a proposal plus a running v0.3, not a team-formation check. Jin's team-confirmation idea is still worth borrowing for Week 1.</li>
+    </ul>
+  </div>
+
+  <section class="section" id="scorecard">
+    <div class="section-header"><div class="section-icon icon-violet">🧭</div><div><h2>Scorecard</h2><div class="section-sub">Jin's suggestion, the STC team's view (from Sam's note), and AI 410 as of Dec 1</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Activity</th><th>Jin</th><th>STC team</th><th>AI 410 today</th><th>Fit</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#mp">MP</a></td><td>Keep; the most valuable activity</td><td>Disagrees</td><td>Removed Nov 17. "Still unclear" moved to the Post Mortem (4×, end of each AIC, no AI, graded in Understand), and the instructor answers the top clusters at the start of the next module.</td><td><span class="fit part">Team ✓ · Jin ✗</span></td></tr>
+          <tr><td><a href="#cd">CD</a></td><td>Merge into KC; easy to do with AI</td><td>Agrees (implied)</td><td>Weekly CD01–10, 10%, Participation 60 / Writing 40. Stages due Tue / Thu / Sat. AI rule: "think, don't write."</td><td><span class="fit gap">Both ✗</span></td></tr>
+          <tr><td><a href="#hos">HOS</a></td><td>Keep if scope is managed (or fold into PE)</td><td>Agrees</td><td>Kept as the AI Challenge: 4 × two weeks, Part A Build + Part B Apply, 40%</td><td><span class="fit ok">Aligned</span></td></tr>
+          <tr><td><a href="#pe">PE</a></td><td>Critical; redesign so it shows students' own effort</td><td>Agrees</td><td>No separate PE. AIC Part B is the equivalent, backed by Understand, the Post Mortem and the Interview.</td><td><span class="fit ok">Aligned (intent)</span></td></tr>
+          <tr><td><a href="#tp">TP</a></td><td>Merge Weeks 3 + 7 into Week 5; confirm teams by email</td><td>Disagrees</td><td>Week 3: v0.3 + Proposal (20). Week 7: v0.7 + Progress (60). Week 10: 120. Interview: 200.</td><td><span class="fit part">Team ✓ · Jin ✗</span></td></tr>
+          <tr><td><a href="#kc">KC</a></td><td>Keep; accept the limits of multiple choice</td><td>Agrees</td><td>Weekly KC01–10, 10%, best attempt counts, questions grounded in the build</td><td><span class="fit ok">Aligned</span></td></tr>
+          <tr><td><a href="#vo">Virtual Office</a></td><td>Low turnout; use the time better</td><td>Agrees</td><td>Not graded. Lessons say "bring it to office hours."</td><td><span class="fit ok">Aligned</span></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px; font-size:0.86rem; color:var(--slate)">"STC team" is read from Sam's note: Jin's view "aligns with what our STC team discussed, with two exceptions: MP and TP." So the team presumably agrees with the other five, CD → KC included. Worth confirming at the meeting.</p>
+    </div>
+  </section>
+
+  <section class="section" id="load">
+    <div class="section-header"><div class="section-icon icon-blue">⚖️</div><div><h2>What a student hands in, per two-week module</h2><div class="section-sub">Jin's underlying concern is the number of activities</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Item</th><th>AI 410 today</th><th>If MP came back weekly</th><th>If CD merged into KC</th></tr></thead>
+        <tbody>
+          <tr><td>AI Challenge (with Post Mortem)</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>Concept Debate (3 stages each)</td><td>2</td><td>2</td><td>0</td></tr>
+          <tr><td>Knowledge Check</td><td>2</td><td>2</td><td>2 (longer)</td></tr>
+          <tr><td>Muddiest Point</td><td>0</td><td>2</td><td>0</td></tr>
+          <tr><td>Term Project</td><td colspan="3">Due in Weeks 3, 7 and 10, plus the Interview in Week 9 or 10</td></tr>
+          <tr><td>Earliest deadline in a week</td><td>Tue (CD Stage 1)</td><td>Tue</td><td><strong>Sun (KC)</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px">AI 410 already sits at about 2.5 graded items a week. Bringing MP back adds one a week. Merging CD into KC removes one, but it also removes the only deadline early in the week.</p>
+    </div>
+  </section>
+
+  <!-- ===== MP ===== -->
+  <section class="section" id="mp">
+    <div class="section-header"><div class="section-icon icon-amber">❓</div><div><h2>1 · Muddiest Point</h2><div class="section-sub">Jin: keep it · Team: drop it · AI 410: dropped, moved into the Post Mortem</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><ul class="tight"><li>A Wednesday deadline gets students into the module early and previewing the content.</li><li>It gives the instructor a weekly learning pulse.</li><li>A unique question each week opens a one-on-one exchange.</li><li>It feeds an FAQ or an instructor summary to the class.</li></ul></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>The Post Mortem in NOTES.md (~150 words, no AI) asks what's still unclear, what you'd do next time, and what carries into the TP. It is graded inside Understand. The instructor answers the top "still unclear" clusters at the start of Weeks 3/5/7/9. That covers Jin's points 3–5, but only 4 times a term, at the <em>end</em> of each module.</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div>
+        <p>Jin is right about timing, and the Post Mortem is a retrospective, not a pulse. It reports confusion after the module is graded, too late to help with that module. But AI 410 already has an early-week deadline: CD Stage 1 is due Tuesday. So the "start early" benefit isn't lost unless CD goes too (see <a href="#cd">CD</a>). Bringing back a weekly graded MP adds a written item each week that is easy to produce with AI, and it means 10 posts per student to read and answer.</p>
+        <p>The question is testable. The course already collects AIC commit times and runs an anonymous survey after each module, so the first offering will show whether students start late without an MP. I'd say that at the meeting rather than argue it in the abstract.</p>
+      </div>
+      <fieldset class="choice" data-q="mp"><legend>Your position on MP</legend>
+        <label class="opt"><input type="radio" name="mp" value="A"><span>Keep AI 410 as it is (Post Mortem only). Use commit times and the module surveys in the first offering to check Jin's "start early" concern.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="mp" value="B"><span>Add an early-week pulse with no new grade item: one "muddiest point so far" line in CD Stage 1 (Tuesday).</span></label>
+        <label class="opt"><input type="radio" name="mp" value="C"><span>Bring back a graded weekly MP, as Jin suggests. This needs a re-weighting, about 5% taken from another category.</span></label>
+        <textarea data-note="mp" placeholder="Notes for the meeting (optional)" aria-label="Notes on MP"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== CD ===== -->
+  <section class="section" id="cd">
+    <div class="section-header"><div class="section-icon icon-red">💬</div><div><h2>2 · Concept Debate</h2><div class="section-sub">Jin: merge into KC · Team: agrees (implied) · AI 410: weekly, 10%</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>Fold CD into KC, partly because it is easy to complete with AI tools.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>Since Nov 17, CD runs weekly (CD01–10, 10 pts each, up from 5%). Stage 1 (take a side) is due Tue, Stage 2 (argue the opposite) Thu, Stage 3 Sat. Graded Participation 60 / Writing 40. CO map: Debate A → CO1, Debate B and Integration → CO3. AI rule: "think, don't write," disclosed in the post.</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div>
+        <p>Jin's AI concern is the fairest criticism of the course as it stands. A discussion post written at home is the easiest artifact in AI 410 to generate, and the AI rule relies on honor and disclosure. But multiple choice can't assess what CD is there for: taking a position, arguing the other side, and answering a peer. Merging into KC would also leave CO1 with theory KCs and the Interview only, and would remove the Tuesday deadline that partly replaced MP.</p>
+        <p>The middle option keeps the activity and cuts the load: one debate per module instead of two (CD01–05 at 20 pts, still 10%). Dropping Debate B means the CD rows of the CO map (Debate A → CO1, Debate B → CO3) need a small re-map. The Interview already checks reasoning out loud, so a lighter CD loses less than it would have before November.</p>
+      </div>
+      <fieldset class="choice" data-q="cd"><legend>Your position on CD</legend>
+        <label class="opt"><input type="radio" name="cd" value="A"><span>Keep weekly CD as it is, and defend it at the meeting.</span></label>
+        <label class="opt"><input type="radio" name="cd" value="B"><span>Keep CD but halve it: one debate per module, same 10%. This meets the team on load without losing the activity.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="cd" value="C"><span>Merge CD into KC, as Jin and the team suggest. KC becomes 20%, CO1/CO3 are re-mapped, and the debate pages, AI Use Guide and Brightspace discussions all change across 410–440.</span></label>
+        <textarea data-note="cd" placeholder="Notes for the meeting (optional)" aria-label="Notes on CD"></textarea>
+      </fieldset>
+      <div class="callout violet"><strong>Decide MP and CD together.</strong> A + A keeps the Tuesday hook. C on CD with A on MP leaves no deadline before Sunday, which is the outcome Jin's MP argument warns against. If the team wins on CD, B on MP (a pulse line somewhere early in the week) becomes more important.</div>
+    </div>
+  </section>
+
+  <!-- ===== HOS ===== -->
+  <section class="section" id="hos">
+    <div class="section-header"><div class="section-icon icon-green">🛠️</div><div><h2>3 · Hands-On Skills</h2><div class="section-sub">Jin: keep if scope is managed · Team: agrees · AI 410: the AI Challenge</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>Students value the hands-on work. Keep it if scope and length are kept in check, or consolidate it into PE.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>The HOS became the AI Challenge: Part A Build (5 × 12%) and Part B Apply (4/8/12/16%) on one rubric, two weeks each, 40%. The Application Challenge was folded in: the same consolidation Jin is proposing, done in the other direction.</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div><p>Aligned. Jin's condition, scope, is the live risk: the AIC is now the largest single piece of work in the course, with the build, the challenge and the Post Mortem in two weeks. The module surveys (Weeks 3/5/7/9) are where to watch time on task. Worth telling the team that AI 410 made this merge on purpose and will report the survey results after the first term.</p></div>
+      <fieldset class="choice" data-q="hos"><legend>Your position on HOS</legend>
+        <label class="opt"><input type="radio" name="hos" value="A"><span>Agree with Jin. Present the AIC as AI 410's consolidated HOS, and commit to reporting time on task from the module surveys.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="hos" value="B"><span>Agree, and also set a target hours budget per AIC to check against in the first offering.</span></label>
+        <textarea data-note="hos" placeholder="Notes for the meeting (optional)" aria-label="Notes on HOS"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== PE ===== -->
+  <section class="section" id="pe">
+    <div class="section-header"><div class="section-icon icon-blue">⌨️</div><div><h2>4 · Programming Exercise</h2><div class="section-sub">Jin: critical, redesign for students' own effort · Team: agrees · AI 410: no PE, but the same goal</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>PE matters, but it should make students show their own understanding and effort rather than lean on AI tools.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>AI 410 doesn't try to stop AI in the build. It checks understanding around it:</p><ul class="tight"><li><strong>Understand</strong> criterion: a hand-written change, explained in the student's own words</li><li><strong>Post Mortem</strong>: no AI</li><li><strong>KC</strong>: 8 minutes, honor pledge, questions only answerable after the build (logs, code)</li><li><strong>Interview</strong>: 15 minutes, individual, 200 pts</li></ul></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div><p>This is the point where AI 410 has the most to offer the team. "Let them use AI to build, then check they can explain, change and defend it" is a pattern any PE redesign can reuse. The Interview is the strongest part of it, and its main cost is instructor time (see <a href="#vo">Virtual Office</a>).</p></div>
+      <fieldset class="choice" data-q="pe"><legend>Your position on PE</legend>
+        <label class="opt"><input type="radio" name="pe" value="A"><span>Agree. Offer AI 410's layered checks (Understand, Post Mortem, KC, Interview) as a model for the PE redesign.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="pe" value="B"><span>Agree, but don't raise AI 410 as a model yet. Wait until it has run once.</span></label>
+        <textarea data-note="pe" placeholder="Notes for the meeting (optional)" aria-label="Notes on PE"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== TP ===== -->
+  <section class="section" id="tp">
+    <div class="section-header"><div class="section-icon icon-amber">👥</div><div><h2>5 · Term Project (Jin: "Team Project")</h2><div class="section-sub">Jin: merge Weeks 3 + 7 into Week 5 · Team: disagrees · AI 410: three phases plus the Interview</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>The first submission mainly checks that teams have formed and can communicate. Replace it with a team-confirmation email (or an individual confirmation for solo students), and merge the first two submissions into one Week 5 milestone.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>Week 3: System v0.3 (10) + Proposal (10), CO5 and CO1. Week 7: v0.7 (30) + Progress Report (30). Week 10: v1.0 (40), Final Report (50), Presentation (20), Demo (10). Plus the individual Interview (200) in Week 9 or 10. TP = 40%.</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div><p>I'd side with the team. In AI 410, Week 3 isn't a team-formation check: it asks for a scoped proposal and a running skeleton, which is how stalled teams get caught while there is still time. A single Week 5 milestone means five weeks with no project feedback and only one checkpoint before the end. That also weakens the early evidence of who is contributing, which the Interview relies on. Jin's idea is still good, just earlier: a Week 1 team confirmation, ungraded, so team problems show up in Week 1 instead of Week 3.</p></div>
+      <fieldset class="choice" data-q="tp"><legend>Your position on TP</legend>
+        <label class="opt"><input type="radio" name="tp" value="A"><span>Keep the three phases as they are.</span></label>
+        <label class="opt"><input type="radio" name="tp" value="B"><span>Keep the three phases, and borrow Jin's idea as an ungraded Week 1 team confirmation (later, not now).<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="tp" value="C"><span>Adopt Jin's Week 5 merge. Points and the CO map for the Proposal, v0.3 and v0.7 need redoing.</span></label>
+        <textarea data-note="tp" placeholder="Notes for the meeting (optional)" aria-label="Notes on TP"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== KC ===== -->
+  <section class="section" id="kc">
+    <div class="section-header"><div class="section-icon icon-green">✅</div><div><h2>6 · Knowledge Check</h2><div class="section-sub">Jin: keep, with the trade-off acknowledged · Team: agrees · AI 410: weekly, 10%</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>Keep KCs. Multiple choice is limited but scales to large classes.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>KC01–10: theory in Week 1 of a module, skill in Week 2. 5 questions × 2 pts, 8 minutes, unlimited attempts, best attempt counts, hint-only feedback. Questions refer to the student's own build (logs, starter code).</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div><p>Aligned. AI 410 handles the multiple-choice limit in two ways: questions that only make sense after doing the build, and the Interview, which covers what multiple choice can't. One open item to be ready for: Scott asked in November whether unlimited attempts are a pilot or policy, and what data will evaluate it. That question is still unanswered.</p></div>
+      <fieldset class="choice" data-q="kc"><legend>Your position on KC</legend>
+        <label class="opt"><input type="radio" name="kc" value="A"><span>Agree. No change; mention build-grounded questions and the Interview as AI 410's answer to the MC trade-off.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="kc" value="B"><span>Agree, and also use the meeting to settle Scott's pilot-or-policy question on unlimited attempts.</span></label>
+        <textarea data-note="kc" placeholder="Notes for the meeting (optional)" aria-label="Notes on KC"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ===== VO ===== -->
+  <section class="section" id="vo">
+    <div class="section-header"><div class="section-icon icon-teal">🕘</div><div><h2>7 · Virtual Office</h2><div class="section-sub">Jin: little turnout, use the time better · Team: agrees · AI 410: "office hours," ungraded</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Jin's case</div><p>Very few students attend, so the instructor's time could be spent better.</p></div>
+        <div class="pane"><div class="lbl">AI 410 today</div><p>Each module's Post Mortem note tells students to bring anything not covered "to office hours." Separately, the Interview needs a 20-minute slot per student in Weeks 9–10. At 30 students that is about 10 hours.</p></div>
+      </div>
+      <div class="take"><div class="lbl">My take</div><p>Agree, and AI 410 gives the freed time a clear use. Retire the standing weekly session in favor of by-appointment help, and spend the hours on the things students actually use: the Post Mortem replies at the start of each module and the Interview slots. That turns a cost of the Interview into a trade the team already supports.</p></div>
+      <fieldset class="choice" data-q="vo"><legend>Your position on Virtual Office</legend>
+        <label class="opt"><input type="radio" name="vo" value="A"><span>Agree. Replace the standing VO with by-appointment help, and move the hours to Post Mortem replies and Interview slots. "Office hours" wording to be updated later.<span class="rec">Recommended</span></span></label>
+        <label class="opt"><input type="radio" name="vo" value="B"><span>Keep a standing VO in AI 410 anyway.</span></label>
+        <textarea data-note="vo" placeholder="Notes for the meeting (optional)" aria-label="Notes on Virtual Office"></textarea>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="section" id="talking-points">
+    <div class="section-header"><div class="section-icon icon-violet">🎤</div><div><h2>If you have one minute at the meeting</h2><div class="section-sub">A suggested framing, assuming the recommended options</div></div></div>
+    <div class="section-body">
+      <ul class="tight">
+        <li>AI 410 already made the consolidation Jin describes: the Application Challenge merged into the HOS, and the MP merged into a Post Mortem.</li>
+        <li>On "own effort, not AI," AI 410 lets students build with AI and then checks they can explain it: the Understand criterion, a Post Mortem with no AI, build-grounded KCs, and a 15-minute individual Interview.</li>
+        <li>MP and CD should be decided together, because one of them has to keep an early-week deadline. I'd keep CD but halve it.</li>
+        <li>Keep the three TP checkpoints. Take Jin's team-confirmation idea and move it to Week 1.</li>
+        <li>Swap the low-turnout Virtual Office for Interview slots.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="my-input">
+    <div class="section-header"><div class="section-icon icon-teal">📝</div><div><h2>Your positions</h2><div class="section-sub">Filled from your choices above. Saved in this browser only; copy it into the meeting notes or an email.</div></div></div>
+    <div class="section-body">
+      <div class="btn-row">
+        <button type="button" class="primary" id="copyBtn">Copy summary</button>
+        <button type="button" id="recBtn">Fill in the recommendations</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="summary-box" id="summary" tabindex="0" aria-label="Summary of your positions"></div>
+    </div>
+  </section>
+
+  <p style="font-size:0.82rem;color:var(--slate)">Related: <a href="ai410-revamp-plan.html">AI 410 revamp plan</a> · <a href="ai410-syllabus-v3-review.html">Syllabus v3 review</a> · <a href="ai410-faculty-interview.html">Term Project Interview</a> · <a href="courses/AI-410.html">AI 410 course page</a> · <a href="https://cityuseattle.github.io/ai410/">AI 410 Lesson Lab</a></p>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ai410-jin-feedback-v1';
+  var topics = [
+    ['mp', 'Muddiest Point'], ['cd', 'Concept Debate'], ['hos', 'Hands-On Skills / AIC'],
+    ['pe', 'Programming Exercise'], ['tp', 'Term Project'], ['kc', 'Knowledge Check'], ['vo', 'Virtual Office']
+  ];
+  var REC = { mp: 'A', cd: 'B', hos: 'A', pe: 'A', tp: 'B', kc: 'A', vo: 'A' };
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function optText(q, v) {
+    var inp = document.querySelector('input[name="' + q + '"][value="' + v + '"]');
+    if (!inp) return '';
+    var span = inp.parentNode.querySelector('span').cloneNode(true);
+    var r = span.querySelector('.rec'); if (r) r.remove();
+    return span.textContent.trim();
+  }
+  function render() {
+    var lines = ['AI 410 vs Jin\'s feedback: my positions (Clark)', ''];
+    topics.forEach(function (t) {
+      var s = state[t[0]] || {};
+      lines.push(t[1] + ': ' + (s.choice ? s.choice + '. ' + optText(t[0], s.choice) : '(not decided)'));
+      if (s.note) lines.push('  Note: ' + s.note);
+    });
+    document.getElementById('summary').textContent = lines.join('\n');
+  }
+  function apply() {
+    topics.forEach(function (t) {
+      var s = state[t[0]] || {};
+      document.querySelectorAll('input[name="' + t[0] + '"]').forEach(function (i) { i.checked = (i.value === s.choice); });
+      var ta = document.querySelector('textarea[data-note="' + t[0] + '"]'); if (ta) ta.value = s.note || '';
+    });
+    render();
+  }
+  document.querySelectorAll('fieldset.choice input[type=radio]').forEach(function (i) {
+    i.addEventListener('change', function () { (state[i.name] = state[i.name] || {}).choice = i.value; save(); render(); });
+  });
+  document.querySelectorAll('textarea[data-note]').forEach(function (ta) {
+    ta.addEventListener('input', function () { var q = ta.getAttribute('data-note'); (state[q] = state[q] || {}).note = ta.value; save(); render(); });
+  });
+  var status = document.getElementById('status');
+  function flash(m) { status.textContent = m; setTimeout(function () { status.textContent = ''; }, 2500); }
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var txt = document.getElementById('summary').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { flash('Copied.'); }, function () { flash('Copy failed; select the text instead.'); });
+    else flash('Select the text and copy it.');
+  });
+  document.getElementById('recBtn').addEventListener('click', function () {
+    Object.keys(REC).forEach(function (q) { (state[q] = state[q] || {}).choice = REC[q]; });
+    save(); apply(); flash('Recommendations filled in. Change any you disagree with.');
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () { state = {}; save(); apply(); flash('Cleared.'); });
+  apply();
+})();
+</script>
+</body>
+</html>

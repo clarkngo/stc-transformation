@@ -20,4 +20,4 @@ plus a portfolio template. Each HOS folder is a complete, standalone snapshot: c
 3. HOS 2–4 build `data/harbor.db` automatically the first time a tool needs it. `python data/seed_db.py` rebuilds it from scratch any time.
 4. Read that HOS's guide before you start. It says exactly what to build and submit.
 
-Everything here runs on free tiers with no credit card: the Gemini API free tier, Wikipedia, Open-Meteo, local SQLite and Chroma, and Langfuse's free cloud plan.
+Everything here runs on free tiers with no credit card: the Gemini API free tier, Wikipedia, Open-Meteo, local SQLite, and Langfuse's free cloud plan.

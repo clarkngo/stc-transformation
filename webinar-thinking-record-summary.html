@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Record webinar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: audit report for a teaching team; calm, exact, caveats in plain sight.
+   IDEA: an evidence binder: one finding, the arrangement drawn, then the source ledger.
+   PICTURE: two lanes, passive vs Thinking Record, showing who thinks first.
+   COLOUR and TYPE: white, ink #101418, slate, one yellow slab on the key figure; Manrope.
+   LAYOUT: finding and lanes first, then figures, ledger table by topic, caveats, copyable list. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#a3adb8);
+--line:light-dark(#dfe3e8,#2a323b);--soft:light-dark(#f4f6f8,#171d24);--y:#ffd84a;--yink:#101418;
+--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#1f6f43,#7fd6a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;margin:6px 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-size:26px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+.kick{color:var(--mute);font-size:14px;margin:0}
+.lede{font-size:17px;max-width:68ch;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.lanes{display:grid;gap:14px;margin-top:26px}
+.lane{border:1px solid var(--line);border-radius:10px;padding:14px}
+.lane.tr{border:2px solid var(--ink)}
+.lane h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lane h3 span{font-weight:500;color:var(--mute);font-size:14px}
+.steps{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.steps li{background:var(--soft);border-radius:8px;padding:10px 12px;position:relative;font-size:14px}
+.steps li b{display:block;font-size:15px}
+.steps li .who{display:inline-block;margin-top:6px;font-size:13px;font-weight:700}
+.who.h{color:var(--ok)}.who.a{color:var(--mute)}.who.x{color:var(--bad)}
+.tr .steps li:first-child{background:var(--y);color:var(--yink)}.tr .steps li:first-child .who{color:var(--yink)}
+@media(min-width:700px){.steps li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:700}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
+.fig1{border-top:3px solid var(--ink);padding-top:10px}
+.fig1 .n{font-size:clamp(34px,4vw,44px);font-weight:800;line-height:1}
+.fig1.key .n{background:var(--y);color:var(--yink);padding:0 6px;display:inline-block}
+.fig1 p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--ink)}
+tbody tr.grp td{background:var(--soft);font-weight:800;font-size:15px;padding-top:14px}
+tbody tr.grp td small{font-weight:500;color:var(--mute);margin-left:6px}
+td.m{font-weight:800;white-space:nowrap}
+.flag{color:var(--bad);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px}
+.card ul{margin:6px 0 0;padding-left:18px}
+ol.cav{padding-left:20px;max-width:80ch}ol.cav li{margin-bottom:10px}
+.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+pre{background:var(--soft);border-radius:8px;padding:14px;font-size:13.5px;white-space:pre-wrap;max-height:420px;overflow:auto}
+.note{font-size:13.5px;color:var(--mute)}
+.st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;margin:0 4px 4px 0}
+.st.ok{background:light-dark(#e3f4ea,#16331f);color:var(--ok)}.st.fix{background:var(--y);color:var(--yink)}.st.no{background:light-dark(#fde7e4,#3a1513);color:var(--bad)}
+.legend{font-size:14px;color:var(--mute);margin:0 0 16px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none;white-space:nowrap}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{content:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<nav class="nav scroll" aria-label="Sections"><a href="#arrangement">Arrangement</a><a href="#figures">Figures</a><a href="#sources">Sources by topic</a><a href="#responses">Detection vs orals</a><a href="#caveats">What we found</a><a href="#list">Reference list</a><a id="alignLink" href="webinar-thinking-record-ai410-alignment.html">AI 410 alignment →</a></nav>
+
+<header class="band" id="arrangement"><div class="wrap">
+<p class="kick">Webinar notes · "Preserving Academic Integrity in the Age of AI: The Thinking Record™ Framework" · Dr. Jim Lani, Intellectus360 · compiled Dec 2, 2026 for discussion</p>
+<h1>A polished document no longer proves understanding. Record the thinking, don't police the output.</h1>
+<p class="lede">The webinar argues that AI detection and end-of-project oral defenses both fail at scale. Its answer is a different arrangement: the student writes down their own thinking before AI is involved, AI drafts only from that, the student explains and corrects the draft, and faculty review the record of all three. This is a vendor presentation. Every source was then checked against its original publication on Dec 2, 2026. Most numbers hold up; the table below shows where they don't.</p>
+
+<div class="lanes" role="img" aria-label="Two arrangements compared. Passive: student prompts, AI drafts, student submits, faculty see only a polished artifact. Thinking Record: student writes first thinking without AI and it is locked, AI drafts from it, student answers guided reflection prompts, faculty review the audit trail.">
+ <div class="lane"><h3>Default passive arrangement <span>student thinking is never seen</span></h3>
+  <ol class="steps">
+   <li><b>Prompt</b>No baseline of the student's own thinking<span class="who a">Student → AI</span></li>
+   <li><b>AI drafts</b>Context drifts with each prompt<span class="who a">AI</span></li>
+   <li><b>Submit</b>No critical intervention<span class="who x">Student absent</span></li>
+   <li><b>Faculty review</b>A finished artifact only<span class="who x">Thinking unseen</span></li>
+  </ol></div>
+ <div class="lane tr"><h3>Thinking Record arrangement <span>who thinks first, who drafts, who checks, what is kept</span></h3>
+  <ol class="steps">
+   <li><b>1 · First Thinking</b>Own words, no AI; locked permanently<span class="who">Human anchor</span></li>
+   <li><b>2 · AI-assisted draft</b>Built only from the locked thinking<span class="who a">AI, constrained</span></li>
+   <li><b>3 · Guided reflection</b>Justify, correct, re-anchor in own voice<span class="who h">Student judges</span></li>
+   <li><b>4 · Faculty review</b>Exported audit trail of all three<span class="who h">Reasoning visible</span></li>
+  </ol></div>
+</div>
+<p class="note">Friedland (2026) describes three ways passive drafting goes wrong: <b>context drift</b> (each prompt moves further from the research question), <b>coherence flattening</b> (domain detail washes out into generic prose), and <b>output divergence</b> (fluent text that no longer says what the student meant). His line: "The technology did not fail. The arrangement did."</p>
+</div></header>
+
+<section class="band" id="figures" style="padding-top:0"><div class="wrap">
+<h2>The figures the case rests on</h2>
+<div class="figs">
+ <div class="fig1 key"><div class="n">85%</div><p>of U.S. college students used generative AI for coursework in the past year (Flaherty, 2025)</p></div>
+ <div class="fig1"><div class="n">55%</div><p>of student users say AI helps, but makes them think less deeply (Flaherty, 2025)</p></div>
+ <div class="fig1"><div class="n">90%</div><p>of faculty expect AI to diminish critical thinking; 73% have handled an AI integrity case (Watson &amp; Rainie, 2026)</p></div>
+ <div class="fig1"><div class="n">38%</div><p>public confidence in higher education, down from 57% in 2015 (Jones, 2026, Gallup)</p></div>
+</div>
+</div></section>
+
+<section class="band" id="sources" style="background:var(--soft)"><div class="wrap">
+<h2>Executive summary: sources grouped by topic and key metric</h2>
+<p class="lede" style="margin-bottom:10px">Every reference the slides cite, checked against the original publication or the best primary record available (Dec 2, 2026). <b>Most of the numbers are real. The problems are in how a few of them are used.</b></p>
+<p class="legend"><span class="st ok">Confirmed</span> the number matches the source &nbsp; <span class="st fix">Confirmed, with a catch</span> the number is right but the webinar's use of it isn't &nbsp; <span class="st no">Not confirmed</span> no source found, or the source says something else</p>
+<div style="background:var(--bg);border-radius:10px;padding:4px 10px">
+<table class="stack">
+<thead><tr><th>Source</th><th>Key metric</th><th>Sample / scope (from the original)</th><th>Used in the webinar to argue</th><th>What verification found</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">A · AI use by students and faculty <small>surveys</small></td></tr>
+<tr><td>Flaherty (2025), <i>Inside Higher Ed</i> Student Voice</td><td class="m">85% · 55%</td><td>Flash survey, July 2025: 1,047 students at 166 two- and four-year institutions</td><td>AI use is near universal, and students notice it costs them depth</td><td><span class="st ok">Confirmed</span> The 55% are students who report <i>mixed</i> effects ("helps, but can make me think less deeply"). A quarter say it helps them learn better. The byline wasn't confirmed.</td></tr>
+<tr><td>Watson &amp; Rainie (2026), Elon / AAC&amp;U</td><td class="m">90% · 73%</td><td>1,057 faculty, Nov 2025, published Jan 2026</td><td>Faculty fear critical-thinking loss and already handle AI integrity cases</td><td><span class="st ok">Confirmed</span> The authors call the survey non-scientific and say it can't be generalized. Its headline figure is 95%, who fear students will over-rely on AI.</td></tr>
+<tr><td>Tyton Partners (2025), <i>Time for Class</i></td><td class="m">38%</td><td>3,300+ students, instructors and administrators at 900+ U.S. institutions</td><td>AI has increased instructor workload</td><td><span class="st fix">Confirmed, with a catch</span> 38% say workload went up and 11% say it went down. The report's headline is that 36% of <i>daily</i> AI users report a lighter workload. The extra work comes mainly from policing AI use, which is the webinar's own point.</td></tr>
+<tr><td>Sarofian-Butin (2026), <i>Chronicle</i> opinion piece, Oct 8</td><td class="m">35% &gt;10% AI · 10% &gt;50%</td><td>1,191 Ed. Leadership dissertations from 2025</td><td>AI text has reached graduate capstones</td><td><span class="st fix">Confirmed, with a catch</span> Both figures are real. They were measured with the <b>Pangram AI detector</b>, the kind of tool the webinar says can't be trusted. An earlier study by the same author of 100 EdD dissertations found 56% and 19%.</td></tr>
+<tr class="grp"><td colspan="5">B · Trust and completion <small>institutional</small></td></tr>
+<tr><td>Jones (2026), Gallup–Lumina</td><td class="m">57% → 38%</td><td>1,001 U.S. adults, June 2026</td><td>Trust in degrees is eroding, in part over authenticity</td><td><span class="st fix">Confirmed, with a catch</span> The numbers are right, but respondents mainly blame cost. Nothing found in the coverage links the drop to AI or to doubts about authenticity.</td></tr>
+<tr><td>Council of Graduate Schools (2008), PhD Completion Project</td><td class="m">57% in 10 yrs</td><td>24 institutions; cohorts entering 1992–95</td><td>Doctoral throughput is a long-standing bottleneck</td><td><span class="st fix">Confirmed, with a catch</span> 57% <i>complete</i> within 10 years. The webinar's stakeholder table reverses it ("57% fail to finish"). The cohorts are now 30 years old.</td></tr>
+<tr class="grp"><td colspan="5">C · Cognition and the human–AI arrangement <small>conceptual essays</small></td></tr>
+<tr><td>Scharmer (2026), <i>Noema</i>, "We May Be Entering A Second Axial Age"</td><td class="m">—</td><td>Essay</td><td>Passive AI use weakens connectivity, retention and output</td><td><span class="st ok">Confirmed</span> The essay exists. For the brain claim it cites an MIT Media Lab "cognitive debt" study; cite that study, not the essay.</td></tr>
+<tr><td>Friedland (2026), <i>Noema</i>, March</td><td class="m">3 drift effects</td><td>Essay</td><td>The arrangement fails, not the technology</td><td><span class="st ok">Confirmed</span> The essay and its drift terms are real. Its own example is a clinical one, where accuracy went from 75% without AI to 82–85% with it. The quoted line wasn't checked word for word.</td></tr>
+<tr class="grp"><td colspan="5">D · A finished artifact is no longer proof <small>2026 news and policy</small></td></tr>
+<tr><td>Habib (2026)</td><td class="m">17M lines</td><td>Riemann hypothesis via Claude + Lean</td><td>Machine-verified output can outrun human understanding</td><td><span class="st ok">Confirmed</span> On Nov 20, 2026, Levent Alpöge (Anthropic) announced a Lean proof made with Claude: 175,187 files, about 17M lines. It is machine-checked, but there's no expert consensus yet. No source by "Habib" was found; Nature, Phys.org and the Washington Post covered it.</td></tr>
+<tr><td>Lean FRO &amp; Mathlib (2026)</td><td class="m">&lt;24 h</td><td>Formal verification</td><td>Syntax checked in a day; understanding takes much longer</td><td><span class="st ok">Confirmed</span> They issued a joint certification on Nov 21 that the code compiles and states the standard hypothesis. That isn't a human check of the argument.</td></tr>
+<tr><td>Johns Hopkins Univ. (2026a, 2026b); Lu (2026)</td><td class="m">No positive weight</td><td>Math Dept. guidelines for PhD applicants and job candidates, Nov 2026</td><td>Written work counts only with shown understanding</td><td><span class="st ok">Confirmed</span> The department gives no "positive weight to written work" without evidence the author understands it (as quoted in the <i>Chronicle</i>). It also says it doesn't judge candidates for or against using AI. No source by "Lu" was found.</td></tr>
+<tr><td>University of Sydney (2026)</td><td class="m">All honours programs</td><td>Students starting 2026 or later; first orals in Semester 2, 2026</td><td>Institutions are turning to oral exams</td><td><span class="st ok">Confirmed</span> The recommended length is <b>10–15 minutes</b>, and students must get practice orals in their coursework first. That's far lighter than the webinar implies.</td></tr>
+<tr><td>Report of Summit on PhD Math Education in the Age of AI (2026)</td><td class="m">—</td><td>24 mathematicians, Harvard, Sept 17–18, 2026</td><td>Oral defenses cost a lot of time and energy</td><td><span class="st no">Used against its own point</span> The report <i>recommends</i> in-person written or oral assessment, annual in-person reviews, and a rigorous defense. Its "time and energy" line refers to carrying out all of its recommendations, not to oral exams being too costly.</td></tr>
+<tr class="grp"><td colspan="5">E · Advising workload <small>faculty and doctoral surveys</small></td></tr>
+<tr><td>Long &amp; Adams (2026), <i>Impacting Education</i> 11(1)</td><td class="m">291 h/semester</td><td>National survey of EdD and PhD dissertation faculty</td><td>Advisors have no spare time for more orals</td><td><span class="st fix">Confirmed, with a catch</span> The source measures time in the major advisor role, plus 89 hours in other committee roles. The webinar's outcomes table relabels it as time spent "on mechanics &amp; checking", which the source doesn't say.</td></tr>
+<tr><td>English, Nash &amp; Mackenzie (2025), <i>Innovations in Education and Teaching International</i></td><td class="m">n = 75</td><td>Doctoral researchers at 19 UK institutions</td><td>Workflow and advising challenges; also credited with the 38% workload figure</td><td><span class="st fix">Confirmed, with a catch</span> The study is about how doctoral students use generative AI. It says nothing about instructors' workload.</td></tr>
+<tr class="grp"><td colspan="5">F · Structure and scaffolding speed completion <small>the evidence for the solution</small></td></tr>
+<tr><td>Baltes &amp; Brown (2018), <i>Int. J. of Online Graduate Education</i> 1(2)</td><td class="m">957 → 499 days</td><td>One professional doctoral program at Walden University, 2015 enrollees: 85 students without the extra review, 50 with it</td><td>Early structured feedback: proposal approved ~15 months faster</td><td><span class="st ok">Confirmed</span> Means were 957.22 and 499.14 days. The intervention was one extra early review of the prospectus by the program director. It wasn't randomized.</td></tr>
+<tr><td>Carter-Veale et al. (2016), <i>CBE—Life Sciences Education</i> 15(3)</td><td class="m">~40% → 76%</td><td>UMBC "Dissertation House": 154 participants, mostly underrepresented-minority STEM PhD students</td><td>Coaching and goal setting nearly double completion</td><td><span class="st ok">Confirmed</span> 76% vs 42% unadjusted, and about 40% against propensity-matched controls (the matched figure is from a summary, not checked in the table). Students chose to attend, which limits the comparison.</td></tr>
+<tr><td>Ackerman, Shapira, Goodin &amp; Andriotis (2025), <i>Online Learning</i> 29(1)</td><td class="m">−9 months</td><td>430 online psychology doctoral students, 2013–2020</td><td>Scaffolded sequences shorten coursework-to-defense</td><td><span class="st ok">Confirmed</span> Means were 1,044 days in the traditional sequence and 761 in the structured one, a difference of 283 days (about 9.3 months). The study looks back at past cohorts. It was published in 2025, not 2024.</td></tr>
+<tr><td>Geven, Skopek &amp; Triventi (2018), <i>Research in Higher Education</i></td><td class="m">+10–15 pts</td><td>European University Institute (Italy), PhD cohorts 1976–2012</td><td>Deadlines raise on-time completion</td><td><span class="st no">Not confirmed</span> The study exists and finds that intermediate deadlines helped. The 10–15 point figure wasn't found in anything checked.</td></tr>
+<tr><td>Belland, Walker, Kim &amp; Lefler (2017), <i>Review of Educational Research</i> 87</td><td class="m">144 studies · g = 0.46</td><td>Computer-based scaffolding in STEM, primary school to adult</td><td>Scaffolding improves learning, especially for adult learners</td><td><span class="st fix">Confirmed, with a catch</span> The overall effect is solid. The adult-learner estimate rests on <b>one</b> outcome, and the authors warn it may be lower, so "especially for adults" overstates it.</td></tr>
+<tr><td>VanderKooi, Conrad &amp; Spoelstra (2018), <i>Nursing Education Perspectives</i> 39(5)</td><td class="m">On-time ↑</td><td>One DNP program's mentor model</td><td>Structured project models help practice doctorates</td><td><span class="st ok">Confirmed</span> Time to defense and graduation improved. The abstract gives no figures, and the authors ask for wider testing.</td></tr>
+<tr class="grp"><td colspan="5">G · Named but not evidence <small>tools and sample text</small></td></tr>
+<tr><td>Turnitin, NVivo, Blackboard Cursive</td><td class="m">—</td><td>Detection, labeling and writing-replay tools</td><td>Examples of the "policing" approach</td><td>Product examples, not findings</td></tr>
+<tr><td>Reyes (2022); Delgado (2021); Creswell &amp; Creswell (2018)</td><td class="m">—</td><td>Sample text inside the platform</td><td>Shown in demo prompts</td><td>Not cited as support for any claim</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Across all six group F studies there's one more catch: every one evaluates a general advising or scaffolding intervention, and all predate this product. The slides' outcomes table still puts their results in a column labelled "Scaffolded Thinking Record Model".</p>
+</div></section>
+<section class="band" id="responses"><div class="wrap">
+<h2>Why the usual responses fall short, according to the webinar</h2>
+<div class="two">
+ <div class="card"><h3>AI detection: the policing trap</h3><ul>
+  <li>"Humanizer" plugins keep updating to get past detectors, so the percentage scores can't be trusted.</li>
+  <li>It turns advising into enforcement, with disputes and possible litigation over false positives, and more hours checking.</li>
+  <li>It measures what the AI did, not what the student learned.</li></ul></div>
+ <div class="card"><h3>Retrospective oral defenses: the bottleneck</h3><ul>
+  <li>Too much faculty time on top of 291 advising hours a semester (Long &amp; Adams, 2026).</li>
+  <li>They come too late: a gap found at the defense puts months of work at risk.</li>
+  <li>They reward recall and verbal fluency, not how the thinking developed.</li></ul></div>
+ <div class="card"><h3>The product, in brief</h3><ul>
+  <li>Intellectus360: since 2013, serving 154 U.S. departments, by their own count.</li>
+  <li>Apps for dissertation Chapters 1–5. Each section gives guidance on what to include, worked examples from published studies, and suggestions on what's missing.</li>
+  <li>Runs behind SSO, integrates with Canvas and Blackboard, and uses enterprise models that don't train on student input.</li></ul></div>
+ <div class="card"><h3>Five asks of leadership</h3><ul>
+  <li>Replace detection scores with a record of thinking over time.</li>
+  <li>Require locked first thinking in theses and dissertations.</li>
+  <li>Move advising hours from checking mechanics to discussing reasoning.</li>
+  <li>Connect writing tools to the LMS through SSO.</li>
+  <li>Use the exported records as evidence for accreditation.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="caveats" style="background:var(--soft)"><div class="wrap">
+<h2>What verification found</h2>
+<ol class="cav">
+ <li><b>One source is used against its own conclusion.</b> The Harvard summit report recommends <i>more</i> in-person oral and written assessment, not less. The webinar cites it as evidence that oral defenses cost too much.</li>
+ <li><b>The outcome numbers are real, but they aren't about this product.</b> Baltes &amp; Brown, Carter-Veale and Ackerman all check out. They evaluate general advising structures, and all were published before the product.</li>
+ <li><b>One figure is reversed and one is relabelled.</b> 57% of PhD students <i>finish</i> within 10 years, not "fail to finish". The 291 hours are time in the advisor role, not time "on mechanics &amp; checking".</li>
+ <li><b>Two figures leave out the part that cuts the other way.</b> Tyton also found daily AI users report a <i>lighter</i> workload. Gallup respondents mainly blame cost, not AI, for losing confidence.</li>
+ <li><b>The dissertation statistics come from an AI detector.</b> Sarofian-Butin used Pangram, the kind of tool the webinar argues can't be trusted.</li>
+ <li><b>Two claims go further than their sources.</b> The 10–15 point on-time gain (Geven) wasn't found in anything checked. "Especially adult learners" (Belland) rests on a single outcome.</li>
+ <li><b>Three citations name authors who couldn't be found.</b> No source by "Habib" or "Lu" turned up, and Flaherty's byline wasn't confirmed. The events and figures they support are real, so cite the primary sources linked below.</li>
+</ol>
+</div></section>
+
+<section class="band" id="list"><div class="wrap">
+<h2>Reference list to share</h2>
+<p class="lede">Full citations where the original was found, with a link to each. Square brackets mark corrections to the webinar's citation.</p>
+<p><button class="btn" id="copy" type="button">Copy reference list</button> <span id="copied" class="note" role="status"></span></p>
+<pre id="refs">A. AI use by students and faculty
+- Flaherty (2025). Inside Higher Ed, Student Voice flash survey on generative AI (n = 1,047, July 2025). [Byline not confirmed.] https://www.insidehighered.com/index%2Ephp/node/189916
+- Watson, C. E., & Rainie, L. (2026, Jan 21). Elon University / AAC&U national survey of 1,057 faculty on generative AI. Non-scientific sample. https://imaginingthedigitalfuture.org/wp-content/uploads/2026/01/Elon-AACU-faculty-AI-survey-full-report-1-21-26.pdf
+- Tyton Partners. (2025). Time for Class 2025. 38% of instructors report increased workload, 11% decreased; 36% of daily AI users report reduced workload. https://tytonpartners.com/time-for-class-2025/
+- Sarofian-Butin, D. (2026, Oct 8). Has AI destroyed the doctoral dissertation? The Chronicle of Higher Education. 1,191 Ed. Leadership dissertations; Pangram detector. https://www.chronicle.com/article/has-ai-destroyed-the-doctoral-dissertation
+
+B. Trust and completion
+- Jones (2026). Gallup–Lumina Foundation survey of confidence in higher education: 38% in 2026, 57% in 2015. https://news.gallup.com/file/poll/712331/260714_Higher%20education.pdf
+- Council of Graduate Schools. (2008). PhD Completion Project: 57% of PhD students complete within ten years. https://cgsnet.org/wp-content/uploads/2022/01/phd_completion_and_attrition_analysis_of_baseline_demographic_data-2.pdf
+
+C. Cognition and the human–AI arrangement
+- Scharmer, O. (2026). We may be entering a second Axial Age. Noema Magazine. https://www.noemamag.com/we-may-be-entering-a-second-axial-age/
+- Friedland, B. (2026, March). Essay on human–AI collaboration architecture (context drift, coherence flattening). Noema Magazine. https://www.noemamag.com/what-the-ai-consciousness-question-conceals/
+
+D. Proof of understanding: 2026 news and policy
+- [Not "Habib".] Alpöge, L. (2026, Nov 20). Claimed Lean proof of the Riemann hypothesis with Claude. Coverage: Nature, https://www.nature.com/articles/d41586-026-03812-7 ; Phys.org, https://phys.org/news/2026-11-anthropic-claude-math-greatest-riddle.html
+- Lean FRO & Mathlib Initiative. (2026, Nov 21). Joint certification that the Lean development compiles and states the canonical Riemann hypothesis. (Reported in the coverage above.)
+- Johns Hopkins University, Department of Mathematics. (2026, Nov 20). Math in the age of AI: guidelines for PhD applicants and job candidates. https://mathematics.jhu.edu/2026/11/20/math-in-the-age-of-ai/
+- [Not "Lu".] The Chronicle of Higher Education. (2026). As AI sends math into crisis, a department tells job candidates: show us your work. https://www.chronicle.com/article/a-math-department-tells-job-candidates-show-us-what-you-can-do-without-ai
+- University of Sydney. (2026). Honours oral exam requirement (10–15 minutes; all honours programs from 2026 starters). https://intranet.sydney.edu.au/education-students/teaching-learning/artificial-intelligence-and-assessment/honours-oral-exam-requirement.html
+- Report of Summit on PhD Math Education in the Age of AI. (2026, Sept 17–18). Harvard Department of Mathematics and CMSA. Recommends in-person written or oral assessment. https://cmsa.fas.harvard.edu/media/2026/09/Summit-on-PhD-Math-Education-in-the-Age-of-AI.pdf
+
+E. Advising workload
+- Long, K., & Adams, K. R. (2026). Invisible labor in doctoral advising: A national survey study of dissertation committee workloads. Impacting Education, 11(1), 11–19. https://eric.ed.gov/?id=EJ1495781
+- English, R., Nash, R., & Mackenzie, H. (2025). Survey of 75 UK doctoral researchers on generative AI use. Innovations in Education and Teaching International. https://eprints.soton.ac.uk/497475/
+
+F. Structure and scaffolding
+- Ackerman, Shapira, Goodin, & Andriotis. [2025, not 2024.] Sequentially structured online dissertation model: Implications for timely completion. Online Learning, 29(1). https://olj.onlinelearningconsortium.org/index.php/olj/article/view/3985
+- Baltes, B., & Brown, M. (2018). Impact of additional early feedback on doctoral capstone proposal approval. International Journal of Online Graduate Education, 1(2), 2–11. https://files.eric.ed.gov/fulltext/EJ1442019.pdf
+- Carter-Veale, W. Y., et al. (2016). The Dissertation House model: Doctoral student experiences coping and writing in a shared knowledge community. CBE—Life Sciences Education, 15(3), ar34. https://pmc.ncbi.nlm.nih.gov/articles/PMC5008881/
+- Geven, K., Skopek, J., & Triventi, M. (2018). How to increase PhD completion rates? An impact evaluation of two reforms in a selective graduate school, 1976–2012. Research in Higher Education. [The 10–15 point figure was not found.] https://www.researchgate.net/publication/320334588
+- Belland, B. R., Walker, A. E., Kim, N. J., & Lefler, M. (2017). Synthesizing results from empirical research on computer-based scaffolding in STEM education: A meta-analysis. Review of Educational Research, 87, 309–344. https://journals.sagepub.com/doi/abs/10.3102/0034654317723009
+- VanderKooi, M. E., Conrad, D. M., & Spoelstra, S. L. (2018). An enhanced actualized DNP model to improve DNP project placements, rigor, and completion. Nursing Education Perspectives, 39(5), 299. https://doi.org/10.1097/01.NEP.0000000000000384
+
+G. Named, not evidence
+- Turnitin, NVivo, Blackboard Cursive (detection, labeling and writing-replay tools).
+- Reyes (2022), Delgado (2021), Creswell & Creswell (2018): sample text inside the platform.</pre>
+<p class="note">Checked on Dec 2, 2026. Four sources were read in full text: Baltes &amp; Brown, Ackerman, the Harvard summit report, and Carter-Veale (unadjusted rates). The rest were confirmed from the publisher's abstract, the official page, or news coverage of the original. Paywalled <i>Chronicle</i> articles were checked through their summaries only.</p>
+</div></section>
+<script>{
+const b=document.getElementById('copy'),s=document.getElementById('copied');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('refs').textContent);s.textContent='Copied.'}catch(e){s.textContent='Copy was blocked: select the list and copy it by hand.'}});
+}</script>
+</body>
+</html>

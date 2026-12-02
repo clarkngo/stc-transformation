@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 410 alignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: audit report, same binder as the webinar summary; even-handed, discussion only.
+   IDEA: a crosswalk sheet: each webinar idea on the left, what AI 410 does on the right, a fit mark between.
+   PICTURE: the crosswalk itself, with a filled/half/empty fit meter per row.
+   COLOUR and TYPE: white, ink #101418, slate, one yellow slab on the verdict; Manrope.
+   LAYOUT: verdict, the crosswalk, where we differ, gaps worth discussing, open questions. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#a3adb8);
+--line:light-dark(#dfe3e8,#2a323b);--soft:light-dark(#f4f6f8,#171d24);--y:#ffd84a;--yink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;margin:6px 0 14px;text-wrap:balance;max-width:26ch}
+h2{font-size:26px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+.kick{color:var(--mute);font-size:14px;margin:0}
+.lede{font-size:17px;max-width:70ch;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.v{border-top:3px solid var(--ink);padding-top:10px}
+.v .n{font-size:clamp(34px,4vw,44px);font-weight:800;line-height:1}
+.v.key .n{background:var(--y);color:var(--yink);padding:0 6px;display:inline-block}
+.v p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.xw{list-style:none;padding:0;margin:18px 0 0;border-top:2px solid var(--ink)}
+.xw li{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.35fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.xw .w b{display:block;font-size:16px}.xw .w span{font-size:14px;color:var(--mute)}
+.xw .a{font-size:15px}.xw .a ul{margin:4px 0 0;padding-left:18px}.xw .a .gap{display:block;margin-top:6px;font-size:14px}
+.fit{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;text-align:center}
+.dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink)}
+.f3 .dot{background:var(--ink)}.f2 .dot{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.f0 .dot{border-style:dashed}
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1.35fr);gap:16px;font-size:13px;font-weight:700;color:var(--mute);margin-top:22px}
+@media(max-width:640px){.xw li,.hdr{grid-template-columns:minmax(0,1fr)}.hdr{display:none}.fit{flex-direction:row;justify-content:flex-start}.dot{width:20px;height:20px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.card ul,.card ol{margin:6px 0 0;padding-left:18px}.card li{margin-bottom:6px}
+ol.ideas{padding-left:22px;max-width:84ch}ol.ideas li{margin-bottom:14px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:6px;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute)}
+html{scroll-padding-top:72px}.scroll{overflow-x:auto}.scroll a{flex:none;white-space:nowrap}
+</style></head>
+<body>
+<nav class="nav scroll" aria-label="Sections"><a id="sumLink" href="webinar-thinking-record-summary.html">← Webinar summary</a><a href="#crosswalk">Crosswalk</a><a href="#differ">Where we differ</a><a href="#ideas">Ideas to discuss</a><a href="#questions">Open questions</a></nav>
+
+<header class="band"><div class="wrap">
+<p class="kick">Discussion only · Compares the Thinking Record™ webinar with AI 410 as it stands on Dec 2, 2026 · No AI 410 content was changed, and none is proposed here</p>
+<h1>AI 410 already puts the student's thinking on record. What it doesn't have is a step locked in before any AI is used.</h1>
+<p class="lede">Both start from the same idea: a finished artifact doesn't prove understanding, so you grade the reasoning that shows in how it was made. AI 410 does this one activity at a time, and the AIC repo's commit history is the audit trail. The webinar's strongest point that AI 410 lacks is locking the student's first thinking before AI is involved. Its strongest critique of AI 410 is aimed at a single, late, retrospective oral exam, which describes the Term Project interview.</p>
+<div class="verdict">
+ <div class="v key"><div class="n">6 of 9</div><p>webinar ideas AI 410 already covers in full</p></div>
+ <div class="v"><div class="n">2</div><p>covered in part: first thinking is not locked, and there is no compiled record for review</p></div>
+ <div class="v"><div class="n">1</div><p>point of tension: the 15-minute Term Project interview in Week 9 or 10</p></div>
+ <div class="v"><div class="n">0</div><p>student outcomes we can claim yet; AI 410 hasn't been taught</p></div>
+</div>
+</div></header>
+
+<section class="band" id="crosswalk" style="background:var(--soft)"><div class="wrap">
+<h2>Crosswalk: webinar idea → what AI 410 does now</h2>
+<p class="lede">● covered &nbsp; ◐ partly covered &nbsp; ○ tension or gap. The AI 410 column only describes what the course already does.</p>
+<div class="hdr" aria-hidden="true"><span>Webinar idea</span><span style="text-align:center">Fit</span><span>AI 410 today</span></div>
+<ol class="xw">
+ <li><div class="w"><b>1 · First Thinking, locked</b><span>Own words before any AI; stored permanently as the anchor.</span></div>
+  <div class="fit f2"><span class="dot"></span>Partial</div>
+  <div class="a">AIC Create / Scaffold has a "plan before you prompt" step: the student writes their own plan (which files, where the key logic lives, and one thing the assistant might get wrong), then compares it with what the assistant built.<span class="gap"><b>Gap:</b> the step is ungraded and nothing locks it or proves it came before the AI. It's the closest match, but it's optional.</span></div></li>
+ <li><div class="w"><b>2 · AI drafts from the student's input</b><span>AI expands the anchor; it doesn't invent the content.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">AI is expected in Create / Scaffold, and the prompt is pasted into NOTES.md, so what the AI was asked is on record. AI 410 doesn't limit what the AI writes. For an engineering course that's deliberate: knowing how to direct AI is part of the skill.</div></li>
+ <li><div class="w"><b>3 · Guided reflection</b><span>Justify, find what's missing, correct, put it in your own voice.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">AI 410 has several of these steps:<ul>
+   <li><b>Evaluate:</b> the student runs the tests and reports what the AI got wrong or missed, with a line on which tests and findings were their own.</li>
+   <li><b>Analyze:</b> a walkthrough of the code in their own words, not paraphrased AI output.</li>
+   <li><b>Understand &amp; Refine:</b> done by hand, no AI.</li>
+   <li><b>Part B:</b> DECISIONS.md says what the assistant wrote, got wrong or missed, and the student defends each decision.</li>
+   <li><b>Post Mortem:</b> three prompts, no AI.</li></ul></div></li>
+ <li><div class="w"><b>4 · Faculty review the record, not just the artifact</b><span>An exported trail of first thinking, the draft and the reflections.</span></div>
+  <div class="fit f2"><span class="dot"></span>Partial</div>
+  <div class="a">Each AIC is graded straight from the student's Classroom50 repo: commit history, NOTES.md and DECISIONS.md. That record has timestamps and can't be quietly rewritten without leaving traces.<span class="gap"><b>Gap:</b> nothing compiles it into one document per student, so the instructor reads it across files and four repos.</span></div></li>
+ <li><div class="w"><b>Don't rely on AI detection</b><span>Detection measures the AI, not the learning, and invites disputes.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">AI 410 uses no detection tools. The AI Use Guide gives a rule for each activity: expected, your judgment, your own words, no AI, or think-don't-write. Disclosing AI use costs no points.</div></li>
+ <li><div class="w"><b>Avoid one late, retrospective oral defense</b><span>Too slow to scale, too late to help, and rewards memorization.</span></div>
+  <div class="fit f0"><span class="dot"></span>Tension</div>
+  <div class="a">The Term Project interview is a single one-on-one in Week 9 or 10, worth 200 points. It's run like a job interview: no slides, the instructor leads, and the student walks through their own system.<span class="gap"><b>In its favor:</b> it's short (15 minutes, in 20-minute slots), it's one of many checks rather than the only one, and the rubric scores debugging and Ownership &amp; AI Transparency, not recall. <b>Against it:</b> it comes at the end, and it doesn't yet draw on the student's record.</span><span class="gap"><b>What the webinar's own sources say:</b> checked against the originals, they back this format. Sydney's required honours oral is 10–15 minutes, with practice orals first. The Harvard summit report the webinar cites against orals actually recommends in-person oral or written assessment and a rigorous defense. So the tension is with the vendor's argument, not with the evidence.</span></div></li>
+ <li><div class="w"><b>Structured milestones and deadlines</b><span>Baltes &amp; Brown, Geven, Ackerman, Carter-Veale.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">Each AIC has a two-week cadence (Part A: Build, Part B: Apply). There's a Concept Debate and a Knowledge Check every week. The Term Project is phased: v0.3 with a proposal, v0.7 with a progress report, then v1.0 with the final report, presentation and demo.</div></li>
+ <li><div class="w"><b>Faculty time goes to reasoning, not mechanics</b><span>Automate structural feedback so faculty can discuss thinking.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">Knowledge Checks are auto-graded. At the start of each module the instructor responds to the most common "still unclear" themes from the Post Mortems. That's faculty time spent on students' reasoning, at scale.</div></li>
+ <li><div class="w"><b>The record as accreditation evidence</b><span>Longitudinal proof of learning outcomes.</span></div>
+  <div class="fit f3"><span class="dot"></span>Covered</div>
+  <div class="a">The pieces are designed in: a CO map (CO1–CO5 point weights), scores per rubric criterion, an anonymous feedback survey per module, Post Mortem themes and commit times. But until the course is taught, it's a design with no data behind it.</div></li>
+</ol>
+</div></section>
+
+<section class="band" id="differ"><div class="wrap">
+<h2>Where AI 410 differs, on purpose</h2>
+<div class="two">
+ <div class="card"><h3>AI is the skill, not the threat</h3><p>The Thinking Record limits AI to building on the student's ideas. In AI 410, directing an AI and judging what it produces <i>is</i> the job, so AI is expected wherever it fits, and the grade goes to the judgment.</p></div>
+ <div class="card"><h3>AI-free zones after the draft, not only before</h3><p>The webinar's model has only one AI-free step, at the start. AI 410's AI-free steps come at the end: Understand &amp; Refine, the Post Mortem, and the interview. The student has to own the result after the AI has done its work.</p></div>
+ <div class="card"><h3>Git is the record, with no extra platform</h3><p>The timestamped record comes from GitHub Classroom and Codespaces on free tiers. AI 410 needs no vendor platform, SSO integration or exported Word file.</p></div>
+ <div class="card"><h3>Different audience</h3><p>The product is built for dissertation chapters and graduate advising. AI 410 is an undergraduate engineering course. STC's closest match to the product is the <b>DIT</b>, a doctoral program with dissertations.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ideas" style="background:var(--soft)"><div class="wrap">
+<h2>Ideas worth discussing</h2>
+<p class="lede" style="margin-bottom:14px">None of these is a plan. Each would need to fit the existing syllabus wording before anything changes.</p>
+<ol class="ideas">
+ <li><b>Make "plan before you prompt" provable.</b><span class="tag">closes the gap in row 1</span><br>Ask students to commit the plan to NOTES.md before their first AI-generated commit. Git's timestamps then show the order, so nothing needs a separate lock. Open question: does it stay ungraded, or count under Create?</li>
+ <li><b>Build the interview from the record.</b><span class="tag">eases the tension in row 6</span><br>Draw interview questions from each student's Post Mortems, DECISIONS.md and Evaluate notes. That tests reasoning they wrote down, not what they can recall on the day, which answers the webinar's "rewards memorization" critique without adding faculty time.</li>
+ <li><b>A one-page "thinking record" per student.</b><span class="tag">closes the gap in row 4</span><br>An instructor-side script could collect each student's plan, prompts, Evaluate notes, DECISIONS.md and Post Mortems from the four AIC repos into one page. The instructor could use it for grading, the interview and accreditation samples.</li>
+ <li><b>Take the idea to the DIT.</b><span class="tag">beyond AI 410</span><br>Locked first thinking for each dissertation chapter, with guided reflection, fits the DIT the same way it fits the webinar's audience. It's worth raising with DIT faculty whether or not the vendor is involved.</li>
+ <li><b>Use it in the Jim O'Farrell paper.</b><span class="tag">research</span><br>Friedland's "the arrangement did" (who thinks first, drafts, checks, keeps) is a sociomaterial argument. It could be a framing citation or a contrasting case next to AIAS and Sydney's two-lane approach, once the original essay has been read.</li>
+</ol>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
+<h2>Open questions for the team</h2>
+<div class="two">
+ <div class="card"><ol>
+  <li>Should first thinking be graded, or only required and timestamped?</li>
+  <li>Is a single late interview acceptable if it is built from the record (idea 2)?</li>
+  <li>Who would maintain a per-student record script, and would it live in the private instructor repo?</li></ol></div>
+ <div class="card"><ol start="4">
+  <li>Which webinar figures do we want to cite ourselves? The summary page marks each one confirmed, confirmed with a catch, or not confirmed.</li>
+  <li>Is the DIT program interested in a first-thinking protocol, with or without the vendor?</li>
+  <li>Do we follow up with Intellectus360 at all, given AI 410 can do this with git alone?</li></ol></div>
+</div>
+<p class="note" style="margin-top:18px">This page draws on: the AI 410 AI Use Guide, the Module 1–4 lessons, the Term Project page, the faculty interview draft, and the v2.1 revamp decisions. It makes no claims about AI 410 learning outcomes; the course hasn't been taught yet.</p>
+</div></section>
+</body>
+</html>

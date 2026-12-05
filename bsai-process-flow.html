@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>BSAI — How a Course Gets Built (Process Flow)</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --slate-light: #64748b;
+      --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.1);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --accent: #1e8449; --accent-dim: #f0fdf4;
+      --blue: #1d4ed8; --blue-dim: #eff6ff;
+      --violet: #6d28d9; --violet-dim: #f5f3ff;
+      --amber: #92400e; --amber-dim: #fffbeb;
+      --rose: #9f1239; --rose-dim: #fff1f2;
+    }
+    * { box-sizing: border-box; }
+    html:focus-within { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    a { color: var(--blue); }
+    .shell { max-width: 1040px; margin: 0 auto; padding: 28px 20px 100px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { text-decoration: none; font-weight: 500; }
+    .nav-row a:hover { text-decoration: underline; }
+    .nav-sep { color: var(--slate-light); }
+
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 5px solid var(--accent); margin-bottom: 20px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .doc-header h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 16px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; font-size: 0.84rem; }
+    .toc a { display: inline-block; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; text-decoration: none; font-weight: 600; }
+    .toc a:hover { border-color: var(--accent); }
+
+    section.card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 22px; padding: 22px 26px 24px; scroll-margin-top: 16px; }
+    section.card > h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    section.card > h2 .num { display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.8rem; margin-right: 8px; vertical-align: 2px; }
+    .lede { color: var(--slate); font-size: 0.9rem; margin: 0 0 16px; }
+    p { font-size: 0.92rem; }
+
+    /* Horizontal flow (wraps on narrow screens) */
+    ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 30px; counter-reset: step; }
+    ol.flow > li { position: relative; flex: 1 1 170px; min-width: 160px; background: var(--bg); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.84rem; counter-increment: step; }
+    ol.flow > li::before { content: counter(step); position: absolute; top: -13px; left: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.7rem; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; }
+    ol.flow > li:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); color: var(--slate-light); font-size: 1.2rem; font-weight: 700; }
+    ol.flow > li strong.t { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+    ol.flow > li .who { display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700; color: var(--violet); background: var(--violet-dim); border-radius: 10px; padding: 1px 8px; }
+    ol.flow.blue > li { border-top-color: var(--blue); } ol.flow.blue > li::before { background: var(--blue); }
+    ol.flow.violet > li { border-top-color: var(--violet); } ol.flow.violet > li::before { background: var(--violet); }
+    ol.flow.amber > li { border-top-color: #d97706; } ol.flow.amber > li::before { background: #b45309; }
+
+    /* Vertical pipeline */
+    ol.pipe { list-style: none; margin: 0; padding: 0; counter-reset: stage; }
+    ol.pipe > li { position: relative; counter-increment: stage; display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; padding-bottom: 18px; }
+    ol.pipe > li::before { content: counter(stage); grid-row: 1 / span 2; width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; z-index: 1; }
+    ol.pipe > li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: #bbf7d0; }
+    ol.pipe h3 { margin: 6px 0 4px; font-size: 1rem; }
+    .stage-body { font-size: 0.86rem; color: var(--ink); }
+    .stage-body p { margin: 0 0 8px; font-size: 0.86rem; }
+    dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 6px 0 0; font-size: 0.82rem; background: var(--bg); border-radius: var(--radius-sm); padding: 10px 12px; }
+    dl.facts dt { font-weight: 700; color: var(--slate); }
+    dl.facts dd { margin: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82em; background: #e2e8f0; border-radius: 4px; padding: 1px 5px; }
+
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .rule { border: 1px solid #bbf7d0; background: var(--accent-dim); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.84rem; }
+    .rule strong { display: block; font-size: 0.9rem; margin-bottom: 4px; color: #14532d; }
+    .funnel-arrow { text-align: center; color: var(--slate-light); font-size: 0.8rem; font-weight: 700; margin: 10px 0 0; letter-spacing: 0.05em; }
+
+    .lanes { display: grid; gap: 12px; }
+    .lane { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
+    .lane-label { font-weight: 800; font-size: 0.86rem; padding-top: 10px; }
+    .lane-label span { display: block; font-weight: 500; font-size: 0.75rem; color: var(--slate); }
+
+    .callout { border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.86rem; margin-top: 16px; }
+    .callout.violet { border: 1px solid #ddd6fe; background: var(--violet-dim); color: #4c1d95; }
+    .callout.amber { border: 1px solid #fde68a; background: var(--amber-dim); color: #78350f; }
+    .callout.blue { border: 1px solid #bfdbfe; background: var(--blue-dim); color: #1e3a8a; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); }
+    .s { display: inline-block; font-size: 0.72rem; font-weight: 700; border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+    .s.done { background: #dcfce7; color: #14532d; }
+    .s.draft { background: #fef3c7; color: #78350f; }
+    .s.todo { background: #fee2e2; color: #7f1d1d; }
+    .s.na { background: #e2e8f0; color: #334155; }
+
+    ul.pitfalls { margin: 0; padding-left: 20px; font-size: 0.86rem; }
+    ul.pitfalls li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      ol.flow { flex-direction: column; gap: 30px; }
+      ol.flow > li { flex: none; }
+      ol.flow > li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -26px; transform: translateX(-50%); }
+    }
+    @media (max-width: 640px) {
+      .lane { grid-template-columns: 1fr; }
+      .doc-header { padding: 22px 20px; }
+      section.card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav-row" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span class="nav-sep" aria-hidden="true">/</span>
+    <a href="bsai-hub.html">BSAI Hub</a>
+  </nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Process Flow · BSAI</div>
+    <h1>How a BSAI course gets built</h1>
+    <p class="subtitle">The working process behind AI 410, 420, 430 and 440, written down from months of build sessions: the rules that come first, the pipeline from approved description to a Brightspace shell, how changes travel, and where each course stands. The first in a series of process maps, one per initiative.</p>
+    <div class="meta-row">
+      <span class="meta-chip">As of Dec 5, 2026</span>
+      <span class="meta-chip">Covers AI 410 · 420 · 430 · 440</span>
+      <span class="meta-chip">Internal working doc</span>
+    </div>
+  </header>
+
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#guardrails">1 · Guardrails</a></li>
+    <li><a href="#pipeline">2 · Build pipeline</a></li>
+    <li><a href="#rollout">3 · Rollout across courses</a></li>
+    <li><a href="#change">4 · How a change travels</a></li>
+    <li><a href="#student">5 · What students get</a></li>
+    <li><a href="#gates">6 · Review gates</a></li>
+    <li><a href="#status">7 · Status board</a></li>
+    <li><a href="#pitfalls">8 · Lessons learned</a></li>
+  </ul>
+
+  <!-- 1 -->
+  <section class="card" id="guardrails" aria-labelledby="h-guardrails">
+    <h2 id="h-guardrails"><span class="num">1</span>Guardrails come first</h2>
+    <p class="lede">Four standing rules are checked before any material is designed. The description sets <em>what</em> is taught; the other three shape <em>how</em>. Full text: <a href="bsai-course-design-constraints.html">BSAI Course Design Constraints</a>.</p>
+    <div class="rules">
+      <div class="rule"><strong>① The approved description is fixed</strong>The AAC-approved description and outcomes (Apr 14, 2026) are quoted word for word. If material doesn't fit, the material changes. A gap is content to build, never wording to soften.</div>
+      <div class="rule"><strong>② Everything runs in Codespaces</strong>Students are assumed to work in GitHub Codespaces: no GPUs, no local installs. AI 420 has one approved exception (the Antigravity desktop app, with Codespaces as fallback).</div>
+      <div class="rule"><strong>③ Free tier first</strong>Free tiers with no credit card, or open source. Anything needing a paid key is optional and flagged. Check the free tier can cope with the workload (e.g. agent-on-agent evals).</div>
+      <div class="rule"><strong>④ AI 410 is the template</strong>Every BSAI course copies AI 410's structure: four two-week AI Challenges in Weeks 1–8, the Term Project through Weeks 9–10, the same grading categories and wording.</div>
+    </div>
+    <p class="funnel-arrow" aria-hidden="true">▼ ALL FOUR FEED EVERY STAGE BELOW ▼</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="pipeline" aria-labelledby="h-pipeline">
+    <h2 id="h-pipeline"><span class="num">2</span>The build pipeline, one course</h2>
+    <p class="lede">The order Clark set for AI 420 (Oct 29): syllabus first, then the hands-on work, then everything else. Each stage names where the source of truth lives and who signs off.</p>
+    <ol class="pipe">
+      <li>
+        <h3>Approved description and outcomes</h3>
+        <div class="stage-body">
+          <p>Start from the catalog text. Outcomes are copied verbatim into every page that lists them.</p>
+          <dl class="facts">
+            <dt>Source</dt><dd><a href="bs-ai-aac-04142026.html">AAC-approved BSAI (Apr 14, 2026)</a></dd>
+            <dt>Gate</dt><dd>AAC (already approved; not reopened)</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Syllabus</h3>
+        <div class="stage-body">
+          <p>Built by mirroring the AI 410 master, swapping only the course-specific parts (description, outcomes, prerequisites, AI Challenge titles, Term Project text). Each assignment maps to specific course outcomes, not all of them (Curriculum Committee, Nov 24).</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>Clark's OneDrive Word file is the master. Repo copies only mirror it.</dd>
+            <dt>Tool</dt><dd>A builder script per course reads the master plus a <code>courses.json</code> of swaps; edit the swaps and rerun rather than hand-editing the output.</dd>
+            <dt>Gate</dt><dd>Clark → course reviewers (Scott Zhou, Brian Maeng) → Curriculum Committee</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>AI Challenges (the hands-on core)</h3>
+        <div class="stage-body">
+          <p>Four two-week challenges. Part A: Build (guided build, written notes) and Part B: Apply (a short spec with tests, one open design decision, a defended memo), then a Post Mortem.</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>One starter template repo per challenge (code, <code>NOTES.md</code>, a <code>challenge/</code> folder), distributed through Classroom50</dd>
+            <dt>Rule</dt><dd>The repo <em>is</em> the submission: the last push before the deadline counts. No Brightspace upload folder.</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Student site (Interactive Lesson Lab)</h3>
+        <div class="stage-body">
+          <p>Lessons, AI Challenge guides, simulators, anatomy figures, the whole-system map and the Term Project pages, published on GitHub Pages. Brightspace links to it; it is never uploaded or iframed.</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>The course's own site repo (AI 410 under the cityuseattle org; 420–440 under clarkngo for now)</dd>
+            <dt>Check</dt><dd><code>tools/check_site.py</code> before every push; WCAG 2.2 AA conventions throughout</dd>
+            <dt>Rule</dt><dd>Never rename pages or section ids: Brightspace deep links depend on them.</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Knowledge Checks</h3>
+        <div class="stage-body">
+          <p>Weekly low-stakes quizzes (theory one week, skill the next). Best attempt counts, unlimited retakes, hints rather than answers on wrong options.</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>Markdown question banks in the private instructor repo, never on a public page</dd>
+            <dt>Tool</dt><dd><code>build.py</code> turns banks into Brightspace Question Library CSVs and a preview page</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Lecture media</h3>
+        <div class="stage-body">
+          <p>Written lecture notes and curated captioned videos, plus short synthetic-voice part videos and an audio overview with a transcript for each module. The AI voice is disclosed.</p>
+          <dl class="facts">
+            <dt>Tool</dt><dd><code>tools/lecture-video/</code> in each course repo (HTML slides + scripts → captioned MP4 and MP3)</dd>
+            <dt>Gate</dt><dd>Clark reviews the voice (Claude can't hear the output)</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Brightspace shell</h3>
+        <div class="stage-body">
+          <p>Grade items, rubrics, Concept Debate discussions, Knowledge Check quizzes and link topics pointing at the site, all matching the syllabus to the point (1,000 total).</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>A development shell, edited through Brightspace's API from Clark's signed-in session</dd>
+            <dt>Rule</dt><dd>Clark signs in himself; nothing is changed in a live course shell.</dd>
+          </dl>
+        </div>
+      </li>
+      <li>
+        <h3>Instructor kit</h3>
+        <div class="stage-body">
+          <p>Teaching guide, runbook, answer keys, exemplars, the Faculty Interview question bank. Public pages get stripped copies only.</p>
+          <dl class="facts">
+            <dt>Source</dt><dd>A private instructor repo per course</dd>
+          </dl>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="rollout" aria-labelledby="h-rollout">
+    <h2 id="h-rollout"><span class="num">3</span>Rollout across courses</h2>
+    <p class="lede">AI 410 is finished and reviewed first; every decision then flows outward. Four other new BSAI courses follow a different rule.</p>
+    <div class="lanes">
+      <div class="lane">
+        <div class="lane-label">AI-track courses<span>Mirror AI 410</span></div>
+        <ol class="flow">
+          <li><strong class="t">AI 410 · AI Engineering</strong>Decided, built and reviewed here first. Reference for structure, grading, wording.</li>
+          <li><strong class="t">AI 420 · Agentic AI</strong>Rebuilt from the AI 410 master: Antigravity, then Google ADK.</li>
+          <li><strong class="t">AI 430 · MLOps &amp; AgentOps</strong>Same transformer as 420; Codespaces only.</li>
+          <li><strong class="t">AI 440 · Digital Twins &amp; Physical AI</strong>Same pattern; browser-based Twin Lab proposed in place of Omniverse/Isaac.</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <div class="lane-label">Converted courses<span>Copy their source course</span></div>
+        <ol class="flow amber">
+          <li><strong class="t">Source course</strong>CS 251, CS 320, CS 351, IS 471</li>
+          <li><strong class="t">Keep activities, weights, rubrics</strong>"Kinda copying, as we don't have time to make new content."</li>
+          <li><strong class="t">New course</strong>AI 251, AI 320, CS 352, AI 371. AI 410 supplies the document layout only.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout violet"><strong>Why this order:</strong> fixing a decision once in AI 410 and copying it is cheaper than reconciling four drifting courses. AI 420–440 had drifted earlier (one-week HOS, a portfolio capstone, a failure-clinic week) and had to be pulled back into line.</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="change" aria-labelledby="h-change">
+    <h2 id="h-change"><span class="num">4</span>How a change travels</h2>
+    <p class="lede">The loop every revamp has followed since November (for example the Nov 17 AI 410 revamp: Muddiest Point removed, HOS + Application Challenge merged into the AI Challenge).</p>
+    <ol class="flow blue">
+      <li><strong class="t">Decide</strong>Clark makes the call, often after faculty or committee feedback. A plan page records it.<span class="who">Clark</span></li>
+      <li><strong class="t">Archive the old version</strong>Copy the current page to a browsable HTML archive with a "previous version" banner. Git history isn't something reviewers can browse.</li>
+      <li><strong class="t">Draft the syllabus change</strong>Produce the edits as tracked changes or a where / old / new table for Clark to apply in OneDrive. Never patch the repo copy on its own.<span class="who">Clark applies</span></li>
+      <li><strong class="t">Site + repos by PR</strong>Update lessons, guides and starter repos, with a <code>CHANGELOG.md</code> "Unreleased" line if students' work or grading changes.</li>
+      <li><strong class="t">Sync Brightspace</strong>Grade items, rubrics, quizzes and link topics brought back into line with the syllabus.</li>
+      <li><strong class="t">Update the hubs</strong>New pages get a row in the relevant hub(s) and the "Recently added" strip in the same piece of work.</li>
+      <li><strong class="t">Copy to 420–440</strong>Once AI 410 is settled, the same change goes to the other three courses.</li>
+    </ol>
+    <div class="callout amber"><strong>The OneDrive lesson:</strong> errors once fixed only in the repo copy came straight back with Clark's next OneDrive edit. Changes to the syllabus are now always handed back to be made in the master, and the repo copy is replaced with his file unchanged.</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="student" aria-labelledby="h-student">
+    <h2 id="h-student"><span class="num">5</span>What the pipeline produces: the student's term</h2>
+    <p class="lede">AI 410 v2.1 shape, which AI 420–440 now copy. Grading: AI Challenges 40% · Term Project 40% (half team deliverables, half an individual Faculty Interview) · Concept Debates 10% · Knowledge Checks 10%.</p>
+    <div class="lanes">
+      <div class="lane">
+        <div class="lane-label">Each AI Challenge<span>×4, Weeks 1–8</span></div>
+        <ol class="flow violet">
+          <li><strong class="t">Week 1 · Part A: Build</strong>Lesson, guided build, notes in <code>NOTES.md</code>. Theory Knowledge Check, Concept Debate.</li>
+          <li><strong class="t">Week 2 · Part B: Apply</strong>Spec + tests in <code>challenge/</code>, one open decision, defended. Skill Knowledge Check, Concept Debate.</li>
+          <li><strong class="t">Post Mortem</strong>Three prompts, ~150 words, no AI. Instructor answers the top "still unclear" points at the start of the next module.</li>
+          <li><strong class="t">Push = submit</strong>Last push before the deadline is graded against the rubric (Build 60 / Challenge 40).</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <div class="lane-label">Term Project<span>Teams of three, Weeks 1–10</span></div>
+        <ol class="flow violet">
+          <li><strong class="t">Phase 1 · Wks 1–3</strong>Proposal, System v0.3</li>
+          <li><strong class="t">Phase 2 · Wks 4–8</strong>Progress report, System v0.7</li>
+          <li><strong class="t">Phase 3 · Wks 9–10</strong>System v1.0, final report, presentation, demo video</li>
+          <li><strong class="t">Faculty Interview · Wk 9 or 10</strong>15 minutes, one-on-one, run like a job interview. No slides.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="gates" aria-labelledby="h-gates">
+    <h2 id="h-gates"><span class="num">6</span>Review gates</h2>
+    <p class="lede">Who has to see what before it moves on.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Review gates table">
+      <table>
+        <thead><tr><th scope="col">Gate</th><th scope="col">Reviews</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Clark Ngo</td><td>Every decision, every merge</td><td>Owns AI 420/430/440 and builds AI 410. Proposals stay proposals until he OKs them.</td></tr>
+          <tr><td>Course reviewers</td><td>Syllabus drafts</td><td>Scott Zhou's Nov 5 committee version is the base of AI 410 syllabus v3; his four-level rubric weights were adopted. Brian Maeng reviewed the AI 420–440 syllabi and is AI 420's course manager.</td></tr>
+          <tr><td>Curriculum Committee</td><td>Syllabus structure</td><td>Asked (Nov 24) for each assignment mapped to specific outcomes, in a table in the syllabus.</td></tr>
+          <tr><td>Dean</td><td>Program-wide structure</td><td>Source of the two-weeks-per-hands-on-unit requirement for all BSAI courses.</td></tr>
+          <tr><td>Faculty feedback</td><td>Course experience</td><td>Faculty interviews and discussions (e.g. Jin's feedback on team formation) feed the next decision.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="status" aria-labelledby="h-status">
+    <h2 id="h-status"><span class="num">7</span>Status board</h2>
+    <p class="lede">Where each course sits in the pipeline, as of Dec 5, 2026. None of these courses has launched yet, and no launch term is set.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Course status table">
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">AI 410</th><th scope="col">AI 420</th><th scope="col">AI 430</th><th scope="col">AI 440</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Syllabus</th>
+            <td><span class="s draft">v3 in review</span> Built on Scott's committee version; open decisions on the <a href="ai410-syllabus-v3-review.html">v3 review page</a></td>
+            <td><span class="s draft">v3 draft</span> Built Nov 25 from the AI 410 master; outcome map approved</td>
+            <td><span class="s draft">Draft</span> Nov 3; core concepts and challenges are proposals</td>
+            <td><span class="s draft">Draft</span> Nov 3; same as 430</td></tr>
+          <tr><th scope="row">AI Challenges</th>
+            <td><span class="s done">Built</span> Four template repos with <code>challenge/</code></td>
+            <td><span class="s draft">Partial</span> Guides written; starter repos lack <code>challenge/</code>, no Classroom50 assignments</td>
+            <td><span class="s todo">Planned</span> Template repos named, not built</td>
+            <td><span class="s todo">Planned</span> Twin Lab proposal open</td></tr>
+          <tr><th scope="row">Student site</th>
+            <td><span class="s done">v2.1 live</span> With changelog and system map</td>
+            <td><span class="s done">v2 live</span> Some debate questions await review</td>
+            <td><span class="s done">v2 live</span> Debate questions await review</td>
+            <td><span class="s done">v2 live</span> Debate questions await review</td></tr>
+          <tr><th scope="row">Knowledge Checks</th>
+            <td><span class="s done">All 10 live</span> In the dev shell</td>
+            <td><span class="s todo">Not built</span></td>
+            <td><span class="s todo">Not built</span></td>
+            <td><span class="s todo">Not built</span></td></tr>
+          <tr><th scope="row">Lecture media</th>
+            <td><span class="s draft">Module 1</span></td>
+            <td><span class="s draft">Module 1</span></td>
+            <td><span class="s na">Not started</span></td>
+            <td><span class="s na">Not started</span></td></tr>
+          <tr><th scope="row">Brightspace</th>
+            <td><span class="s draft">Dev shell</span> Built to the earlier design; revamp sync partly done</td>
+            <td><span class="s todo">No shell</span></td>
+            <td><span class="s todo">No shell</span></td>
+            <td><span class="s todo">No shell</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout blue">Course pages: <a href="courses/AI-410.html">AI 410</a> · <a href="courses/AI-420.html">AI 420</a> · <a href="courses/AI-430.html">AI 430</a> · <a href="courses/AI-440.html">AI 440</a> · <a href="ai410-revamp-plan.html">AI 410 revamp plan</a></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="pitfalls" aria-labelledby="h-pitfalls">
+    <h2 id="h-pitfalls"><span class="num">8</span>Lessons learned along the way</h2>
+    <p class="lede">Things that cost time once and are now part of the process.</p>
+    <ul class="pitfalls">
+      <li><strong>Find the newest reviewed file before building.</strong> Syllabus v2 was built from the wrong base; Scott's committee-reviewed version should have been the starting point, so v3 was rebuilt from it.</li>
+      <li><strong>Generators in a scratch folder disappear.</strong> Several one-off page generators were lost, so those pages are now edited directly. Builders worth keeping live in the course repo's <code>tools/</code>.</li>
+      <li><strong>Renaming visible text is cheap; renaming ids isn't.</strong> "HOS" became "AI Challenge" on screen, while URLs, section ids and storage keys kept "HOS" so Brightspace links don't break.</li>
+      <li><strong>Proposals are labelled until they're approved.</strong> Debate questions, course concepts and outcome maps for 420–440 are marked as proposals in every handoff.</li>
+      <li><strong>Test against the free tier for real.</strong> New Gemini keys failed on one model and had to move to another; ADK's web UI needs an extra flag in Codespaces. Both are now in every run command.</li>
+      <li><strong>Accessibility is enforced, not reviewed.</strong> The AI 410 export fails on missing alt text, unlabeled SVGs or tab roles, so every copied course inherits the checks.</li>
+      <li><strong>Keep instructor material out of public repos.</strong> Answer keys, question banks and the interview question bank live in private repos; public pages get stripped copies.</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

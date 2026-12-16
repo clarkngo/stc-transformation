@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Security and Resilience Forum, Nov 21, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: event notes for colleagues; plain, practical, caveats in sight.
+   IDEA: a readiness binder: the one finding, the seven steps, a retention check you can run, then terms.
+   COLOUR and TYPE: white, ink, slate, one violet accent for "quantum"; Manrope. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#a3adb8);
+--line:light-dark(#dfe3e8,#2a323b);--soft:light-dark(#f4f6f8,#171d24);
+--acc:light-dark(#5b3fd1,#b3a2ff);--accsoft:light-dark(#efebff,#231d3f);
+--bad:light-dark(#b42318,#ff8a80);--ok:light-dark(#1f6f43,#7fd6a3);--warn:light-dark(#8a5a00,#ffd27a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;margin:6px 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-size:26px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+.kick{color:var(--mute);font-size:14px;margin:0}
+.lede{font-size:17px;max-width:70ch;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--bg);overflow-x:auto}
+.nav a{flex:none;white-space:nowrap}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chip{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--soft)}
+.chip.acc{background:var(--accsoft);border-color:transparent;color:var(--acc)}
+.btn{display:inline-flex;align-items:center;font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.person{border-top:3px solid var(--ink);padding-top:10px}
+.person.mod{border-top-color:var(--acc)}
+.person .role{font-size:12.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.person p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.step::before{counter-increment:s;content:counter(s);font-size:30px;font-weight:800;line-height:1;color:var(--acc)}
+.step ul{margin:6px 0 0;padding-left:18px}.step li{margin-bottom:4px}
+.step .when{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;background:var(--accsoft);color:var(--acc)}
+.add{font-size:14px;color:var(--mute);border-left:3px solid var(--acc);padding-left:10px;margin:10px 0 0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:16px;align-items:start}
+.field label{display:block;font-weight:700;font-size:15px}
+.field .hint{font-size:13.5px;color:var(--mute);margin:2px 0 6px}
+.field output{font-weight:800;color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.bar{position:relative;height:44px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden}
+.seg.mig{background:light-dark(#d9d2ff,#3b2f7a)}
+.seg.ret{background:light-dark(#b9e6cc,#1f4d33)}
+.qline{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--bad)}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:10px;font-weight:700}
+.verdict.risk{background:light-dark(#fde7e4,#3a1513);color:var(--bad)}
+.verdict.safe{background:light-dark(#e3f4ea,#16331f);color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+dl.terms{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:0;margin:14px 0 0;border-top:1px solid var(--line)}
+dl.terms dt,dl.terms dd{padding:10px 8px;border-bottom:1px solid var(--line);margin:0}
+dl.terms dt{font-weight:800}
+@media(max-width:600px){dl.terms{grid-template-columns:minmax(0,1fr)}dl.terms dt{border-bottom:0;padding-bottom:0}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.card ul{margin:6px 0 0;padding-left:18px}
+ol.cav{padding-left:20px;max-width:82ch}ol.cav li{margin-bottom:10px}
+.note{font-size:13.5px;color:var(--mute)}
+.back{font-size:14px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+ <a class="back" href="index.html">← STC hub</a>
+ <a href="#panel">Panel</a>
+ <a href="#steps">Seven steps</a>
+ <a href="#check">Retention check</a>
+ <a href="#terms">Terms</a>
+ <a href="#notes">What we checked</a>
+ <a href="#stc">For STC</a>
+</nav>
+
+<header class="band"><div class="wrap">
+<p class="kick">Event notes · CityU Quantum Security and Resilience Forum · "People, Parts, and Photons: What Quantum Security and Resilience Depend On" · Nov 21, 2026 · compiled Dec 15, 2026</p>
+<h1>Quantum risk is already here, because data stolen today can be decrypted later.</h1>
+<p class="lede">The panel treated quantum computing as an operational problem, no longer only a science one. Their main warning is <b>harvest now, decrypt later</b>: adversaries copy encrypted data today and wait for a quantum computer that can break it. So any data that must stay secret for 10 to 20 years is already exposed. The fix is mostly ordinary work: inventory your cryptography, adopt hybrid post-quantum protocols, write standards into contracts, automate certificates, and train people who can explain all of this to the business.</p>
+<div class="chips">
+ <span class="chip acc">Post-quantum cryptography (PQC)</span>
+ <span class="chip">Quantum key distribution (QKD)</span>
+ <span class="chip">Workforce &amp; literacy</span>
+ <span class="chip">Hosted by the Center for Cybersecurity Innovation</span>
+</div>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+ <a class="btn" href="https://youtu.be/uHMhhqQw2Bc" target="_blank" rel="noopener">Watch the recording on YouTube</a>
+ <a href="https://c4cyi.cityu.edu/" target="_blank" rel="noopener">Center for Cybersecurity Innovation</a>
+</p>
+</div></header>
+
+<section class="band" id="panel" style="background:var(--soft)"><div class="wrap">
+<h2>Who spoke</h2>
+<p class="lede">The panel mixed a commercialization executive, a cryptography product specialist and a former city CISO. Their point was that people from many backgrounds can work in this field.</p>
+<div class="people">
+ <div class="person"><div class="role">Panelist</div><h3>Lori Salow Marshall</h3><p>Co-Founder, The Quantum Links™ Group. Technology executive and strategic advisor in deep-tech commercialization, partnerships and ecosystem development.</p></div>
+ <div class="person"><div class="role">Panelist</div><h3>Neha S.</h3><p>Finance and cryptographic product expert focused on quantum-secure cryptography and PQC migration.</p></div>
+ <div class="person"><div class="role">Panelist</div><h3>Jake Hammock</h3><p>Cybersecurity executive; former CISO for the City of Seattle; former Cyber Warfare Officer and former hacker.</p></div>
+ <div class="person mod"><div class="role">Moderator</div><h3>Morgan Zantua</h3><p>Director, Center for Cybersecurity Innovation; Associate Professor, City University of Seattle.</p></div>
+</div>
+<div class="two">
+ <div class="card"><h3>What the panel covered</h3><ul>
+  <li>How superposition and entanglement work, and why quantum effects show up in everyday nature.</li>
+  <li>Why businesses and governments need to act now, not when a quantum computer arrives.</li>
+  <li>Two defenses: <b>PQC</b> (new math that runs on today's hardware) and <b>QKD</b> (keys shared over a quantum channel, so tampering can be detected).</li>
+  <li>How people without a physics background can join the field as "translators".</li></ul></div>
+ <div class="card"><h3>The one-line takeaway</h3>
+  <p style="margin:6px 0 0">Work backward from how long your data must stay secret. If that window reaches past the arrival of a code-breaking quantum computer, the migration clock has already started.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+<h2>Seven steps organizations can take today</h2>
+<p class="lede">The panel's practical advice, grouped into seven steps. Where we added context the panel didn't give, it's marked <b>Context we added</b>.</p>
+<ol class="steps">
+ <li class="step"><div><h3>Set your data-protection horizon <span class="when">Start here</span></h3><ul>
+  <li>List your data retention policies, client trust agreements and regulatory requirements to learn how long each kind of data must stay secure, often 10 to 20 years or more.</li>
+  <li>Work backward from that horizon: is data you hold today exposed to harvest-now-decrypt-later attacks?</li></ul>
+  <p class="add"><b>Context we added:</b> this is the reasoning behind Mosca's inequality. If years the data must stay secret + years to migrate &gt; years until a code-breaking quantum computer, you're already late. Try it in the <a href="#check">retention check</a> below.</p></div></li>
+ <li class="step"><div><h3>Build a Cryptographic Bill of Materials (CBOM)</h3><ul>
+  <li>Scan all infrastructure, PKI layers and network dependencies. You can't protect what you can't see.</li>
+  <li>Run open-source CBOM scanners in development or pre-production to find legacy algorithms, public-key exchanges and private-key dependencies.</li>
+  <li>Use analytics or AI tools to turn raw CBOM output into a prioritized Plan of Action and Milestones (POA&amp;M), with labor hours budgeted over 2-to-5-year windows.</li></ul>
+  <p class="add"><b>Context we added:</b> CycloneDX, the open software-bill-of-materials standard, includes a CBOM format. That makes scan results portable between tools.</p></div></li>
+ <li class="step"><div><h3>Use hybrid protocols (X.509 + KEM)</h3><ul>
+  <li>Layer quantum resistance over what you have: hybrid classical-plus-PQC protocols, specifically X.509 certificates with a Key Encapsulation Mechanism (KEM).</li>
+  <li>Avoid tearing everything down at once. Hybrids buy time while you work through legacy tech debt and repository dependencies.</li></ul></div></li>
+ <li class="step"><div><h3>Write the standards into procurement contracts</h3><ul>
+  <li>Work with procurement so vendor contracts require mission-critical third-party software and infrastructure to be quantum-resistant by a target date (the panel mentioned 2029 or 2030).</li>
+  <li>Require NIST-approved algorithms. The panel named FIPS 203 and FIPS 204 and said they were co-reviewed by NIST and the NSA.</li></ul>
+  <p class="add"><b>Context we added:</b> NIST published three PQC standards in August 2024: <b>FIPS 203</b> (ML-KEM, for key exchange), <b>FIPS 204</b> (ML-DSA, signatures) and <b>FIPS 205</b> (SLH-DSA, hash-based signatures). The summary we worked from calls them "the FIPS 200 series"; FIPS 200 is an unrelated older standard, so cite the numbers individually.</p></div></li>
+ <li class="step"><div><h3>Automate certificate lifecycles for crypto agility</h3><ul>
+  <li>Certificate lifetimes are shrinking fast, toward 47 days and possibly shorter.</li>
+  <li>Automate PKI and TLS certificate management across applications, microservices and non-human identities, so you can swap algorithms quickly when you need to.</li></ul>
+  <p class="add"><b>Context we added:</b> the 47-day figure comes from the CA/Browser Forum's 2025 decision to cut public TLS certificate lifetimes in stages, from 398 days to 47 days by 2029.</p></div></li>
+ <li class="step"><div><h3>Keep the fundamentals strong</h3><ul>
+  <li>Attackers usually go after basic weaknesses, such as unmonitored DNS servers, domain controllers and cloud misconfigurations, rather than spending quantum computing power.</li>
+  <li>Enforce sound configurations such as TLS 1.3, and monitor both human and non-human identities.</li></ul></div></li>
+ <li class="step"><div><h3>Build literacy and "translators"</h3><ul>
+  <li>Give engineering, IT and security teams basic quantum terms and technical literacy.</li>
+  <li>Bring in people from outside physics, such as product managers, business analysts and finance experts, to translate PQC needs into business cases, ROI and executive alignment.</li></ul></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="check" style="background:var(--soft)"><div class="wrap">
+<h2>Retention check: is your data already exposed?</h2>
+<p class="lede">Step 1 in practice. Move the sliders. Nobody knows when a code-breaking quantum computer will arrive, so try several values for the third slider.</p>
+<div class="calc">
+ <div class="field"><label for="ret">Years the data must stay secret <output id="retO" for="ret">15</output></label><p class="hint">From retention policy, contracts or regulation</p><input id="ret" type="range" min="1" max="30" value="15"></div>
+ <div class="field"><label for="mig">Years to migrate to PQC <output id="migO" for="mig">5</output></label><p class="hint">The panel planned in 2-to-5-year windows</p><input id="mig" type="range" min="1" max="10" value="5"></div>
+ <div class="field"><label for="q">Years until a code-breaking quantum computer <output id="qO" for="q">10</output></label><p class="hint">An assumption; nobody knows the real number</p><input id="q" type="range" min="3" max="30" value="10"></div>
+</div>
+<div class="bar" id="bar" role="img" aria-label=""><div class="seg mig" id="segM">Migrate</div><div class="seg ret" id="segR">Stay secret</div><div class="qline" id="qline"></div></div>
+<div class="axis"><span>Today</span><span id="axisEnd">40 years</span></div>
+<div class="legend"><span><i style="background:light-dark(#d9d2ff,#3b2f7a)"></i>Migration (data still on old crypto)</span><span><i style="background:light-dark(#b9e6cc,#1f4d33)"></i>Time the data must stay secret after migration</span><span><i style="background:var(--bad)"></i>Quantum computer assumed here</span></div>
+<div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+<p class="note">This simplifies on purpose: it treats data created at the end of migration as the last data still protected by old cryptography. Data you already hold is in the same position or worse.</p>
+</div></section>
+
+<section class="band" id="terms"><div class="wrap">
+<h2>Terms</h2>
+<dl class="terms">
+ <dt>Superposition</dt><dd>A quantum bit (qubit) can be in a mix of 0 and 1 until it's measured. It's one reason some quantum algorithms can explore many possibilities at once.</dd>
+ <dt>Entanglement</dt><dd>Two particles whose states stay linked, so measuring one tells you about the other. QKD relies on this kind of effect.</dd>
+ <dt>Harvest now, decrypt later (HNDL)</dt><dd>Stealing encrypted data today and storing it until a quantum computer can break the encryption.</dd>
+ <dt>Post-quantum cryptography (PQC)</dt><dd>New public-key algorithms that run on ordinary computers and are believed to resist quantum attacks. Standardized by NIST in FIPS 203, 204 and 205.</dd>
+ <dt>Quantum key distribution (QKD)</dt><dd>Sharing encryption keys over a quantum channel (usually photons over fiber), where eavesdropping disturbs the signal and can be detected. Needs special hardware.</dd>
+ <dt>CBOM</dt><dd>Cryptographic Bill of Materials: an inventory of every algorithm, key, certificate and protocol in a system and where it's used.</dd>
+ <dt>POA&amp;M</dt><dd>Plan of Action and Milestones: a prioritized, dated list of fixes with owners and budget, a common format in U.S. federal security work.</dd>
+ <dt>X.509</dt><dd>The standard format for digital certificates used in TLS (the padlock in a browser) and most PKI.</dd>
+ <dt>KEM</dt><dd>Key Encapsulation Mechanism: a way to agree on a shared secret key. ML-KEM (FIPS 203) is the NIST post-quantum KEM.</dd>
+ <dt>Hybrid protocol</dt><dd>Using a classical algorithm and a post-quantum one together, so the connection stays safe if either one holds.</dd>
+ <dt>Crypto agility</dt><dd>Being able to swap cryptographic algorithms quickly without rebuilding systems. Automated certificate management is a big part of it.</dd>
+ <dt>Non-human identities</dt><dd>Accounts and credentials used by services, scripts, devices and AI agents rather than people. They often outnumber human accounts.</dd>
+</dl>
+</div></section>
+
+<section class="band" id="notes" style="background:var(--soft)"><div class="wrap">
+<h2>What we checked</h2>
+<ol class="cav">
+ <li><b>These notes come from an AI-generated summary of the recording,</b> not a transcript. They haven't been checked line by line against the video, and none of the content is a direct quote. Watch the recording before quoting a panelist.</li>
+ <li><b>"FIPS 200 series" is a naming slip.</b> The PQC standards are FIPS 203, 204 and 205. FIPS 200 is a 2006 standard on minimum security requirements for federal systems.</li>
+ <li><b>The 2029–2030 target dates are the panel's examples.</b> They match the general direction of U.S. federal guidance (NIST's draft transition plan proposes deprecating today's RSA and elliptic-curve algorithms after 2030 and disallowing them after 2035), but set dates from your own risk and contracts.</li>
+ <li><b>Which tools to use wasn't covered</b> in the summary. "Open-source CBOM scanners" and "AI tools for POA&amp;M" are categories, not recommendations of specific products.</li>
+</ol>
+</div></section>
+
+<section class="band" id="stc"><div class="wrap">
+<h2>For STC: questions to discuss</h2>
+<p class="lede">These are prompts for discussion. None was raised by the panel and none is a decision.</p>
+<div class="two">
+ <div class="card"><h3>Curriculum</h3><ul>
+  <li>Could a security or AI course include a lab where students run an open-source CBOM scan on a sample repository and turn the output into a POA&amp;M?</li>
+  <li>Where would a short unit on PQC and crypto agility fit in existing cybersecurity coursework?</li></ul></div>
+ <div class="card"><h3>Short courses and workforce</h3><ul>
+  <li>The panel's "translator" role (business analysts, product managers, finance) fits a non-technical audience. Is "quantum literacy for professionals" a candidate CityUx short course or micro-credential?</li>
+  <li>Could panelists or the Center for Cybersecurity Innovation co-teach or guest-lecture it?</li></ul></div>
+ <div class="card"><h3>Our own systems</h3><ul>
+  <li>Which university data (student records, research data) must stay confidential for 10+ years, and does IT have a crypto inventory for it?</li></ul></div>
+</div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap"><p class="note">Source: <a href="https://youtu.be/uHMhhqQw2Bc" target="_blank" rel="noopener">CityU Quantum Security and Resilience Forum recording (YouTube)</a>, Nov 21, 2026, via an AI-generated summary. <a href="index.html">Back to the STC documentation hub</a>.</p></div></footer>
+
+<script>
+(function(){
+ const r=document.getElementById('ret'),m=document.getElementById('mig'),q=document.getElementById('q');
+ const segM=document.getElementById('segM'),segR=document.getElementById('segR'),ql=document.getElementById('qline'),v=document.getElementById('verdict'),bar=document.getElementById('bar');
+ const SPAN=40;
+ function upd(){
+  const R=+r.value,M=+m.value,Q=+q.value;
+  document.getElementById('retO').textContent=R;document.getElementById('migO').textContent=M;document.getElementById('qO').textContent=Q;
+  const pct=x=>Math.min(100,x/SPAN*100);
+  segM.style.left='0';segM.style.width=pct(M)+'%';
+  segR.style.left=pct(M)+'%';segR.style.width=(pct(M+R)-pct(M))+'%';
+  ql.style.left='calc('+pct(Q)+'% - 1px)';
+  const need=M+R,gap=need-Q;
+  bar.setAttribute('aria-label','Migration takes '+M+' years, then data must stay secret '+R+' more years, ending at year '+need+'. Quantum computer assumed at year '+Q+'.');
+  if(gap>0){v.className='verdict risk';v.textContent='Exposed: '+M+' + '+R+' = '+need+' years, which runs '+gap+' year'+(gap===1?'':'s')+' past the assumed quantum date. Data encrypted with today’s public-key crypto could be read before it stops mattering.';}
+  else{v.className='verdict safe';v.textContent='Inside the margin: '+M+' + '+R+' = '+need+' years, '+(-gap)+' year'+(gap===-1?'':'s')+' before the assumed quantum date. Check again if the date moves closer or migration slips.';}
+ }
+ [r,m,q].forEach(e=>e.addEventListener('input',upd));upd();
+})();
+</script>
+</body>
+</html>

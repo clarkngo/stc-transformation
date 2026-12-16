@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Course Consolidation Review with Garrin Tomko (Dec 16)</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --slate-light: #94a3b8;
+      --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.08);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --green: #16a34a; --green-dim: #f0fdf4;
+      --blue: #1d4ed8; --blue-dim: #eff6ff;
+      --violet: #7c3aed; --violet-dim: #f5f3ff;
+      --amber: #d97706; --amber-dim: #fffbeb;
+      --red: #dc2626; --red-dim: #fef2f2;
+      --teal: #0d9488; --teal-dim: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 900px; margin: 0 auto; padding: 28px 16px 100px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-left: 5px solid var(--violet); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+    .doc-header h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+    .tldr { background: var(--violet-dim); border: 1px solid rgba(124,58,237,0.25); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 28px; }
+    .tldr h2 { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet); }
+    .tldr ul { margin: 0; padding-left: 20px; }
+    .tldr li { margin-bottom: 6px; }
+    .section { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden; }
+    .section-header { display: flex; align-items: center; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid var(--border); }
+    .section-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .section-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.82rem; color: var(--slate); margin-top: 2px; }
+    .section-body { padding: 18px 24px; }
+    .section-body p { margin: 0 0 10px; }
+    .icon-teal { background: var(--teal-dim); } .icon-violet { background: var(--violet-dim); }
+    .icon-amber { background: var(--amber-dim); } .icon-green { background: var(--green-dim); } .icon-blue { background: var(--blue-dim); } .icon-red { background: var(--red-dim); }
+    .callout { border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin: 14px 0 0; }
+    .callout.blue { background: var(--blue-dim); border-left: 4px solid var(--blue); }
+    .callout.amber { background: var(--amber-dim); border-left: 4px solid var(--amber); }
+    .callout.red { background: var(--red-dim); border-left: 4px solid var(--red); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
+    td:first-child { font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    ul.tight { margin: 0 0 10px; padding-left: 20px; }
+    ul.tight li { margin-bottom: 4px; }
+    h3 { font-size: 0.95rem; margin: 18px 0 6px; }
+    h3:first-child { margin-top: 0; }
+    .fit { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; padding: 1px 8px; white-space: nowrap; }
+    .fit.ok { background: #dcfce7; color: #15803d; }
+    .fit.gap { background: var(--red-dim); color: #b91c1c; border: 1px solid rgba(220,38,38,0.25); }
+    .fit.part { background: var(--amber-dim); color: #b45309; border: 1px solid rgba(217,119,6,0.3); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    .pane { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .pane .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+    .pane p:last-child, .pane ul:last-child { margin-bottom: 0; }
+    .take { border-left: 4px solid var(--teal); background: var(--teal-dim); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin: 14px 0 0; }
+    .take .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .take p:last-child { margin-bottom: 0; }
+    .people { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.86rem; }
+    .people li { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+    .people li strong { display: block; font-size: 0.88rem; }
+    .ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--slate); }
+    code { font-size: 0.85em; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    a { color: var(--blue); }
+    @media (max-width: 640px) { .doc-header { padding: 22px 18px; } .section-body { padding: 16px; } .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav-row"><a href="index.html">← STC Docs Hub</a><span>·</span><a href="bsai-hub.html">BSAI Hub</a><span>·</span><a href="teaching-framework-hub.html">Teaching Framework Hub</a><span>·</span><a href="ai410-jin-feedback-discussion.html">Jin's feedback vs AI 410</a><span>·</span><a href="ai410-faculty-interview.html">Term Project Interview</a></nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Meeting notes · Course consolidation · Instructional design review</div>
+    <h1>Course Consolidation Review with Garrin Tomko</h1>
+    <p class="subtitle">The STC team took its plan for leaner courses (fewer submissions, same content) to Garrin Tomko from instructional design for an evidence-based read. Garrin commented on the Muddiest Point and Concept Debate, merging HOS and PE, team projects, the Term Project interview, proctored exams and Brightspace maintenance. Richard raised concerns about synchronous work and attendance compliance in the meeting chat.</p>
+    <div class="meta-row">
+      <span class="meta-chip">📅 Dec 16, 2026</span>
+      <span class="meta-chip">🎙️ ~55 min recording</span>
+      <span class="meta-chip">👥 Garrin, Sam, Scott, Brian, Richard, Clark</span>
+      <span class="meta-chip">🔒 Discussion only, no changes applied</span>
+    </div>
+  </header>
+
+  <div class="callout blue" style="margin: 0 0 14px;"><strong>BSAI reminder:</strong> the standing rules for AI 410 / 420 / 430 / 440 are in the <a href="bsai-course-design-constraints.html">course design constraints</a>. <strong>Possible conflict:</strong> a proctored final exam (Integrity Advocate) is a tool students would use outside Codespaces, and it may have a cost per seat (rule 3, free first). It's an institutional tool, not a HOS tool, but check the cost before proposing it for a BSAI course. Everything else discussed fits the rules. The five two-week modules Clark described are rule 4 as it stands.</div>
+  <div class="callout amber" style="margin: 0 0 28px;"><strong>Source:</strong> summarized from an automatic transcript of the recording plus the chat screenshot. Speaker attributions come from context and names said aloud, so a few could be off. The opening minutes (a faculty member's points on AI-resistant questions, the update process and office hours) came before the recording was fully underway.</div>
+
+  <div class="tldr">
+    <h2>In short</h2>
+    <ul>
+      <li><strong>Merging HOS and PE: Garrin endorses it.</strong> The build and the program should be one assignment ("skill build, demonstrate"). Fewer, larger items look less overwhelming to students than many small ones. AI 410's AI Challenge already does this.</li>
+      <li><strong>Muddiest Point and Concept Debate: reframe, don't just score.</strong> Garrin likes folding the MP into the Concept Debate and recasting it as <em>"what would you like us to cover more of?"</em>, with current events as an option, so students don't have to admit confusion. That matches the <a href="ai410-jin-feedback-discussion.html#mp-line">"Muddiest so far" line</a> proposed on Dec 1. Clark suggested collecting the answers on a per-term "students asked for this" page.</li>
+      <li><strong>Team projects grade what was built, not what each person learned.</strong> Garrin's model from Embry-Riddle's MS in Space Operations: a given scenario, a role per student, each graded on their own deliverable. Teams belong near the end of a program, not in foundation courses.</li>
+      <li><strong>Interview vs proctored exam.</strong> Garrin cautioned that interviews burden instructors, who also need to be able to judge novel projects. He recommended a proctored final exam (his MATH 107 pilot with Integrity Advocate worked without problems and exposed weak weekly-quiz scores). Keep one-on-one only where the outcome is defending choices. Proctor strategically, at the points where knowledge should be mastered, not in every course.</li>
+      <li><strong>Richard: synchronous work and compliance.</strong> Many CityU students choose it for being asynchronous, and LDA rules mean a student with no attendance for about 25–28 days must be withdrawn. Clark replied that the interview is planned <strong>once per course</strong>, in place of the team presentation. Sam and Garrin agreed that's workable if it's disclosed in advance.</li>
+      <li><strong>Knowledge Checks:</strong> Garrin's view is that any KC can be answered with AI. Clark said AI 410 is moving to larger, scenario-based banks with unlimited attempts. Garrin suggested short-answer checks with a model answer students compare against, building toward the exam.</li>
+      <li><strong>Maintenance:</strong> Garrin suggested Brightspace's Learning Object Repository with dynamic links so a master change reaches every section. Clark noted AI 410 already does this differently: Brightspace links to the Lesson Lab on GitHub Pages, so content changes without touching the shell.</li>
+    </ul>
+  </div>
+
+  <section class="section" id="who">
+    <div class="section-header"><div class="section-icon icon-blue">👥</div><div><h2>Who was there</h2><div class="section-sub">As heard on the recording</div></div></div>
+    <div class="section-body">
+      <ul class="people">
+        <li><strong>Garrin Tomko</strong>Instructional design (reviewer)</li>
+        <li><strong>Sam Chung</strong>Chair, joining from Korea</li>
+        <li><strong>Scott</strong>Faculty</li>
+        <li><strong>Brian</strong>Program management</li>
+        <li><strong>Richard</strong>Student-facing operations</li>
+        <li><strong>Clark Ngo</strong>BSAI course build</li>
+      </ul>
+      <p style="margin-top:12px;font-size:0.9rem;color:var(--slate)">A faculty member opened the recording with three points: assignments need questions whose answers can't be pasted from AI, the course-change process has too many hand-offs, and instructor office hours matter because the program promises access to working practitioners. Students may not come because office hours aren't announced at the start of the term. Jin Chang's earlier feedback (that Concept Debates are easy to beat with AI) was mentioned too.</p>
+    </div>
+  </section>
+
+  <section class="section" id="plan">
+    <div class="section-header"><div class="section-icon icon-teal">🧩</div><div><h2>What the team presented</h2><div class="section-sub">Clark and Brian, ~04:30–10:15</div></div></div>
+    <div class="section-body">
+      <h3>AI 410: fewer submissions, same content (Clark)</h3>
+      <ul class="tight">
+        <li>Ten one-week topics become <strong>five two-week modules</strong>. Modules 1–4 each hold two former topics, which halves the number of submissions right away. Module 5 gives two weeks to the team project, with guidance on producing better work.</li>
+        <li>An <a href="https://cityuseattle.github.io/ai410/start-here/ai-use.html">AI Use Guide</a> marks each activity as AI, partial AI, or no AI. The "no AI" parts can't actually be checked.</li>
+        <li>Swap presentations for a <strong>job-interview-style</strong> conversation about the project. AI can script a presentation, and five-minute Q&amp;A rarely goes deep. Students get a prep guide. See the <a href="ai410-faculty-interview.html">interview design</a>.</li>
+        <li>Process: agree on what context each stakeholder needs, so work with AI iterates less. AI also makes it practical to maintain more material.</li>
+      </ul>
+      <h3>Team project (Brian)</h3>
+      <ul class="tight">
+        <li>Cut team-project submissions from four to two.</li>
+        <li>Form teams without grading the formation. Teams are encouraged, but an individual submission is allowed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="garrin">
+    <div class="section-header"><div class="section-icon icon-violet">🎓</div><div><h2>Garrin's review, point by point</h2><div class="section-sub">Framed as evidence-based: practical and statistical significance, ~10:15–48:40</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Topic</th><th>What Garrin said</th><th>Fit with AI 410 today</th></tr></thead>
+        <tbody>
+          <tr><td>Content vs activities</td><td>Content is "like air": you don't remove the macro knowledge students leave with, you change how often and how you probe the micro. Collapse activities, keep content.</td><td><span class="fit ok">Aligned</span> That's the five-module plan.</td></tr>
+          <tr><td>Muddiest Point</td><td>Scoring the MP motivates students to do it, but a struggling student may not "click" until Friday and is then behind students who used AI early. That pushes honest students toward AI. Fold it into the Concept Debate and ask <em>what do you want covered more?</em> A current event related to the topic is a valid answer. "Less work, more investment."</td><td><span class="fit part">Partly</span> Matches the proposed "Muddiest so far" line inside CD Stage 1. The "cover more of" wording is new.</td></tr>
+          <tr><td>HOS + PE</td><td>Great idea. Separate items let the link between hands-on and programming decay. One assignment reads as one task, not a "plate of hors d'oeuvres".</td><td><span class="fit ok">Done</span> The AI Challenge (Part A Build, Part B Apply).</td></tr>
+          <tr><td>Team projects</td><td>Team grades measure what was created, not what each person learned, and peer ratings give "no good data". Use a scenario with assigned roles and grade each role's deliverable (Embry-Riddle MS Space Operations). Ask whether the job really is done in teams, and whether students are cooperating (blending knowledge) or just collaborating (assembling parts). Teams fit late in a program, not in foundation courses.</td><td><span class="fit part">To discuss</span> AI 410's Term Project is pitch-and-join with a shared repo. A given scenario with roles would be a design change.</td></tr>
+          <tr><td>Interviews</td><td>Asking every instructor to meet every student will get "more pushback than you ever imagined". Instructors also need to be able to assess a novel approach. Keep one-on-one only where the outcome is persuading or defending choices. Future option: an AI bot that reads the project and asks probing follow-ups (Sam has seen a conference demo with 90-second answers).</td><td><span class="fit part">Tension</span> AI 410 has one 15-minute interview worth 200 of the Term Project's 400 points.</td></tr>
+          <tr><td>Proctored exam</td><td>His MATH 107 final used Integrity Advocate with no glitches or flags: camera on, no extra monitors, timed questions. Students did more homework and asked more questions knowing it was coming. Scores were the lowest he's seen on the same exam (same concepts, new values), and one student with 100% on the weekly quizzes failed. Recommend <strong>strategic proctoring</strong> at the points where mastery is expected (e.g. a gateway course, or a 400-level course before the 500 level), not everywhere.</td><td><span class="fit gap">Not in AI 410</span> Sam and Scott proposed proctoring about three years ago. It's on hold for the university's testing decision and budget.</td></tr>
+          <tr><td>Knowledge Checks</td><td>"Anything you do in a knowledge check is vulnerable to AI." Model from an ETS-trained instructor: weekly short-answer questions, then a representative answer to compare against. Students spot their gaps and build on what they already know. Points for completion, building toward a midterm or final.</td><td><span class="fit part">Partly</span> AI 410 KCs are best-attempt score banks, now scenario-based with unlimited attempts.</td></tr>
+          <tr><td>Course maintenance</td><td>Keep master HTML pages (labs, project descriptions) in a separate shell and link them with dynamic Learning Object Repository links, so an update reaches every live section without re-copying. Only non-substantive changes (nothing that alters the syllabus agreement or outcomes) should go this way.</td><td><span class="fit ok">Same idea</span> AI 410 links Brightspace to the GitHub Pages Lesson Lab. Brightspace keeps only submissions, links and the KCs.</td></tr>
+          <tr><td>Assessment focus</td><td>"Are we testing what they know, or how they know it?" When we fixate on AI use and plagiarism we stop assessing knowledge. A thesis defense checks that you hold the knowledge, not whether you did the work alone.</td><td>Framing for the interview debate.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clark">
+    <div class="section-header"><div class="section-icon icon-green">💬</div><div><h2>Clark's responses in the meeting</h2><div class="section-sub">~23:35–27:00, ~39:35–41:35, ~47:00–48:10, ~51:35</div></div></div>
+    <div class="section-body">
+      <ul class="tight">
+        <li><strong>Team projects, from the student side:</strong> there are four kinds of team (novice or expert leader, novice or expert members). An expert leader ends up doing the work, and an idea someone else owns lets you coast. What helped in a recent team: an interactive study guide the whole team used to "defend it to the core". AI let teammates drill down on what they were defending.</li>
+        <li><strong>Student-wanted topics:</strong> because AI 410's content lives on an external site, a per-term page could collect what students asked to learn as supplementary exploration.</li>
+        <li><strong>Moving the CD to Week 2 of a module</strong> risks losing the Week 1 check-in needed for attendance and financial aid. That's one reason the MP matters. Garrin's reply: students already log in for other work, and a single login is enough, so don't create an activity just to record attendance.</li>
+        <li><strong>AI detectors:</strong> teammates afraid of detectors rewrote correct technical terms (e.g. "locally hosted" became "home installed"). Agreed not to assess with detectors.</li>
+        <li><strong>Evaluation skills:</strong> exploring a novice track (<a href="https://github.com/cityuseattle/ai410/pull/23">draft on AIC 1</a>) and a <a href="https://clarkngo.github.io/judgment-sim/">judgment simulator</a>, building on the CEAU work with Jim O'Farrell.</li>
+        <li><strong>Knowledge Checks:</strong> moving from two graded attempts to larger, better, scenario-based banks with unlimited attempts, which leaves little reason to use AI on them. A proctored final would still be a real deterrent.</li>
+        <li><strong>Instructor ramp-up:</strong> AI 410 has an <a href="ai410-faculty-interview-guide.html">instructor guide</a> as well as answer keys. Scott's concern stands: new instructors don't always receive the know-how, and a guide can't guarantee delivery.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="sync">
+    <div class="section-header"><div class="section-icon icon-red">⏱️</div><div><h2>Synchronous work and attendance compliance</h2><div class="section-sub">Richard's chat notes and the discussion at ~49:00–50:40</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">Richard's concern</div>
+          <ul class="tight">
+            <li>Many students choose CityU <em>because</em> it's asynchronous: no camera, email is fine. Part of the population is introverted.</li>
+            <li>A capstone is synchronous once per program. A bi-weekly interview would be a recurring synchronous component, which could hurt enrollment for current students.</li>
+            <li>Get buy-in from continuing students before enrolling them in affected classes, as was needed when MSCY tried bi-weekly synchronous cohort meetings.</li>
+            <li><strong>LDA:</strong> last date of attendance is about 25–28 days. A student absent three weeks in a row must be withdrawn, because by Week 4 the program is out of compliance (financial aid, veterans and others). Bi-weekly-only attendance points would force a withdrawal after one miss.</li>
+          </ul>
+        </div>
+        <div class="pane"><div class="lbl">Clark's reply and the outcome</div>
+          <ul class="tight">
+            <li>The interview is planned <strong>once per course</strong>, replacing or modifying the team project presentation. It isn't bi-weekly.</li>
+            <li>Sam: is once per quarter OK? Answer: yes, <strong>if it's disclosed ahead of time</strong>.</li>
+            <li>Attendance should come from weekly asynchronous work (CD, KC), not from the interview.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="take"><div class="lbl">Implication for AI 410</div><p>The current design already fits: one Week 9–10 interview, weekly CD and KC deadlines. Two things to make explicit: (1) say in the catalog and syllabus that there is <strong>one scheduled 15-minute live session</strong>, with flexible slots and camera expectations stated; (2) keep a gradable asynchronous activity every week so LDA never relies on the interview. Note that Garrin's single-login view and Clark's Week 1 check-in concern weren't settled.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="section-header"><div class="section-icon icon-amber">✅</div><div><h2>Open questions and follow-ups</h2><div class="section-sub">Nothing was decided. Sam will pick the thread up with the PD and PM team after returning from Korea.</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Owner</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Interview vs proctored exam vs both</td><td>Team</td><td>Garrin's alternative to the interview. It depends on the university's proctoring decision and budget (Scott: still waiting). It could pair a proctored final with a shorter defense.</td></tr>
+          <tr><td>Disclose the once-per-course live session</td><td>Clark / Richard</td><td>Wording for syllabus and advising, and buy-in from continuing students per Richard.</td></tr>
+          <tr><td>MP reframed as "what should we cover more?"</td><td>Clark</td><td>Compare with the "Muddiest so far" line from Dec 1. Consider a per-term page of student-requested topics.</td></tr>
+          <tr><td>Team project: roles and scenario</td><td>Brian / Clark</td><td>Consider a given scenario with role-based individual deliverables, and two submissions instead of four.</td></tr>
+          <tr><td>Short-answer KC with a model answer</td><td>Clark</td><td>Could sit alongside the scenario banks as a self-check that builds toward a final.</td></tr>
+          <tr><td>Office hours visibility</td><td>Team</td><td>Instructors announce office hours at the start of the term, and student workers share them.</td></tr>
+          <tr><td>Follow-up with Garrin</td><td>Clark</td><td>Clark will send AI 410 materials for review. Garrin offered sessions on using Brightspace.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:12px;font-size:0.88rem;color:var(--slate)">Related: <a href="ai410-jin-feedback-discussion.html">Jin's feedback vs AI 410</a> · <a href="ai410-faculty-interview.html">Term Project Interview</a> · <a href="ai410-faculty-interview-guide.html">Interview instructor guide</a> · <a href="ai410-revamp-plan.html">AI 410 revamp plan</a> · <a href="webinar-thinking-record-ai410-alignment.html">Thinking Record vs AI 410</a></p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

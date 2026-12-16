@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum security: what I learned and where CityU fits</title>
+<meta name="claude:search" content="A shareable write-up of takeaways from a university quantum security and resilience panel, with research on post-quantum cryptography deadlines and the regional quantum landscape. It opens with a countdown timeline of migration milestones, then proposes how a university can position itself as a quantum-safe workforce educator. Acronyms and jargon carry hover or tap definitions for non-specialists. A positioning memo and briefing in black, white and mint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0c0d0d,#f2f4f3);--mute:light-dark(#545a58,#a7aeab);
+--line:light-dark(#dcdfde,#2a2e2d);--soft:light-dark(#f3f5f4,#161918);
+--mint:#b8f5d0;--mintink:#0c0d0d;--acc:light-dark(#0c0d0d,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:700;margin:8px 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,64px) 0}
+.alt{background:var(--soft)}
+.nav{display:flex;gap:20px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);font-size:14px;background:var(--bg)}
+.nav a{white-space:nowrap}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+.kick{font-size:14px;color:var(--mute);margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.field{background:var(--mint);color:var(--mintink);padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.field .kick{color:#2b3a32}
+.big{font-size:clamp(52px,7.5vw,104px);white-space:nowrap;font-weight:700;line-height:.95;margin:18px 0 6px}
+.field p{margin:0 0 12px}
+.clock{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.clock h2{font-size:22px}
+.rows{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+.row .d{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;padding-top:2px}
+.row .t{font-size:14.5px;line-height:1.4}
+.track{height:10px;background:var(--soft);border-radius:5px;margin-bottom:5px;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;background:var(--ink)}
+.row.past .fill{background:var(--line)}
+.row.past .t{color:var(--mute)}
+.row.key .fill{background:#1f9d5c}.row.key .t{font-weight:700}
+.row small{color:var(--mute);font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:20px}
+.take{border-top:2px solid var(--ink);padding-top:12px}
+.take .n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:15px;color:var(--mute)}
+.take p{margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:20px}
+.fact .v{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,42px);line-height:1}
+.fact p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.fact.hl .v{background:var(--mint);color:var(--mintink);display:inline-block;padding:0 6px}
+.statement{font-family:"Space Grotesk",sans-serif;font-size:clamp(22px,2.8vw,30px);line-height:1.25;font-weight:500;max-width:34ch;border-left:8px solid var(--mint);padding-left:18px;margin:10px 0 26px}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.asset{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.asset p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:900px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phase h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.phase h3 span{font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:var(--mute)}
+.phase.now h3{border-bottom-color:var(--mint);border-bottom-width:6px}
+.move{margin:0 0 16px}
+.move b{display:block}
+.move p{margin:3px 0 0;font-size:15px}
+.move .who{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+ul.plain{padding-left:20px;margin:8px 0 0}ul.plain li{margin-bottom:8px}
+ol.src{padding-left:20px;font-size:14.5px}ol.src li{margin-bottom:6px}
+.note{font-size:13.5px;color:var(--mute)}
+blockquote{margin:16px 0 0;font-family:"Space Grotesk",sans-serif;font-size:20px;line-height:1.3;max-width:40ch}
+blockquote cite{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:6px;font-style:normal}
+.tip{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:2px}
+.tip:hover{text-decoration-style:solid}
+.tip:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#tipbox{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));background:var(--ink);color:var(--bg);font-family:inherit;font-size:14px;line-height:1.45;font-weight:400;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}
+#tipbox[hidden]{display:none}
+#tipbox b{display:block;font-size:14.5px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<nav class="nav scroll" aria-label="Sections">
+ <a href="index.html" data-local>← STC hub</a>
+ <a href="#learned">What I learned</a>
+ <a href="#landscape">The landscape</a>
+ <a href="#position">Where CityU fits</a>
+ <a href="#moves">Moves</a>
+ <a href="#sources">Sources</a>
+</nav>
+
+<header class="hero">
+ <div class="field">
+  <p class="kick">Takeaways from the CityU Quantum Security and Resilience Forum, Nov 21, 2026 · Clark Ngo, School of Technology and Computing · Dec 2026</p>
+  <h1>The quantum deadline that matters is about people, not qubits.</h1>
+  <div class="big" id="yrs">4 years</div>
+  <p><b>until the first federal post-quantum deadline</b> (Dec 31, 2030), when high-value U.S. federal systems must switch to quantum-safe key exchange.</p>
+  <p>Organizations everywhere will need people who can find old cryptography, replace it and explain why it matters. That is a teaching problem, and CityU already teaches cybersecurity to working adults.</p>
+ </div>
+ <div class="clock" aria-labelledby="clockh">
+  <h2 id="clockh">The migration clock</h2>
+  <p class="note" style="margin:0">Bar length is time from today to each date, on a scale that ends in 2035. Grey rows have already happened.</p>
+  <ol class="rows" id="rows"></ol>
+ </div>
+</header>
+
+<section class="band" id="learned"><div class="wrap">
+<h2>What I learned from the panel</h2>
+<p class="note" style="margin:0 0 14px">Terms with a dotted underline have a plain-language definition: hover over them, tap them, or Tab to them.</p>
+<p>Lori Salow Marshall (The Quantum Links™ Group), Neha S. (cryptographic products and PQC migration) and Jake Hammock (former City of Seattle CISO) spoke, and Morgan Zantua, Director of CityU's Center for Cybersecurity Innovation, moderated. Five ideas stayed with me.</p>
+<div class="grid3">
+ <div class="take"><div class="n">1</div><h3>The risk has already started</h3><p>Attackers can copy encrypted data now and decrypt it once a quantum computer can break it ("harvest now, decrypt later"). Anything that must stay secret for 10 to 20 years is exposed today, not on the day the machine arrives.</p></div>
+ <div class="take"><div class="n">2</div><h3>Start with an inventory</h3><p>You can't fix cryptography you can't see. A Cryptographic Bill of Materials (CBOM) lists every algorithm, key and certificate, and becomes a dated, budgeted migration plan over 2 to 5 years.</p></div>
+ <div class="take"><div class="n">3</div><h3>Hybrid beats rip-and-replace</h3><p>Running a classical and a post-quantum algorithm together adds protection without tearing out working systems, which buys time to pay down legacy tech debt.</p></div>
+ <div class="take"><div class="n">4</div><h3>Contracts and automation do the heavy lifting</h3><p>Write NIST's post-quantum standards into vendor contracts with target dates, and automate certificate renewal. Certificate lifetimes are shrinking toward 47 days, so manual renewal won't keep up.</p></div>
+ <div class="take"><div class="n">5</div><h3>The field needs translators</h3><p>You don't need a physics degree. Product managers, analysts and finance people who learn the basics are needed to turn PQC into business cases and executive decisions. Basic hygiene matters too: attackers still go for the unmonitored DNS server before any quantum shortcut.</p></div>
+</div>
+<p class="note" style="margin-top:22px">Fuller notes, with a retention-check calculator, are on the <a href="quantum-security-forum-2026-11-21.html" data-local>forum notes page</a><span data-local>.</span><span data-remote hidden>, and the recording is on <a href="https://youtu.be/uHMhhqQw2Bc" target="_blank" rel="noopener">YouTube</a>.</span></p>
+</div></section>
+
+<section class="band alt" id="landscape"><div class="wrap">
+<h2>What further research adds</h2>
+<p>I checked the panel's points against current sources (Dec 2026). The deadlines are firmer than the panel suggested, and Washington has a strong quantum industry but has done little on the workforce side.</p>
+<div class="facts">
+ <div class="fact hl"><div class="v">2030 / 2031</div><p>Executive Order 14412 requires federal high-value and high-impact systems to move to post-quantum key establishment by 2030 and signatures by 2031. The overall federal target stays 2035 (NSM-10).</p></div>
+ <div class="fact"><div class="v">Oct 27, 2026</div><p>NIST released its final transition roadmap (NIST IR 8547). It says to prioritize FIPS 203 (ML-KEM) for long-lived sensitive data and accepts hybrid approaches.</p></div>
+ <div class="fact"><div class="v">200 → 47 days</div><p>Maximum public TLS certificate life: 200 days since Mar 2026, 100 from Mar 2027 and 47 from Mar 2029 (CA/Browser Forum ballot SC-081).</p></div>
+ <div class="fact"><div class="v">~3 : 1</div><p>Open quantum jobs per qualified worker, per a January estimate by the Quantum Economic Development Consortium's CEO (as cited in <i>The National Interest</i>). Not all of these jobs need a PhD.</p></div>
+</div>
+<blockquote>"We are in a workforce shortage — plain and simple."<cite>James Kushmerick, NIST, to the House Science Committee, Jan 2026 (via FedScoop)</cite></blockquote>
+<div class="two" style="margin-top:30px">
+ <div><h3>Washington's quantum industry</h3><ul class="plain">
+  <li><b>Northwest Quantum Nexus</b>, started in 2019 by Microsoft, the University of Washington and Pacific Northwest National Laboratory (PNNL), now also includes WSU, IonQ, the University of Oregon, AWS and Boeing.</li>
+  <li><b>IonQ's Bothell facility</b> is described as the first dedicated U.S. quantum computer factory, with about 100 staff. In April 2026 the state put $500,000 into its expansion, Washington's first direct investment in quantum.</li>
+  <li>A 2026 report from the Washington Technology Industry Association (WTIA), NQN and the state Department of Commerce found the state has the nation's deepest bench of quantum assets but has won almost none of the federal funding.</li></ul></div>
+ <div><h3>What that means for us</h3><ul class="plain">
+  <li>The region's hardware and research seats are taken: UW, WSU, PNNL, Microsoft and IonQ.</li>
+  <li>The open gap is <b>applied, career-ready talent</b>: technicians, security engineers doing PQC migration, and the business translators the panel described.</li>
+  <li>That second group sits within cybersecurity and IT, where CityU already holds a national designation and teaches working adults.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="position"><div class="wrap">
+<h2>Where City University of Seattle fits</h2>
+<p class="statement">CityU shouldn't try to build qubits. It can become the Pacific Northwest's place where working professionals learn to make organizations quantum-safe.</p>
+<h3 style="margin-bottom:12px">What we already have</h3>
+<div class="assets">
+ <div class="asset"><h3>National cyber designation</h3><p>CityU is a National Center of Academic Excellence in Cyber Defense (NSA/DHS), per the Center for Cybersecurity Innovation (C4CyI).</p></div>
+ <div class="asset"><h3>A convening center</h3><p>C4CyI hosted this forum and co-hosts the quarterly Applied Research Symposium with STC, so a quantum series has a home.</p></div>
+ <div class="asset"><h3>Cryptography already in the curriculum</h3><p>BS and MS Cybersecurity (including CY 615 Cryptography), the Systems Security certificate, and the DIT's smart and secure systems focus.</p></div>
+ <div class="asset"><h3>Career changers</h3><p>Preparatory courses (CS 11A/11B) bring people from other fields into graduate study. These are the translators the panel described.</p></div>
+ <div class="asset"><h3>A K–12 teacher pipeline</h3><p>An NSA-funded grant ($700,000) for the NCAE-C Cybersecurity High School Innovation (CHI) project develops high school cybersecurity teachers.</p></div>
+ <div class="asset"><h3>A short-course channel</h3><p>CityUx short courses and micro-credentials reach professionals who won't enroll in a full degree.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="moves"><div class="wrap">
+<h2>Moves, from cheapest to most ambitious</h2>
+<p>These are proposals for discussion, not decisions. Anything that changes a program needs the usual curriculum approval.</p>
+<div class="phases">
+ <div class="phase now"><h3>Now <span>next 2 quarters</span></h3>
+  <div class="move"><b>Add a PQC unit to existing crypto courses</b><p>Cover ML-KEM and ML-DSA, hybrid TLS and crypto agility, plus a CBOM lab where students scan a sample repo and write a migration plan. It can run in a browser codespace on free, open-source tools.</p><span class="who">STC cybersecurity faculty</span></div>
+  <div class="move"><b>Make the forum a series</b><p>Hold a follow-up session with C4CyI on CBOM and PQC migration in practice, and invite regional employers and NQN members.</p><span class="who">C4CyI + STC</span></div>
+  <div class="move"><b>Offer PQC topics for student projects</b><p>Applied Research Symposium projects, capstones and DIT research on the cost and sequencing of migration.</p><span class="who">Faculty advisors</span></div>
+ </div>
+ <div class="phase"><h3>Next <span>6–18 months</span></h3>
+  <div class="move"><b>"Quantum literacy for professionals" short course</b><p>A non-technical CityUx course for managers, analysts and finance staff: what's at risk, how to read a CBOM, what to put in contracts. It follows the panel's point about translators.</p><span class="who">CityUx</span></div>
+  <div class="move"><b>A stackable quantum-safe security micro-credential</b><p>A practitioner credential in PQC migration and certificate automation that counts toward the MS Cybersecurity.</p><span class="who">STC + curriculum committee</span></div>
+  <div class="move"><b>Student readiness assessments for employers</b><p>Supervised student teams run CBOM and retention checks for small businesses, nonprofits and local agencies. Students get real cases and the region gets capacity.</p><span class="who">Corporate partnerships</span></div>
+ </div>
+ <div class="phase"><h3>Later <span>18+ months</span></h3>
+  <div class="move"><b>Join the regional workforce effort</b><p>Offer CityU to Northwest Quantum Nexus and the WTIA as the partner for working adults on applied quantum-safe talent, alongside the research universities.</p><span class="who">Leadership</span></div>
+  <div class="move"><b>Extend the teacher pipeline</b><p>Add a quantum-safe unit to the high-school cybersecurity teacher work funded through CHI.</p><span class="who">C4CyI</span></div>
+  <div class="move"><b>Pursue workforce funding</b><p>Federal and state quantum workforce money is being debated, including reauthorization of the National Quantum Initiative. A track record from the moves above makes CityU a credible applicant.</p><span class="who">Grants office</span></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div><h2>What we should avoid</h2><ul class="plain">
+  <li>Claiming quantum computing research or hardware expertise we don't have.</li>
+  <li>"Quantum-proof" marketing. The standards say quantum-resistant, and no one can promise more.</li>
+  <li>Courses that need paid cloud quantum hardware or paid keys to finish. Free and open-source tools first.</li></ul></div>
+ <div><h2>Open questions</h2><ul class="plain">
+  <li>Is the CAE-CD designation current? A 2019 CityU release dated it through 2024, and C4CyI's site says "since 2014". Confirm before using it in external copy.</li>
+  <li>Who owns this: C4CyI, STC, or both together?</li>
+  <li>Would the panelists advise, guest-lecture or help shape the short course?</li></ul></div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<p class="note">Checked Dec 15–16, 2026. Some Washington figures come from news coverage, not the underlying report.</p>
+<ol class="src">
+ <li>CityU Quantum Security and Resilience Forum recording, Nov 21, 2026. <a href="https://youtu.be/uHMhhqQw2Bc" target="_blank" rel="noopener">youtu.be/uHMhhqQw2Bc</a></li>
+ <li>NIST, "NIST report provides guidelines for transition to post-quantum cryptography," Oct 27, 2026 (NIST IR 8547; EO 14412; NSM-10). <a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography" target="_blank" rel="noopener">nist.gov</a></li>
+ <li>Help Net Security, "NIST starts the countdown to retire quantum-vulnerable encryption," Oct 28, 2026. <a href="https://www.helpnetsecurity.com/2026/10/28/nist-post-quantum-cryptography-migration-roadmap/" target="_blank" rel="noopener">helpnetsecurity.com</a></li>
+ <li>CA/Browser Forum, Ballot SC-081v3, schedule of reducing certificate validity, Apr 2025. <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" target="_blank" rel="noopener">cabforum.org</a></li>
+ <li>FedScoop, "Quantum workforce isn't meeting demand, federal officials tell lawmakers," 2026. <a href="https://fedscoop.com/quantum-workforce-meeting-demand-federal-officials-tell-lawmakers/" target="_blank" rel="noopener">fedscoop.com</a></li>
+ <li><i>The National Interest</i>, "Why the US needs a quantum workforce," 2026. <a href="https://nationalinterest.org/blog/techland/why-the-us-needs-a-quantum-workforce" target="_blank" rel="noopener">nationalinterest.org</a></li>
+ <li>GeekWire, "New report offers Washington state a way out of its quantum conundrum," 2026. <a href="https://www.geekwire.com/2026/new-report-offers-washington-state-a-way-out-of-its-quantum-conundrum/" target="_blank" rel="noopener">geekwire.com</a></li>
+ <li>Northwest Quantum Nexus, "Washington has the pieces for a quantum ecosystem…," Apr 14, 2026, and About page. <a href="https://nwquantum.uw.edu/2026/04/14/washington-has-the-pieces-for-a-quantum-ecosystem-now-the-state-needs-a-game-plan-and-money/" target="_blank" rel="noopener">nwquantum.uw.edu</a> · <a href="https://nwqn.org/about" target="_blank" rel="noopener">nwqn.org</a></li>
+ <li>CityU Center for Cybersecurity Innovation. <a href="https://c4cyi.cityu.edu/" target="_blank" rel="noopener">c4cyi.cityu.edu</a></li>
+ <li>CityU, "City University of Seattle receives NSA award to develop high school cybersecurity teachers." <a href="https://cityu.edu/cityu-receives-nsa-award-to-develop-high-school-cybersecurity-teachers/" target="_blank" rel="noopener">cityu.edu</a></li>
+ <li>CityU, CAE-CDE designation release (2019). <a href="https://cityu.edu/city-university-of-seattle-designated-as-a-national-center-of-academic-excellence-in-cyber-defense-education-cae-cde/" target="_blank" rel="noopener">cityu.edu</a></li>
+</ol>
+</div></section>
+
+<script>
+{
+ const local=location.protocol==='file:'||location.hostname==='localhost'||location.hostname.endsWith('github.io');
+ if(!local){document.querySelectorAll('[data-local]').forEach(e=>e.hidden=true);document.querySelectorAll('[data-remote]').forEach(e=>e.hidden=false);}
+ const M=[
+  ['Aug 2024','2024-08-13','NIST publishes the first post-quantum standards: FIPS 203, 204 and 205'],
+  ['Mar 2026','2026-03-15','Public TLS certificates capped at 200 days'],
+  ['Oct 2026','2026-10-27','NIST releases its final PQC transition roadmap (IR 8547)'],
+  ['Mar 2027','2027-03-15','TLS certificates capped at 100 days'],
+  ['Mar 2029','2029-03-15','TLS certificates capped at 47 days'],
+  ['Dec 2030','2030-12-31','Federal high-value systems: post-quantum key exchange (EO 14412)',1],
+  ['Dec 2031','2031-12-31','Federal high-value systems: post-quantum signatures (EO 14412)'],
+  ['2035','2035-12-31','Overall federal migration target (NSM-10); NIST to disallow quantum-vulnerable public-key algorithms after 2035']
+ ];
+ const now=new Date(),day=86400000,parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+ const span=(parse('2035-12-31')-now)/day;
+ document.getElementById('rows').innerHTML=M.map(([lab,iso,txt,key])=>{
+  const left=(parse(iso)-now)/day,past=left<=0,w=past?100:Math.max(2,left/span*100);
+  const yrs=past?'done':(left/365.25<1?Math.round(left/30.4)+' months':(left/365.25).toFixed(1)+' years')+' away';
+  return `<li class="row${past?' past':''}${key?' key':''}"><span class="d">${lab}</span><div><div class="track"><div class="fill" style="width:${w}%"></div></div><span class="t">${txt} <small>· ${yrs}</small></span></div></li>`;
+ }).join('');
+ const y=(parse('2030-12-31')-now)/day/365.25;
+ document.getElementById('yrs').textContent=(y>=1?Math.floor(y):Math.round(y*12))+(y>=1?(Math.floor(y)===1?' year':' years'):' months');
+}
+</script>
+<script>
+{
+ /* Glossary tooltips: [variants as they appear in the text, heading, plain-language definition].
+    The first match of each term in each section gets a dotted underline; hover, tap or Tab shows the definition. */
+ const G=[
+  [["post-quantum cryptography","Post-quantum cryptography","PQC","post-quantum","Post-quantum"],"PQC · post-quantum cryptography","New public-key algorithms that run on today's ordinary computers but are designed to resist attack by future quantum computers. It's a software change, with no special hardware needed."],
+  [["quantum-safe","Quantum-safe","quantum-resistant","Quantum-resistant","quantum resistance"],"Quantum-safe / quantum-resistant","Protected against attacks by future quantum computers, usually by switching to post-quantum algorithms. No one can honestly promise \"quantum-proof\"."],
+  [["quantum-vulnerable public-key algorithms","quantum-vulnerable public-key cryptography","quantum-vulnerable"],"Quantum-vulnerable algorithms","Today's public-key algorithms (RSA, elliptic curve) that a large enough quantum computer could break. Symmetric encryption like AES is much less at risk."],
+  [["qubits","qubit"],"Qubit","The basic unit of a quantum computer. A normal bit is 0 or 1. A qubit can hold a blend of both until it is measured."],
+  [["code-breaking quantum computer","quantum computer"],"Quantum computer","A computer that uses quantum physics to do certain calculations far faster. A large, reliable one could break today's public-key encryption (using Shor's algorithm). None that large exists yet."],
+  [["superposition"],"Superposition","A qubit can be in a mix of 0 and 1 at the same time until it's measured. This is part of why some quantum algorithms are so fast."],
+  [["entanglement"],"Entanglement","Two particles whose states stay linked, so measuring one tells you about the other even at a distance. QKD relies on effects like this."],
+  [["harvest now, decrypt later","Harvest now, decrypt later","harvest-now-decrypt-later","HNDL"],"Harvest now, decrypt later (HNDL)","An attacker steals encrypted data today and stores it, planning to decrypt it once a quantum computer can break the encryption. That's why long-lived secrets are already at risk."],
+  [["quantum key distribution","Quantum key distribution","QKD"],"QKD · quantum key distribution","Sending encryption keys as single particles of light over fiber, so that physics reveals any eavesdropper. It needs special hardware and dedicated links, so it complements PQC rather than replacing it."],
+  [["Cryptographic Bill of Materials","CBOM"],"CBOM · Cryptographic Bill of Materials","Like a software bill of materials (SBOM), but for encryption: a list of every algorithm, key, certificate and protocol in your systems and where each is used. It's step one of any migration."],
+  [["CycloneDX"],"CycloneDX","An open standard from the OWASP security community for bills of materials. Its format covers software, hardware and cryptography (CBOM), so scan results can move between tools."],
+  [["Plan of Action and Milestones","POA&M"],"POA&M · Plan of Action and Milestones","A prioritized, dated list of security fixes with owners and budget. It's standard in U.S. federal security compliance."],
+  [["hybrid classical-plus-PQC protocols","Hybrid protocols","hybrid approaches","hybrid TLS","Hybrid","hybrid"],"Hybrid (classical + post-quantum)","Using an old algorithm and a new post-quantum one together on the same connection. An attacker has to break both, so you stay safe if either one holds."],
+  [["Key Encapsulation Mechanism","KEM"],"KEM · Key Encapsulation Mechanism","A way for two computers to end up sharing a secret key: one side locks a random key with the other's public key and sends it over. It's the post-quantum replacement for today's key exchange."],
+  [["ML-KEM"],"ML-KEM","Module-Lattice Key Encapsulation Mechanism, NIST's main post-quantum algorithm for agreeing on a shared secret key (defined in FIPS 203). It was formerly called CRYSTALS-Kyber."],
+  [["ML-DSA"],"ML-DSA","Module-Lattice Digital Signature Algorithm, NIST's main post-quantum signature algorithm (defined in FIPS 204). It was formerly called CRYSTALS-Dilithium."],
+  [["SLH-DSA"],"SLH-DSA","Stateless Hash-based Digital Signature Algorithm (defined in FIPS 205), formerly SPHINCS+. It's slower, but a very conservative backup if lattice-based math is ever broken."],
+  [["post-quantum key exchange","quantum-safe key exchange","post-quantum key establishment","key establishment","key exchange"],"Key exchange / key establishment","How two computers agree on a secret key over a public network before they start encrypting. Today it's usually RSA or elliptic-curve math, which a big quantum computer could break."],
+  [["post-quantum signatures","digital signatures","signatures"],"Digital signature","A mathematical proof that a message, software update or certificate really came from the claimed sender and wasn't changed. It also relies on public-key math, so it needs a quantum-safe replacement too."],
+  [["public-key exchanges","private-key dependencies","public-key","Public-key"],"Public-key cryptography","Encryption that uses a key pair: a public key anyone can use and a private key only the owner holds. It's how strangers on the internet set up secure connections, and it's what quantum computers threaten."],
+  [["RSA"],"RSA","The classic public-key algorithm (1977), used for key exchange and signatures. A large quantum computer could break it."],
+  [["elliptic-curve","elliptic curve"],"Elliptic-curve cryptography (ECC)","A newer, more compact family of public-key algorithms than RSA, used in most modern TLS. It's also breakable by a large quantum computer."],
+  [["crypto agility","Crypto agility"],"Crypto agility","Being able to swap one encryption algorithm for another quickly, through configuration and automation rather than rewriting systems."],
+  [["TLS 1.3"],"TLS 1.3","The newest version of TLS (2018). It's faster, drops weak old options, and is where post-quantum hybrids are being added first."],
+  [["TLS"],"TLS · Transport Layer Security","The encryption behind https and the padlock in your browser. It protects data moving between two computers."],
+  [["X.509"],"X.509","The standard format for digital certificates used by TLS and most PKI."],
+  [["PKI"],"PKI · Public Key Infrastructure","The system of certificate authorities, certificates and keys that lets computers trust each other's identity."],
+  [["TLS certificates","Certificate lifetimes","certificate renewal","certificates","certificate"],"Certificate","A digital ID card for a website or service, signed by a trusted certificate authority. It proves who you're talking to and carries their public key. Certificates expire and must be renewed, and shorter lifetimes mean renewal must be automated."],
+  [["CA/Browser Forum"],"CA/Browser Forum","The group of certificate authorities and browser makers (Apple, Google, Microsoft, Mozilla and others) that sets the rules for website certificates."],
+  [["SC-081v3","SC-081"],"Ballot SC-081","The 2025 CA/Browser Forum vote that shrinks the maximum certificate lifetime in steps: 200 days (Mar 2026), 100 days (Mar 2027) and 47 days (Mar 2029)."],
+  [["NIST IR 8547","IR 8547"],"NIST IR 8547","NIST Internal Report 8547, \"Transition to Post-Quantum Cryptography Standards\". It's NIST's roadmap for retiring quantum-vulnerable algorithms, and the final version came out Oct 27, 2026."],
+  [["FIPS 203, 204 and 205"],"FIPS 203, 204 and 205","NIST's first three post-quantum standards (Aug 2024). FIPS 203 is ML-KEM (key exchange), 204 is ML-DSA (signatures) and 205 is SLH-DSA (backup signatures). FIPS stands for Federal Information Processing Standard."],
+  [["FIPS 203"],"FIPS 203","NIST's post-quantum standard for key exchange. It defines ML-KEM (Aug 2024)."],
+  [["FIPS 204"],"FIPS 204","NIST's post-quantum standard for digital signatures. It defines ML-DSA (Aug 2024)."],
+  [["FIPS 205"],"FIPS 205","NIST's backup post-quantum signature standard. It defines SLH-DSA, which is built only on hash functions (Aug 2024)."],
+  [["FIPS 200"],"FIPS 200","A 2006 NIST standard that sets minimum security requirements for federal information systems. It has nothing to do with post-quantum cryptography."],
+  [["NIST"],"NIST","The National Institute of Standards and Technology, the U.S. agency that publishes the official encryption standards that federal systems, and most of industry, follow."],
+  [["Executive Order 14412","EO 14412"],"Executive Order 14412","A June 2026 presidential order that speeds up federal post-quantum migration. High-value systems must switch key exchange by 2030 and signatures by 2031."],
+  [["NSM-10"],"NSM-10","National Security Memorandum 10 (May 2022). It set 2035 as the U.S. government's goal for finishing the move to quantum-resistant cryptography."],
+  [["high-value and high-impact systems","high-value U.S. federal systems","Federal high-value systems","high-value systems"],"High-value / high-impact systems","Federal systems whose compromise would seriously harm national security, the economy or public safety. They have to migrate first."],
+  [["unmonitored DNS servers","unmonitored DNS server","DNS servers","DNS server"],"DNS server","The Domain Name System turns names like cityu.edu into network addresses. If an attacker takes over an unwatched DNS server, they can quietly redirect traffic, with no quantum computer required."],
+  [["domain controllers"],"Domain controller","The servers (usually Microsoft Active Directory) that handle logins and permissions for a whole organization. An attacker who controls one controls the network."],
+  [["cloud misconfigurations","cloud configurations"],"Cloud misconfiguration","A settings mistake in a cloud service, such as storage left open to the public. It's one of the most common causes of breaches."],
+  [["non-human identities","Non-human identities"],"Non-human identities","Accounts and credentials used by software, scripts, devices and AI agents instead of people, such as service accounts and API keys. They often outnumber human accounts."],
+  [["microservices"],"Microservices","An application built as many small services that talk over the network. Every one of those connections needs its own certificates."],
+  [["repository dependencies","legacy tech debt","tech debt"],"Tech debt / dependencies","Old systems, shortcuts and outside code libraries that still work but are costly to change. Old cryptography often hides inside them."],
+  [["Mosca's inequality"],"Mosca's inequality","A rule of thumb from researcher Michele Mosca. If the years your data must stay secret plus the years it takes to migrate add up to more than the years until a quantum computer arrives, you're already at risk."],
+  [["ROI"],"ROI","Return on investment: what you get back compared with what you spend."],
+  [["CISO"],"CISO","Chief Information Security Officer, the executive responsible for an organization's security."],
+  [["Northwest Quantum Nexus","NQN"],"Northwest Quantum Nexus (NQN)","A Pacific Northwest coalition founded in 2019 by Microsoft, the University of Washington and PNNL to grow the region's quantum research and industry."],
+  [["Pacific Northwest National Laboratory","PNNL"],"PNNL","Pacific Northwest National Laboratory, a U.S. Department of Energy research lab in Richland, WA, active in quantum materials and computing."],
+  [["IonQ"],"IonQ","A U.S. quantum computing company that builds trapped-ion machines. It has a manufacturing facility in Bothell, WA."],
+  [["Washington Technology Industry Association","WTIA"],"WTIA","The Washington Technology Industry Association, the state's tech industry trade group."],
+  [["Quantum Economic Development Consortium","QED-C"],"QED-C","Quantum Economic Development Consortium, an industry group set up with NIST support that tracks and supports the quantum industry and its workforce."],
+  [["National Quantum Initiative"],"National Quantum Initiative","A 2018 U.S. law that funds and coordinates federal quantum research. Congress has been working on renewing (reauthorizing) it."],
+  [["National Center of Academic Excellence in Cyber Defense","CAE-CDE","CAE-CD"],"CAE-CD","National Center of Academic Excellence in Cyber Defense, a designation from the NSA (with DHS) for colleges whose cybersecurity programs meet national standards."],
+  [["NCAE-C"],"NCAE-C","National Centers of Academic Excellence in Cybersecurity, the NSA-run program behind the CAE designations and related grants."],
+  [["NSA"],"NSA","The National Security Agency, the U.S. intelligence and cybersecurity agency. It runs the CAE program and sets encryption rules for national-security systems."],
+  [["DHS"],"DHS","The Department of Homeland Security. It co-sponsors the CAE program, now through its cyber agency CISA."],
+  [["Center for Cybersecurity Innovation","C4CyI"],"C4CyI","CityU's Center for Cybersecurity Innovation, which hosted this forum and co-hosts the Applied Research Symposium."],
+  [["CHI"],"CHI","Cybersecurity High School Innovation, an NSA-funded, multi-state project led by CityU that trains high-school cybersecurity teachers."],
+  [["Applied Research Symposium"],"Applied Research Symposium","STC's quarterly event, co-hosted with C4CyI, where students present research and capstone projects. It's open to other disciplines and organizations."],
+  [["DIT"],"DIT","Doctor of Information Technology, CityU's applied doctorate for IT and security leaders."],
+  [["CityUx"],"CityUx","CityU's open-learning arm: short courses, workshops and micro-credentials for working professionals."],
+  [["micro-credentials","micro-credential"],"Micro-credential","A short, focused credential for one specific skill, smaller than a certificate or degree. Some can stack toward one."],
+  [["browser codespace","Codespaces","codespace"],"GitHub Codespaces","A ready-made coding environment that runs in the cloud and opens in a web browser, so students don't install anything."],
+  [["open-source","Open-source"],"Open source","Software whose code is public and free to use and change, such as OpenSSL or Linux."],
+  [["capstones","capstone"],"Capstone","A final project at the end of a degree, where students apply what they've learned to a real problem."]
+ ];
+ const map=new Map();G.forEach(([vs],i)=>vs.forEach(v=>map.set(v,i)));
+ const esc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+ const re=new RegExp('(?<![\\w-])('+[...map.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|')+')(?![\\w-])','g');
+ const SKIP='script,style,nav,a,button,label,output,.tip,.big,.src,dl.terms,h1,cite,#tipbox';
+ document.querySelectorAll('header,section').forEach(sec=>{
+  const seen=new Set(),nodes=[];
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+   const s=n.nodeValue;let m,last=0,frag=null;re.lastIndex=0;
+   while((m=re.exec(s))){
+    const i=map.get(m[1]);if(seen.has(i))continue;seen.add(i);
+    frag??=document.createDocumentFragment();frag.append(s.slice(last,m.index));
+    const t=document.createElement('span');t.className='tip';t.tabIndex=0;t.dataset.g=i;t.textContent=m[1];t.setAttribute('aria-describedby','tipbox');
+    frag.append(t);last=m.index+m[1].length;
+   }
+   if(frag){frag.append(s.slice(last));n.replaceWith(frag);}
+  });
+ });
+ const box=document.createElement('div');box.id='tipbox';box.setAttribute('role','tooltip');box.hidden=true;document.body.append(box);
+ let cur=null;
+ const show=el=>{
+  const[,t,d]=G[el.dataset.g];const b=document.createElement('b');b.textContent=t;box.replaceChildren(b,document.createTextNode(d));box.hidden=false;cur=el;
+  const r=el.getBoundingClientRect(),bw=box.offsetWidth,bh=box.offsetHeight;
+  const x=Math.min(Math.max(8,r.left+r.width/2-bw/2),innerWidth-bw-8);let y=r.bottom+8;if(y+bh>innerHeight-8)y=Math.max(8,r.top-bh-8);
+  box.style.left=x+'px';box.style.top=y+'px';
+ };
+ const hide=()=>{box.hidden=true;cur=null};
+ document.addEventListener('pointerover',e=>{const t=e.target.closest?.('.tip');if(t&&e.pointerType==='mouse')show(t)});
+ document.addEventListener('pointerout',e=>{const t=e.target.closest?.('.tip');if(t&&e.pointerType==='mouse'&&!t.contains(e.relatedTarget)&&document.activeElement!==t)hide()});
+ document.addEventListener('focusin',e=>{if(e.target.classList?.contains('tip'))show(e.target)});
+ document.addEventListener('focusout',e=>{if(e.target.classList?.contains('tip'))hide()});
+ document.addEventListener('click',e=>{const t=e.target.closest?.('.tip');if(t){if(cur!==t)show(t)}else hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ addEventListener('scroll',()=>{if(cur&&document.activeElement!==cur)hide();else if(cur)show(cur)},{passive:true});
+}
+</script>
+</body>
+</html>

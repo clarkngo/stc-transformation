@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>MCP for Faculty: Workshop Plan for the Tampa AI Cohort (Feb 2027)</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --slate-light: #94a3b8;
+      --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.08);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --green: #16a34a; --green-dim: #f0fdf4;
+      --blue: #1d4ed8; --blue-dim: #eff6ff;
+      --violet: #7c3aed; --violet-dim: #f5f3ff;
+      --amber: #d97706; --amber-dim: #fffbeb;
+      --red: #dc2626; --red-dim: #fef2f2;
+      --teal: #0d9488; --teal-dim: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 920px; margin: 0 auto; padding: 28px 16px 100px; }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-left: 5px solid var(--teal); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .doc-header h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+    .toc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 24px; margin-bottom: 28px; box-shadow: var(--shadow); }
+    .toc h2 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 0 0 10px; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { color: var(--blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .tldr { background: var(--teal-dim); border: 1px solid rgba(13,148,136,0.25); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 28px; }
+    .tldr h2 { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
+    .tldr ul { margin: 0; padding-left: 20px; }
+    .tldr li { margin-bottom: 6px; }
+    .section { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden; }
+    .section-header { display: flex; align-items: center; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid var(--border); }
+    .section-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .section-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.82rem; color: var(--slate); margin-top: 2px; }
+    .section-body { padding: 18px 24px; }
+    .section-body p { margin: 0 0 10px; }
+    .icon-teal { background: var(--teal-dim); } .icon-violet { background: var(--violet-dim); }
+    .icon-amber { background: var(--amber-dim); } .icon-green { background: var(--green-dim); } .icon-blue { background: var(--blue-dim); } .icon-red { background: var(--red-dim); }
+    .callout { border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin: 14px 0 0; }
+    .callout.blue { background: var(--blue-dim); border-left: 4px solid var(--blue); }
+    .callout.amber { background: var(--amber-dim); border-left: 4px solid var(--amber); }
+    .callout.red { background: var(--red-dim); border-left: 4px solid var(--red); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
+    td:first-child { font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    ul.tight, ol.tight { margin: 0 0 10px; padding-left: 20px; }
+    ul.tight li, ol.tight li { margin-bottom: 4px; }
+    h3 { font-size: 0.95rem; margin: 18px 0 6px; }
+    h3:first-child { margin-top: 0; }
+    .tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 20px; padding: 1px 8px; white-space: nowrap; }
+    .tag.yes { background: #dcfce7; color: #15803d; }
+    .tag.demo { background: var(--amber-dim); color: #b45309; border: 1px solid rgba(217,119,6,0.3); }
+    .tag.no { background: var(--red-dim); color: #b91c1c; border: 1px solid rgba(220,38,38,0.25); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    .pane { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .pane .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
+    .pane p:last-child, .pane ul:last-child { margin-bottom: 0; }
+    .take { border-left: 4px solid var(--teal); background: var(--teal-dim); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 0.92rem; margin: 14px 0 0; }
+    .take .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .take p:last-child { margin-bottom: 0; }
+    .ladder { display: grid; gap: 8px; margin: 4px 0 12px; }
+    .rung { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: start; background: var(--bg); border-radius: var(--radius-sm); padding: 10px 14px; border-left: 4px solid var(--slate-light); }
+    .rung.on { border-left-color: var(--teal); background: var(--teal-dim); }
+    .rung.part { border-left-color: var(--amber); background: var(--amber-dim); }
+    .rung .lv { font-weight: 900; font-size: 0.8rem; color: var(--slate); letter-spacing: 0.04em; }
+    .rung .what { font-size: 0.9rem; }
+    .rung .what strong { display: block; }
+    .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: #fff; font-size: 0.88rem; }
+    .card .num { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: var(--teal); text-transform: uppercase; }
+    .card h4 { margin: 2px 0 4px; font-size: 0.98rem; }
+    .card h4 a { text-decoration: none; }
+    .card p { margin: 0 0 6px; color: var(--slate); }
+    .card .why { color: var(--ink); }
+    .card .mins { font-size: 0.74rem; color: var(--slate); font-weight: 600; }
+    .ts { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--slate); white-space: nowrap; }
+    code { font-size: 0.85em; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.8rem; overflow-x: auto; margin: 8px 0 12px; }
+    pre code { background: none; padding: 0; color: inherit; }
+    a { color: var(--blue); }
+    @media (max-width: 640px) { .doc-header { padding: 22px 18px; } .section-body { padding: 16px; } .two-col, .showcase { grid-template-columns: 1fr; } .toc ol { columns: 1; } .rung { grid-template-columns: 52px 1fr; } .rung .tag { grid-column: 2; justify-self: start; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav-row"><a href="index.html">← STC Docs Hub</a><span>·</span><a href="teaching-framework-hub.html">Teaching Framework Hub</a><span>·</span><a href="briefing-ot-academy-stc-2026-08-19.html">OT Academy briefing</a><span>·</span><a href="https://clarkngo.github.io/free-mcp-guide/">Free MCP Guide</a></nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Plan · Faculty development · Model Context Protocol</div>
+    <h1>MCP for Faculty: Plan for the Tampa AI Cohort Session</h1>
+    <p class="subtitle">John Sands and Jiri Jirik invited Clark to present to a small cohort of faculty who are already building with AI, at St. Petersburg College in February. They asked for three things: show what he's built, explain the process behind it, and show how MCP ties Claude to other tools. This page plans that session: what to teach about MCP, how deep to go for college faculty, and which projects from <a href="https://clarkngo.github.io/">clarkngo.github.io</a> to show.</p>
+    <div class="meta-row">
+      <span class="meta-chip">📅 Call: Dec 17, 2026</span>
+      <span class="meta-chip">🎙️ ~44 min recording</span>
+      <span class="meta-chip">🌴 Event: Feb 24/25–26, 2027 · St. Petersburg College EpiCenter</span>
+      <span class="meta-chip">👥 ~15 faculty, intermediate</span>
+      <span class="meta-chip">⏱️ 45–60 min slot</span>
+    </div>
+  </header>
+
+  <div class="callout blue" style="margin: 0 0 14px;"><strong>BSAI reminder:</strong> Clark showed AI 410 materials on the call. The standing rules for AI 410 / 420 / 430 / 440 are in the <a href="bsai-course-design-constraints.html">course design constraints</a>. Nothing decided on this call conflicts with them. In external talks, describe the BS in AI as upcoming.</div>
+  <div class="callout amber" style="margin: 0 0 28px;"><strong>Source:</strong> the call summary comes from an automatic transcript of the recording, so a few names and terms may be misheard. The plan (sections 3–8) is a proposal for Clark to edit, not something agreed with John and Jiri. The official invite and the list of other presenters' topics are still to come.</div>
+
+  <div class="tldr">
+    <h2>In short</h2>
+    <ul>
+      <li><strong>The ask:</strong> a hands-on 45–60 minute session for about 15 faculty who already know the basics. John and Jiri want three things: the things Clark has built, the <em>process</em> for building better content, and the MCPs that connect Claude to other tools.</li>
+      <li><strong>How deep to go on MCP:</strong> faculty need to <strong>use and judge</strong> connectors, not build servers. Aim for Level 2 of 4: the mental model, adding a connector, configuring a local server, and a safety checklist. Show building a server only as a 5-minute "it's not magic" demo, and give a repo to take home.</li>
+      <li><strong>The story to tell:</strong> one real pipeline. The course master stays in OneDrive, Claude reads it, and the result is published as an HTML course site and as Brightspace question banks. Then show the same pattern on their own course.</li>
+      <li><strong>Showcase:</strong> six projects that each show a different possibility. A course site that replaces docx, an animated explainer, a judgment simulator, an OT sim that answers their own wastewater and HVAC work, a failure-injection systems map, and the Free MCP Guide.</li>
+      <li><strong>Build before February:</strong> a small public "course-kit" MCP server, a faculty edition of the Free MCP Guide, and a page that shows the pipeline step by step. Each one also improves the portfolio.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#call">The call: what was asked</a></li>
+      <li><a href="#audience">Who's in the room</a></li>
+      <li><a href="#depth">How deep on MCP</a></li>
+      <li><a href="#teach">What to teach</a></li>
+      <li><a href="#uses">Faculty workflows MCP unlocks</a></li>
+      <li><a href="#runofshow">Session run-of-show</a></li>
+      <li><a href="#showcase">What to show from clarkngo.github.io</a></li>
+      <li><a href="#build">What to build before February</a></li>
+      <li><a href="#guardrails">Guardrails to teach</a></li>
+      <li><a href="#next">Open items</a></li>
+    </ol>
+  </nav>
+
+  <section class="section" id="call">
+    <div class="section-header"><div class="section-icon icon-blue">📞</div><div><h2>1. The call: what was asked</h2><div class="section-sub">John Sands, Jiri Jirik and Clark · Dec 17, 2026</div></div></div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="pane"><div class="lbl">The event</div>
+          <ul class="tight">
+            <li>A small working cohort of "people at the cutting edge" of AI in teaching, held with partner organizations. Each person presents a topic for 45–60 minutes so everyone leaves knowing more.</li>
+            <li><strong>Where and when:</strong> St. Petersburg College's EpiCenter, Feb 24 or 25 to Feb 26, 2027. Fly into Tampa International (there's a direct flight from Seattle) the day before.</li>
+            <li><strong>Who:</strong> about 15 faculty "who want to use AI to change what we're doing in the classroom", already at an intermediate level, so Clark can go deeper.</li>
+            <li><strong>Travel:</strong> the hosts' grant covers it with a stipend, and hotel and meals are handled. Clark should price the trip from Seattle, since the stipend may need adjusting. An official invite is coming.</li>
+          </ul>
+        </div>
+        <div class="pane"><div class="lbl">What they want from Clark</div>
+          <ul class="tight">
+            <li>"Show some of the stuff you're doing", and also "either a process or some of the MCPs and how you're tying it to Claude".</li>
+            <li>"What's the process for developing better content", plus any special tool, MCP or API that gives "much higher quality output".</li>
+            <li>Clark: "I could actually dig deeper on MCP, that's not a problem."</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Other sessions already planned (so don't repeat them)</h3>
+      <ul class="tight">
+        <li>Advanced GitHub features (about 1.5 hours)</li>
+        <li>Claude Projects. John says the new version from about two weeks ago is "way better"</li>
+        <li>Connecting tools to Canvas and other LMSs (heard as "SCORM connections", to confirm)</li>
+        <li>Running models locally on your own workstation, including installation</li>
+        <li>ADA compliance: using AI tools to review accessibility</li>
+        <li>Prompt builders. Their faculty course now standardizes lessons with prompt builders, because faculty without prompting know-how "get frustrated"</li>
+      </ul>
+      <div class="take"><div class="lbl">Where Clark's session fits</div><p>The others cover GitHub, Projects, local models and accessibility <em>separately</em>. Clark's session can be the one that <strong>connects them</strong>. MCP is how Claude reaches GitHub, the LMS, files and the web in a single workflow. Frame it as "how the pieces you're learning this week talk to each other."</p></div>
+      <h3>What John and Jiri showed</h3>
+      <ul class="tight">
+        <li><strong>Wastewater treatment plant simulator</strong> for teaching cybersecurity students how a plant works: three stages (pre-treatment, plant, sludge), PLC ladder logic, and process controls they can operate.</li>
+        <li><strong>Car network simulator</strong> (automotive class): every bus and processor touched when you press the key fob, with a protocol tester. Built in an afternoon with the automotive instructor.</li>
+        <li><strong>Bottle-filling plant</strong> (manufacturing): speed and fill controls, ladder logic or I/O tag views, and fault injection.</li>
+        <li><strong>HVAC furnace simulator</strong>: the first draft came in 15–20 minutes. Adding maintenance features with the subject expert took two afternoons and was "the hardest part".</li>
+        <li><strong>Course builder with an agent team</strong>, including an accessibility specialist whose ADA checks are a skill that can be turned on or off per course. There's also an assistant in each class.</li>
+        <li><strong>Claude + Perplexity</strong> for citation validation: it highlights where each claim came from, with page and year, and checks the source is used correctly. Their data validation course uses it.</li>
+      </ul>
+      <h3>Clark's own points worth reusing in the session</h3>
+      <ul class="tight">
+        <li>Course content moved from OneDrive docx and PDF to HTML. "Before AI the problem was maintainability", and AI removes it. Brightspace now holds only submissions and quizzes.</li>
+        <li>Claude connects to the OneDrive master, updates Brightspace, and builds the question banks.</li>
+        <li>Telling higher-ed peers "you don't need a policy to start: put AI in one activity, a seminar, or a workshop" landed well at a Seattle summit. John agreed: interactive content doesn't need policy.</li>
+        <li>A briefing page instead of PowerPoint for the president: navigable, with the research one click away.</li>
+        <li>The shared roadblock is <strong>expert validation</strong>. You can't check an OT sim, or a student's evaluation, without someone who knows the field. That's why AI 410 is focusing on evaluation.</li>
+      </ul>
+      <h3>Follow-ups from the call</h3>
+      <ul class="tight">
+        <li>John will send the invite, the location, and the other presenters' topics.</li>
+        <li>Clark asked for John's visualizations (the car network sim) to learn from. John shared his repository and described his method (see <a href="#teach">section 4</a>).</li>
+        <li>Budget: Clark has avoided some MCPs because of subscription costs. John's grant may cover tool costs for the core group, and a spring trip to Washington, D.C. will ask for a supplement that includes better machines.</li>
+        <li>John asked whether Clark could help teach some of their online courses in spring and summer, paired with Jiri or Mike (surname unclear). Clark said yes, if available.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="audience">
+    <div class="section-header"><div class="section-icon icon-violet">🎓</div><div><h2>2. Who's in the room</h2><div class="section-sub">Planning for this audience shapes how deep to go</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>They are</th><th>So the session should</th></tr></thead>
+        <tbody>
+          <tr><td>Community-college faculty in technical fields (OT, HVAC, automotive, cyber, manufacturing)</td><td>Use examples from <em>their</em> courses (a furnace sim, a ladder-logic lab), not software-engineering examples.</td></tr>
+          <tr><td>Already building sims and course pages with Claude</td><td>Skip "what is an LLM". Start from "you build by copy-pasting into chat; here's how Claude reaches your files and systems directly."</td></tr>
+          <tr><td>On Claude Pro (John got everyone accounts)</td><td>Demo in Claude Desktop and claude.ai connectors, and still give the free route for colleagues back home.</td></tr>
+          <tr><td>Also attending GitHub, Projects, local-models and ADA sessions</td><td>Connect to those: the GitHub MCP, Projects vs connectors vs skills, local models as an MCP host, and accessibility checks through a browser MCP.</td></tr>
+          <tr><td>Limited by expert time and by budget</td><td>Show workflows that save the <em>expert's</em> time (review, validation), and free servers first.</td></tr>
+          <tr><td>Will teach colleagues afterward</td><td>Give a take-home kit: a one-page cheat sheet, a starter config, and the Free MCP Guide.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section" id="depth">
+    <div class="section-header"><div class="section-icon icon-teal">🪜</div><div><h2>3. How deep on MCP: the depth ladder</h2><div class="section-sub">Recommendation: teach Levels 0–2 hands-on, demo Level 3, skip Level 4</div></div></div>
+    <div class="section-body">
+      <div class="ladder">
+        <div class="rung on"><div class="lv">LEVEL 0</div><div class="what"><strong>Mental model</strong>MCP is a standard plug between an AI app and outside tools and data, often called "USB-C for AI". The <em>host</em> (Claude Desktop, Claude Code, VS Code) runs a <em>client</em> for each <em>server</em>, and each server offers tools, resources and prompts. About 5 minutes.</div><span class="tag yes">Teach</span></div>
+        <div class="rung on"><div class="lv">LEVEL 1</div><div class="what"><strong>Use connectors</strong>Turn on a built-in connector in claude.ai or Claude Desktop (Microsoft 365, Google Drive, GitHub). Approve tool calls, and read what the tool did. Know when Claude is using a tool and when it's answering from memory.</div><span class="tag yes">Teach, hands-on</span></div>
+        <div class="rung on"><div class="lv">LEVEL 2</div><div class="what"><strong>Configure a local server</strong>Add a server to the config file (filesystem, fetch, a browser for accessibility checks) or install a desktop extension. Scope it to one folder. Choose free servers. Judge whether a community server is safe to install.</div><span class="tag yes">Teach, hands-on</span></div>
+        <div class="rung part"><div class="lv">LEVEL 3</div><div class="what"><strong>Build a small server</strong>A 20-line Python server that exposes "list my course modules" and "get the rubric for module N". The point is to show it's a thin layer anyone can ask Claude Code to write, not that faculty must write one.</div><span class="tag demo">5-min demo + repo</span></div>
+        <div class="rung"><div class="lv">LEVEL 4</div><div class="what"><strong>Protocol internals</strong>JSON-RPC messages, transports (stdio vs Streamable HTTP), OAuth for remote servers, sampling and elicitation. That's for developers and IT, not for this audience.</div><span class="tag no">Skip (one slide of pointers)</span></div>
+      </div>
+      <div class="take"><div class="lbl">Why Level 2 is the right target</div><p>Faculty make the decisions MCP raises: <em>what should the AI be allowed to touch, and how do I check what it did?</em> They don't need protocol internals to make those decisions. They do need to have configured a server once, so the safety talk isn't abstract. Level 2 is also enough to rebuild Clark's OneDrive-to-course-site pipeline for their own course. The Level 3 demo answers the "is there a special lab only you have?" question John said faculty always ask.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="teach">
+    <div class="section-header"><div class="section-icon icon-green">🧠</div><div><h2>4. What to teach</h2><div class="section-sub">Six ideas, one process, and what to leave out</div></div></div>
+    <div class="section-body">
+      <h3>The six MCP ideas faculty should leave with</h3>
+      <ol class="tight">
+        <li><strong>The problem MCP solves.</strong> Without it, you are the integration: you copy from OneDrive, paste into chat, and copy back into the LMS. With it, Claude reads and writes there directly, and you review.</li>
+        <li><strong>Host, client, server.</strong> One host app can hold many servers. The same server works in Claude, VS Code, Cursor and other hosts, because it's an open standard (now governed through the Linux Foundation, not by one vendor).</li>
+        <li><strong>Tools, resources, prompts.</strong> Tools <em>do</em> things (create a quiz, open a page). Resources <em>are</em> things (a syllabus, a rubric). Prompts are reusable recipes the server offers.</li>
+        <li><strong>Local vs remote.</strong> Local servers run on your laptop and can reach your files. Remote connectors run in the cloud and sign in to a service. That choice decides what data leaves your machine.</li>
+        <li><strong>Connectors vs Projects vs Skills.</strong> A Project holds <em>context</em> (files and instructions for a course). A Skill holds <em>know-how</em> (how to build an accessible lesson page, like John's ADA specialist). A connector gives <em>reach</em> (to Drive, GitHub, the LMS). Good workflows use all three. This ties directly to the Projects session.</li>
+        <li><strong>Trust and review.</strong> Every tool call is an action taken for you. Read-only first, one folder not the whole disk, test copies before live course shells, and a human checks before anything reaches students.</li>
+      </ol>
+
+      <h3>The process: "how do you get output this good?"</h3>
+      <p>This is the part John and Jiri asked for most. Put Clark's process and John's together into one six-step loop, and have faculty run steps 1–3 on their own course in the hands-on segment.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Step</th><th>What you do</th><th>Where MCP helps</th></tr></thead>
+        <tbody>
+          <tr><td>1. Keep one source of truth</td><td>The approved master (the syllabus docx, the official outcomes) stays where it is. Everything else is generated from it and checked against it.</td><td>An OneDrive or Drive connector reads the master directly, with no stale copies.</td></tr>
+          <tr><td>2. Write the rules down once</td><td>A constraints page or project instructions: fixed outcomes, free tools first, accessibility level, schedule. AI follows written rules far better than remembered ones.</td><td>A filesystem server, or a Project's knowledge, keeps the rules in every session.</td></tr>
+          <tr><td>3. Find the best examples first</td><td>John's method: "Find the best examples of X. What makes them the best? Now build mine using all of those features." Ask for the visual design before the content.</td><td>A fetch or search server pulls real examples instead of the model's memory of them.</td></tr>
+          <tr><td>4. Build as HTML, not docx</td><td>Interactive pages, simulators and explainers. Iterate; there's no zero-shot. The first furnace sim was "terrible".</td><td>A GitHub server commits and publishes to Pages, so the LMS only links.</td></tr>
+          <tr><td>5. Check with tools, then with an expert</td><td>Accessibility checks, citation validation, then the subject expert. That's where John's maintenance features came from.</td><td>A browser server runs accessibility checks on the live page, and a search server checks citations.</td></tr>
+          <tr><td>6. Publish to the LMS last</td><td>Quiz banks, links and announcements go in after review, into a test shell first.</td><td>An LMS connector, or a signed-in browser, does the repetitive data entry.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Leave out (or one line each)</h3>
+      <ul class="tight">
+        <li>Message formats, transports and the specification's version history</li>
+        <li>Writing OAuth flows or hosting remote servers</li>
+        <li>A tour of every server in the registries. Show three that matter and point to the <a href="https://clarkngo.github.io/free-mcp-guide/">Free MCP Guide</a></li>
+        <li>Agent frameworks (ADK, A2A). Mention that <a href="https://clarkngo.github.io/agent-development/">Agent Development</a> exists for anyone who wants to go further</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="uses">
+    <div class="section-header"><div class="section-icon icon-amber">🛠️</div><div><h2>5. Faculty workflows MCP unlocks</h2><div class="section-sub">Pick two or three for the live demo; the rest go on the take-home sheet</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Workflow</th><th>Servers or connectors</th><th>What it saves</th><th>Watch out for</th></tr></thead>
+        <tbody>
+          <tr><td>Course master → course site <span class="tag yes">Clark's real one</span></td><td>OneDrive (Microsoft 365) + GitHub</td><td>Rebuilding lesson pages by hand after each syllabus edit</td><td>Keep the master read-only. Review the diff before publishing.</td></tr>
+          <tr><td>Master → LMS question bank <span class="tag yes">Clark's real one</span></td><td>OneDrive + LMS (an API connector, or a signed-in browser)</td><td>Hours of quiz entry each term</td><td>Use a dev shell first. Never let it touch gradebooks.</td></tr>
+          <tr><td>Accessibility pass on a lesson page</td><td>Browser automation (e.g. Playwright MCP) running an accessibility checker</td><td>A first-pass ADA review before the specialist looks</td><td>An automated check is not compliance. A person still reviews it. Ties to the ADA session.</td></tr>
+          <tr><td>Citation and data validation</td><td>Web search (Perplexity, Brave and others) or fetch</td><td>Checking each claim's source, page and year</td><td>Free tiers have limits. Check the source, not the summary.</td></tr>
+          <tr><td>Expert interview → simulator spec</td><td>Filesystem (notes folder) + Claude Code</td><td>The two afternoons John spent turning the expert's knowledge into the prompt</td><td>Record the expert's corrections as written rules (step 2) so they persist.</td></tr>
+          <tr><td>Simulator → GitHub Pages</td><td>GitHub MCP</td><td>Commits, issues for fixes, publishing</td><td>Use a fine-grained token scoped to one repo.</td></tr>
+          <tr><td>Weekly announcements and calendar</td><td>Calendar and mail connectors</td><td>Drafting reminders tied to due dates</td><td>Drafts only. A person sends.</td></tr>
+          <tr><td>Local and private</td><td>A local model (Ollama) in a host that supports MCP, plus the filesystem server</td><td>Working with material that shouldn't leave the machine</td><td>Smaller models call tools less reliably. Ties to the local-models session.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout red"><strong>Student data:</strong> no workflow in the demo touches student records, submissions or grades. Say so out loud. FERPA questions will come up, and the answer is a separate conversation with each college's IT and privacy office, not something to improvise in a workshop.</div>
+    </div>
+  </section>
+
+  <section class="section" id="runofshow">
+    <div class="section-header"><div class="section-icon icon-blue">⏱️</div><div><h2>6. Session run-of-show</h2><div class="section-sub">60 minutes; the 45-minute version drops the items marked ✂︎</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Time</th><th>Segment</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ts">0:00–0:08</span></td><td>Show the possibilities</td><td>A fast tour of four showcase projects (section 7). Hook: "Every one of these came from a faculty member and an AI, with no developer team."</td></tr>
+          <tr><td><span class="ts">0:08–0:15</span></td><td>You are the integration</td><td>Before and after: copy-paste vs MCP. The Level 0 mental model on one diagram. Connectors vs Projects vs Skills.</td></tr>
+          <tr><td><span class="ts">0:15–0:27</span></td><td>Live demo: the real pipeline</td><td>Clark's OneDrive master → Claude → course page on GitHub Pages → accessibility check in the browser. Narrate each tool approval.</td></tr>
+          <tr><td><span class="ts">0:27–0:45</span></td><td>Hands-on (Levels 1–2)</td><td>Everyone (a) turns on one connector, (b) adds the filesystem server scoped to a course folder, and (c) asks Claude to draft one interactive page from their own syllabus using the "best examples first" prompt. Pairs help each other.</td></tr>
+          <tr><td><span class="ts">0:45–0:50</span></td><td>✂︎ "It's not magic" (Level 3)</td><td>Open the 20-line course-kit server, ask Claude Code to add one tool, and reload. Done.</td></tr>
+          <tr><td><span class="ts">0:50–0:55</span></td><td>Guardrails</td><td>The safety checklist (section 9) and the expert-validation question.</td></tr>
+          <tr><td><span class="ts">0:55–1:00</span></td><td>✂︎ Take-home and Q&amp;A</td><td>The cheat sheet, the starter config, the Free MCP Guide (faculty edition), and the course-kit repo.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Before the session</h3>
+      <ul class="tight">
+        <li>Send attendees a pre-work note: install Claude Desktop, install Node.js and/or <code>uv</code>, and bring one syllabus or lesson file that isn't sensitive.</li>
+        <li>Prepare a fallback for anyone who can't install software on a college laptop: claude.ai connectors only (Level 1) plus watching along.</li>
+        <li>Pre-record the pipeline demo in case the venue Wi-Fi or sign-in fails, and run it live only if the network allows.</li>
+        <li>Ask John what the GitHub and Projects sessions cover, so Clark's session can start from where they end.</li>
+      </ul>
+      <h3>Starter config to hand out (filesystem server, one folder)</h3>
+<pre><code>{
+  "mcpServers": {
+    "course-files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem",
+               "/Users/you/Documents/MyCourse"]
+    }
+  }
+}</code></pre>
+      <p style="font-size:0.88rem;color:var(--slate)">Check the package name and config location against the current docs the week before: both change. The scoped path is the teaching point: Claude can see that folder and nothing else.</p>
+    </div>
+  </section>
+
+  <section class="section" id="showcase">
+    <div class="section-header"><div class="section-icon icon-violet">✨</div><div><h2>7. What to show from clarkngo.github.io</h2><div class="section-sub">Pick for range of possibilities, not for volume. Each card shows a different idea faculty can copy.</div></div></div>
+    <div class="section-body">
+      <h3>The six to show (in this order)</h3>
+      <div class="showcase">
+        <div class="card"><div class="num">1 · Content as a site</div><h4><a href="https://cityuseattle.github.io/ai410/">AI 410 Lesson Lab</a></h4><p>A whole course as HTML on GitHub Pages. Brightspace holds only submissions and quizzes.</p><p class="why"><strong>Shows:</strong> leaving docx and PDF behind, and the pipeline the demo rebuilds.</p><span class="mins">~2 min, plus the live demo</span></div>
+        <div class="card"><div class="num">2 · Explain it as an object</div><h4><a href="https://clarkngo.github.io/anatomy-of/">Anatomy Of</a></h4><p>Animated isometric figures that explain an idea as a physical machine, such as how an LLM picks the next token.</p><p class="why"><strong>Shows:</strong> a reusable Skill produces consistent, high-quality visuals, which answers John's "how do you get that look?"</p><span class="mins">~1 min</span></div>
+        <div class="card"><div class="num">3 · Practice judgment</div><h4><a href="https://clarkngo.github.io/judgment-sim/">judgment-sim</a></h4><p>Branching workplace scenarios run as a timed team chat, then an expert's view. Scripted now, with an AI model possible later.</p><p class="why"><strong>Shows:</strong> the evaluation problem they named. Students practice judging, not just producing.</p><span class="mins">~2 min</span></div>
+        <div class="card"><div class="num">4 · Simulate the plant</div><h4><a href="https://clarkngo.github.io/cauldron-control/">Cauldron Control</a></h4><p>OT security through potion brewing: the dashboard is a view, not the truth. Sensors can lie, and you decide whether to trust them or send someone.</p><p class="why"><strong>Shows:</strong> the same idea as their wastewater and bottling sims, from a different angle. That's a direct bridge to the room.</p><span class="mins">~1 min</span></div>
+        <div class="card"><div class="num">5 · Break it on purpose</div><h4><a href="https://clarkngo.github.io/how-systems-work/">How Systems Work</a></h4><p>Step-by-step request traces with a learn mode, plus failure injection on any component.</p><p class="why"><strong>Shows:</strong> fault injection as a teaching move, which mirrors their car-bus and bottling fault features.</p><span class="mins">~1 min</span></div>
+        <div class="card"><div class="num">6 · The take-home</div><h4><a href="https://clarkngo.github.io/free-mcp-guide/">Free MCP Guide</a></h4><p>Free and free-tier MCP servers, sorted from no sign-up to free credits, with setup to copy for Claude, VS Code and Cursor.</p><p class="why"><strong>Shows:</strong> the budget problem everyone raised, solved. It ends the session.</p><span class="mins">~1 min, at the close</span></div>
+      </div>
+
+      <h3>Ready if someone asks</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Project</th><th>When to pull it up</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://clarkngo.github.io/prompt-builder/">Prompt Builder</a></td><td>They already use prompt builders. Show it if they want to compare approaches.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/problem-atlas/">Problem Atlas</a></td><td>"Where can AI help in my field?" It goes from industry to role to task to a diagnosis (AI, process, automation, or a requirements gap).</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/ai-sec-atlas/">AI Security Atlas</a></td><td>During guardrails: the agentic MCP threats (prompt injection, over-broad tools) on one map.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/applied-ai-field-guide/">Applied AI Field Guide</a></td><td>Faculty who want the "good judgment" framing for their own use.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/tells/">Tells</a> · <a href="https://clarkngo.github.io/orbit/">Orbit</a> · <a href="https://clarkngo.github.io/math-matrix-ai/">MathMatrix AI</a></td><td>Learning tools built for himself: pattern drills, a mastery map, a math course. These show building to learn.</td></tr>
+          <tr><td><a href="ceau-paper-defense-guide.html">Defense guide</a></td><td>A study guide a team uses to defend a project, which helps when AI wrote much of it. This is about assessment.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/scripted-ot/">ScriptedOT</a></td><td>OT faculty: film scenes decoded by Purdue level and IEC 62443. Pop-culture anchors, which Jiri suggested on the call.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/agent-development/">Agent Development</a></td><td>The one or two people who want to build agents next.</td></tr>
+          <tr><td><a href="https://clarkngo.github.io/ai-educator-showcase/">AI Educator Showcase</a></td><td>The full index. Put it on the final slide as "everything else".</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout amber"><strong>Leave out of this talk:</strong> the maritime and Physical AI pages and the first-responder projects (Project Sentinel, First Responders). They're tied to CityU initiatives that haven't launched, so they shouldn't appear in external presentations. Also leave out the internal STC briefing pages, even though the president liked the format. Show the <em>format</em> with a sample page made for the talk instead.</div>
+      <div class="callout blue"><strong>Tidy the AI Educator Showcase before February:</strong> it's the natural handout, but it predates judgment-sim, Cauldron Control, Anatomy Of and the Free MCP Guide. Add those, and consider a "Built with MCP" tag so the cards connect back to the session.</div>
+    </div>
+  </section>
+
+  <section class="section" id="build">
+    <div class="section-header"><div class="section-icon icon-green">🧱</div><div><h2>8. What to build before February</h2><div class="section-sub">Each item serves the session and also adds to the portfolio</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Build</th><th>What it is</th><th>Why it's worth it</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>Course-kit MCP server</td><td>A small public repo: a Python server that exposes a course folder's modules, rubrics and outcomes as resources, plus one tool (<code>draft_lesson_page</code>). It runs in Codespaces.</td><td>It's the Level 3 demo, the take-home, and something attendees can adapt for their own courses.</td><td>A day</td></tr>
+          <tr><td>Free MCP Guide: faculty edition</td><td>A "for teaching" filter or section: file, LMS, accessibility, citation and calendar servers, each with a safety note and the free route.</td><td>It's the budget answer, and it gives the guide a second audience.</td><td>Half a day</td></tr>
+          <tr><td>"From master to course site" walkthrough page</td><td>The pipeline as an interactive step-through, in the style of How Systems Work, with a failure mode at each step ("the master changed after publish").</td><td>A backup if the live demo fails, and a showcase piece of its own.</td><td>A day</td></tr>
+          <tr><td>Sample briefing page</td><td>A public briefing-style page on a neutral topic (e.g. "MCP for your department chair").</td><td>Shows the briefing-not-PowerPoint format without internal content.</td><td>A few hours</td></tr>
+          <tr><td>A simulator for their field</td><td>Optional: a small sim in an area the room teaches (a furnace, a PLC fault drill), built with John's "best examples first" method, then reviewed with John or Jiri as the expert.</td><td>Shows the method in their domain, and starts the collaboration.</td><td>Stretch goal</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section" id="guardrails">
+    <div class="section-header"><div class="section-icon icon-red">🛡️</div><div><h2>9. Guardrails to teach</h2><div class="section-sub">One slide and one printed checklist</div></div></div>
+    <div class="section-body">
+      <ul class="tight">
+        <li><strong>Least privilege:</strong> one folder, one repo, read-only first. Give write access only when a workflow needs it.</li>
+        <li><strong>Know where the data goes:</strong> local servers keep files on the machine, while remote connectors send content to a service. Check before connecting anything with student data (you shouldn't).</li>
+        <li><strong>Prompt injection is real:</strong> a web page or document Claude reads can contain instructions. Don't combine "reads untrusted content" with "can send, delete or publish" without a human checkpoint.</li>
+        <li><strong>Vet community servers:</strong> who publishes it, when it was last updated, what permissions it asks for. Prefer official servers from the vendor or the MCP project.</li>
+        <li><strong>Test shells and copies:</strong> never point a new workflow at a live course or the only copy of a file.</li>
+        <li><strong>The expert still signs off:</strong> tools catch format errors, and the subject expert catches the wrong furnace sequence. Budget the expert's time. It's the real cost, as John's HVAC sim showed.</li>
+        <li><strong>Free first:</strong> every workflow in the session has a free route, and a paid tool is optional.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="section-header"><div class="section-icon icon-amber">✅</div><div><h2>10. Open items</h2><div class="section-sub">To settle before the agenda goes to John</div></div></div>
+    <div class="section-body">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Item</th><th>Owner</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Official invite, exact dates, other presenters' topics</td><td>John</td><td>Confirm whether the event starts the 24th or the 25th.</td></tr>
+          <tr><td>Travel cost estimate from Seattle</td><td>Clark</td><td>Airfare to Tampa plus three hotel nights. Send it to John in case the stipend needs to change.</td></tr>
+          <tr><td>CityU approval for travel and presenting</td><td>Clark</td><td>Check whether a university process applies to an externally funded trip and external talk.</td></tr>
+          <tr><td>Session title and abstract</td><td>Clark</td><td>Working title: <em>"You Are the Integration: Connecting Claude to Your Course with MCP"</em>.</td></tr>
+          <tr><td>Hands-on feasibility</td><td>Clark / John</td><td>Can attendees install software on their laptops? Is the Wi-Fi reliable? Is Node.js preinstalled?</td></tr>
+          <tr><td>Tool budget from the grant</td><td>John</td><td>Which paid tiers (e.g. Perplexity) the grant could cover for the core group.</td></tr>
+          <tr><td>Spring and summer online course help</td><td>John / Clark</td><td>John will share the calendar. Clark would be paired with Jiri or Mike.</td></tr>
+          <tr><td>Builds from section 8</td><td>Clark</td><td>Start with the course-kit server and the faculty edition of the guide.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px;font-size:0.88rem;color:var(--slate)">Related: <a href="briefing-ot-academy-stc-2026-08-19.html">OT Academy briefing</a> (John's earlier faculty academy) · <a href="ai-dev-tooling-comparison.html">AI dev tooling comparison</a> · <a href="https://clarkngo.github.io/free-mcp-guide/">Free MCP Guide</a> · <a href="https://clarkngo.github.io/ai-educator-showcase/">AI Educator Showcase</a> · <a href="https://cityuseattle.github.io/ai410/start-here/ai-use.html">AI 410 AI Use Guide</a></p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

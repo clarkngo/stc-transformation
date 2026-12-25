@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>The Clarity Framework: Where Each Idea Comes From</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --slate-light: #94a3b8;
+      --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.08);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --red: #c2410c; --red-dim: #fff7ed;
+      --yellow: #a16207; --yellow-dim: #fefce8;
+      --cyan: #0e7490; --cyan-dim: #ecfeff;
+      --green: #15803d; --green-dim: #f0fdf4;
+      --blue: #1d4ed8; --blue-dim: #eff6ff;
+      --violet: #6d28d9; --violet-dim: #f5f3ff;
+      --gray-dim: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 940px; margin: 0 auto; padding: 28px 20px 100px; }
+    a { color: var(--blue); }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { text-decoration: none; font-weight: 500; }
+    .nav-row a:hover { text-decoration: underline; }
+    .nav-sep { color: var(--slate-light); }
+
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 5px solid var(--yellow); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+    .doc-header h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+
+    .toc { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow); }
+    .toc h2 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 0 0 12px; }
+    .toc ol { margin: 0; padding-left: 20px; }
+    .toc li { margin-bottom: 6px; font-size: 0.9rem; }
+    .toc a { text-decoration: none; font-weight: 500; }
+
+    .section { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 24px; overflow: hidden; }
+    .section-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); }
+    .section-header h2 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.85rem; color: var(--slate); margin-top: 2px; }
+    .section-body { padding: 20px 24px; }
+    .sec-red { border-top: 5px solid #ea580c; }
+    .sec-yellow { border-top: 5px solid #eab308; }
+    .sec-cyan { border-top: 5px solid #06b6d4; }
+
+    .callout { border-radius: var(--radius-sm); padding: 14px 18px; font-size: 0.9rem; border: 1px solid transparent; line-height: 1.55; }
+    .callout-yellow { background: var(--yellow-dim); border-color: #fde68a; color: #713f12; }
+    .callout-blue { background: var(--blue-dim); border-color: #bfdbfe; color: #1e3a8a; }
+    .callout-violet { background: var(--violet-dim); border-color: #c4b5fd; color: #4c1d95; }
+    .callout strong { font-weight: 700; }
+    .mt16 { margin-top: 16px; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .badge { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .b-verified { background: var(--green-dim); color: var(--green); border: 1px solid #86efac; }
+    .b-antecedent { background: var(--blue-dim); color: var(--blue); border: 1px solid #bfdbfe; }
+    .b-aust { background: var(--yellow-dim); color: var(--yellow); border: 1px solid #fde68a; }
+    .b-unknown { background: var(--gray-dim); color: var(--slate); border: 1px solid #cbd5e1; }
+    .b-attributed { background: var(--violet-dim); color: var(--violet); border: 1px solid #c4b5fd; }
+
+    .idea { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 14px; background: #fff; }
+    .idea:last-child { margin-bottom: 0; }
+    .idea h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .idea .num { display: inline-flex; width: 26px; height: 26px; border-radius: 7px; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 900; }
+    .sec-red .num { background: var(--red-dim); color: var(--red); }
+    .sec-yellow .num { background: var(--yellow-dim); color: var(--yellow); }
+    .sec-cyan .num { background: var(--cyan-dim); color: var(--cyan); }
+    .idea p { margin: 6px 0; font-size: 0.9rem; }
+    .says { color: var(--slate); }
+    .origin { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .origin-row { display: grid; grid-template-columns: 170px 1fr; gap: 6px 14px; font-size: 0.86rem; padding: 5px 0; }
+    .origin-row .lbl { font-weight: 700; color: var(--slate); }
+    @media (max-width: 640px) { .origin-row { grid-template-columns: 1fr; } }
+    .sub { background: var(--bg); border-radius: 6px; padding: 10px 12px; margin-top: 8px; font-size: 0.86rem; }
+    .sub b { font-weight: 800; }
+
+    table.ref { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.ref th { text-align: left; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); padding: 0 10px 8px; border-bottom: 2px solid var(--border); }
+    table.ref td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    ol.refs { font-size: 0.84rem; padding-left: 20px; margin: 0; }
+    ol.refs li { margin-bottom: 6px; }
+    .footer { text-align: center; font-size: 0.8rem; color: var(--slate-light); margin-top: 36px; }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <nav class="nav-row" aria-label="Breadcrumb">
+    <a href="index.html">← STC Hub</a><span class="nav-sep">·</span>
+    <a href="teaching-framework-hub.html">Teaching Framework Hub</a><span class="nav-sep">·</span>
+    <a href="bsai-concepts-clarity-framework.html">Applied to AI 410–440 →</a>
+  </nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Teaching Framework · Communication</div>
+    <h1>The Clarity Framework: 3 Killers, 5 Techniques, 3 Tests</h1>
+    <p class="subtitle">A one-page communication framework from Oliver Aust's infographic, with each idea traced to the person or research it came from. Use it to explain technical ideas to students, staff and partners.</p>
+    <div class="meta-row">
+      <span class="meta-chip">11 ideas</span>
+      <span class="meta-chip">Sources checked Dec 25, 2026</span>
+      <span class="meta-chip">Companion: <a href="bsai-concepts-clarity-framework.html">BSAI concepts, made clear</a></span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#who">Who made the framework, and how to read this page</a></li>
+      <li><a href="#killers">The 3 clarity killers</a></li>
+      <li><a href="#techniques">The 5 clarity techniques</a></li>
+      <li><a href="#tests">The 3 clarity tests</a></li>
+      <li><a href="#summary">Summary table of origins</a></li>
+      <li><a href="#stc">How STC will use it</a></li>
+      <li><a href="#refs">References</a></li>
+    </ol>
+  </nav>
+
+  <section class="section" id="who">
+    <div class="section-header"><h2>Who made the framework</h2><div class="section-sub">The package is Oliver Aust's. Most of the ideas inside it are older.</div></div>
+    <div class="section-body">
+      <p style="margin-top:0;font-size:0.92rem"><strong>Oliver Aust</strong> is a Berlin-based communication coach for CEOs and founders. He founded EO Ipso Communications, hosts the <em>Speak Like a CEO</em> podcast, and wrote <em>Unignorable</em>, <em>How to Speak Like a CEO</em> and, with Jag Singh, <em>Message Machine</em>. He was earlier Head of Communications at easyJet. He calls this system his <strong>"Clarity Code"</strong>: three clarity killers, five techniques that make an idea clearer, and three tests of whether a message will land. The infographic and the names "BBQ Test", "Headline Test" and "Recording Test" are his.</p>
+      <p style="font-size:0.92rem">Aust presents the framework as practical coaching. He doesn't give sources, and several of its parts come from earlier work in reflection, rhetoric, psychology and consulting. This page credits each part to its earliest source we could confirm.</p>
+      <div class="callout callout-yellow mt16"><strong>How to read the badges.</strong> Each idea gets one badge for how sure we are about its origin.
+        <div class="legend">
+          <span class="badge b-verified">Verified origin</span><span style="font-size:0.84rem">a named person or study, confirmed in the source</span>
+        </div>
+        <div class="legend">
+          <span class="badge b-antecedent">Earlier idea, Aust's label</span><span style="font-size:0.84rem">the idea predates Aust; the wording is his</span>
+        </div>
+        <div class="legend">
+          <span class="badge b-aust">Aust's own</span><span style="font-size:0.84rem">practical advice with no earlier owner we could find</span>
+        </div>
+        <div class="legend">
+          <span class="badge b-attributed">Attributed only</span><span style="font-size:0.84rem">widely credited to someone, but the original text isn't confirmed</span>
+        </div>
+        <div class="legend">
+          <span class="badge b-unknown">No originator found</span><span style="font-size:0.84rem">we searched and found no named source; the closest relatives are listed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sec-red" id="killers">
+    <div class="section-header"><h2>The 3 clarity killers</h2><div class="section-sub">Three common reasons an audience stops following you</div></div>
+    <div class="section-body">
+
+      <div class="idea">
+        <h3><span class="num">1</span> Being boring <span class="badge b-antecedent">Earlier idea, Aust's label</span></h3>
+        <p class="says">An audience finds a boring message hard to follow and an interesting one easy. <strong>Fix:</strong> ask "How can I make this a little more interesting?"</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Earliest source</span><span><strong>George Loewenstein (1994)</strong>, "The Psychology of Curiosity", <em>Psychological Bulletin</em>. His information-gap theory says we pay attention when we notice a gap between what we know and what we want to know.</span></div>
+          <div class="origin-row"><span class="lbl">Popularized by</span><span><strong>Chip Heath &amp; Dan Heath (2007)</strong>, <em>Made to Stick</em>, principle "Unexpected": break a pattern to get attention, then open a gap to keep it.</span></div>
+          <div class="origin-row"><span class="lbl">What to use</span><span>Open with a question or a surprising fact the audience can't yet explain.</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">2</span> You are hard to understand <span class="badge b-aust">Aust's own</span></h3>
+        <p class="says">Sometimes the audience can't hear you: you speak too quietly, the mic or audio is poor, your hand covers your mouth, or you don't say words clearly. <strong>Fix:</strong> a proper virtual setup and practice speaking clearly.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Earliest source</span><span>No single owner. This is standard delivery advice from speech and presentation training. Aust's contribution is listing it as a <em>clarity</em> problem, not just a delivery problem.</span></div>
+          <div class="origin-row"><span class="lbl">What to use</span><span>For recorded lectures and online sessions, the audio is part of the message. Check it before you check the slides.</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">3</span> Overloading the message <span class="badge b-verified">Verified origin</span></h3>
+        <p class="says">Causes: muddled thinking, treating complexity as a badge of honor, and the <strong>curse of knowledge</strong>. <strong>Fix:</strong> ask "What is the One Thing I want my audience to take away?"</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">"Curse of knowledge"</span><span><strong>Colin Camerer, George Loewenstein &amp; Martin Weber (1989)</strong>, "The Curse of Knowledge in Economic Settings", <em>Journal of Political Economy</em> 97(5). People who know more can't set that knowledge aside when they predict what others know.</span></div>
+          <div class="origin-row"><span class="lbl">Classic demonstration</span><span><strong>Elizabeth Newton (1990)</strong>, Stanford PhD dissertation, the "tappers and listeners" study. People tapping a well-known song greatly overestimated how many listeners would name it. (The exact percentages are often quoted from secondary sources; check the dissertation before citing them.)</span></div>
+          <div class="origin-row"><span class="lbl">Overload in learning</span><span><strong>John Sweller (1988)</strong>, cognitive load theory, <em>Cognitive Science</em> 12(2). Working memory is small, so extra material crowds out the main point.</span></div>
+          <div class="origin-row"><span class="lbl">"The One Thing"</span><span>Close relatives: Heath &amp; Heath's "find the core" and "Commander's Intent" (<em>Made to Stick</em>, 2007), and Nancy Duarte's "Big Idea" (<em>Resonate</em>, 2010): one sentence that states your point and why it matters.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sec-yellow" id="techniques">
+    <div class="section-header"><h2>The 5 clarity techniques</h2><div class="section-sub">Five ways to make a message clearer</div></div>
+    <div class="section-body">
+
+      <div class="idea">
+        <h3><span class="num">1</span> Structure <span class="badge b-verified">Verified origin</span></h3>
+        <p class="says">A structure organizes your thinking, for you and for the audience. The infographic draws a pyramid and offers two three-part structures.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">The pyramid</span><span><strong>Barbara Minto</strong>, <em>The Pyramid Principle</em>, developed while she ran writing training at McKinsey &amp; Company in the late 1960s and 1970s, later published as a book (editions from the 1980s on). Start with the main point, then group the supporting points under it. Her <strong>SCQA</strong> (Situation, Complication, Question, Answer) is the matching way to open.</span></div>
+        </div>
+        <div class="sub"><b>What – So What – Now What</b> <span class="badge b-verified">Verified origin</span><br>
+          <strong>Terry Borton (1970)</strong>, <em>Reach, Touch, and Teach: Student Concerns and Process Education</em> (McGraw-Hill), written as a learning cycle for teachers. Later reused as a reflection model by <strong>John Driscoll (1994)</strong> and by <strong>Gary Rolfe, Dawn Freshwater &amp; Melanie Jasper (2001)</strong> for nursing and health care. Aust uses it for presenting, not reflecting: what happened, why it matters, what we do next.</div>
+        <div class="sub"><b>Past – Present – Future</b> <span class="badge b-antecedent">Earlier idea, Aust's label</span><br>
+          The chronological speech pattern found in every public-speaking textbook, with no single inventor. The oldest relative is <strong>Aristotle's <em>Rhetoric</em></strong> (Book I, ch. 3), which ties each kind of speech to a time: courtroom speech to the past, ceremonial speech to the present, and advice to the future. It isn't the same structure, but it is the earliest link between time and persuasion.</div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">2</span> Story <span class="badge b-verified">Verified origin</span></h3>
+        <p class="says">Stories make things clear because stories are how we make sense of the world.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">"How we make sense"</span><span><strong>Jerome Bruner</strong>, <em>Actual Minds, Possible Worlds</em> (1986) and "The Narrative Construction of Reality" (<em>Critical Inquiry</em>, 1991): narrative is one of the two basic modes of thought. <strong>Walter Fisher (1984)</strong>, the "narrative paradigm" (<em>Communication Monographs</em>): people judge arguments as stories.</span></div>
+        </div>
+        <div class="sub"><b>Goal – Problem – Solution</b> <span class="badge b-unknown">No originator found</span><br>
+          We found no named source for this exact three-part label. Close relatives: Minto's Situation–Complication–Resolution, the business-story structure Problem–Solution–Results, and Debra Dixon's Goal–Motivation–Conflict for fiction writers. Treat it as a common practitioner pattern.</div>
+        <div class="sub"><b>Excite – Disturb – Assure</b> <span class="badge b-unknown">No originator found</span><br>
+          We found no earlier source for this label; it may be Aust's own. The idea of arousing interest, raising a worry, then resolving it is old. The best-known relative is <strong>Alan H. Monroe's Motivated Sequence</strong> (Attention, Need, Satisfaction, Visualization, Action), from his 1935 textbook <em>Principles and Types of Speech</em>. Copywriting's Problem–Agitate–Solution is a looser relative with no firm originator.</div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">3</span> Analogies <span class="badge b-verified">Verified origin</span></h3>
+        <p class="says">Compare what people know with what they don't. The infographic's example: "Running a company without a budget is like driving a car without GPS in a city you don't know."</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Theory</span><span><strong>Dedre Gentner (1983)</strong>, "Structure-Mapping: A Theoretical Framework for Analogy", <em>Cognitive Science</em> 7(2). A good analogy carries over <em>relationships</em>, not surface features: a battery is like a water reservoir because of how flow and storage relate, not because they look alike.</span></div>
+          <div class="origin-row"><span class="lbl">What to use</span><span>Check an analogy by asking which relationships carry over and where it breaks. Say where it breaks.</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">4</span> Examples <span class="badge b-verified">Verified origin</span></h3>
+        <p class="says">Abstract ideas are hard for the brain; specific examples are easy to make sense of.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Research</span><span><strong>Allan Paivio</strong>, dual-coding theory (<em>Imagery and Verbal Processes</em>, 1971): concrete words are remembered better than abstract ones because they are stored as both words and images (the "concreteness effect").</span></div>
+          <div class="origin-row"><span class="lbl">Popularized by</span><span><strong>Heath &amp; Heath (2007)</strong>, <em>Made to Stick</em>, principle "Concrete".</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">5</span> Power of the pause <span class="badge b-attributed">Attributed only</span></h3>
+        <p class="says">Clarity depends on how you say something, not only what you say. Avoid a monotone, vary your voice, slow down and pause.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Common attribution</span><span><strong>Mark Twain</strong> is widely quoted as saying a rightly timed pause is more effective than any word. Quotation sites link it to <em>Mark Twain's Speeches</em> (W. D. Howells, ed.), but we couldn't confirm the original text. Quote it as "attributed to Mark Twain".</span></div>
+          <div class="origin-row"><span class="lbl">Background</span><span>Vocal variety and pausing are standard delivery skills in speech training, such as Toastmasters' speech projects. There is no single originator.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sec-cyan" id="tests">
+    <div class="section-header"><h2>The 3 clarity tests</h2><div class="section-sub">Aust calls these "My Top 3": checks to run before you present</div></div>
+    <div class="section-body">
+
+      <div class="idea">
+        <h3><span class="num">1</span> The BBQ Test <span class="badge b-antecedent">Earlier idea, Aust's label</span></h3>
+        <p class="says">Could you explain it to someone at a barbecue and keep their attention? Cheat code: no jargon, no slides, just say what you mean.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Name</span><span>Aust's.</span></div>
+          <div class="origin-row"><span class="lbl">Relatives</span><span>The elevator pitch, and the "Feynman technique" (explain it simply to find the gaps). That technique was named by others after Richard Feynman's teaching; he didn't write it up as a method.</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">2</span> The Headline Test <span class="badge b-antecedent">Earlier idea, Aust's label</span></h3>
+        <p class="says">Does your key message sound like a headline? "Q3 Business Update": no. "Business growing but challenges ahead": yes.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Name</span><span>Aust's.</span></div>
+          <div class="origin-row"><span class="lbl">Relatives</span><span>The news-writing "inverted pyramid", which puts the most important fact first, and Minto's rule to state the answer before the supporting points. A good headline is a claim, not a topic.</span></div>
+        </div>
+      </div>
+
+      <div class="idea">
+        <h3><span class="num">3</span> The Recording Test <span class="badge b-aust">Aust's own</span></h3>
+        <p class="says">What sounds good in your head or looks good on paper can sound clunky and stilted out loud. Record, review, refine.</p>
+        <div class="origin">
+          <div class="origin-row"><span class="lbl">Name</span><span>Aust's.</span></div>
+          <div class="origin-row"><span class="lbl">Background</span><span>Recording yourself and reviewing it is standard speech-coaching practice. It fits <strong>K. Anders Ericsson's</strong> idea of deliberate practice (Ericsson, Krampe &amp; Tesch-Römer, 1993, <em>Psychological Review</em>): improvement comes from practice with quick feedback.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="summary">
+    <div class="section-header"><h2>Summary table of origins</h2><div class="section-sub">Credit when you cite the framework in a course, a workshop or a paper</div></div>
+    <div class="section-body" style="overflow-x:auto" tabindex="0" role="region" aria-label="Summary table of origins">
+      <table class="ref">
+        <thead><tr><th>Idea</th><th>Credit</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>The whole framework (killers, techniques, tests)</td><td>Oliver Aust, "Clarity Code"</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>Being boring</td><td>Loewenstein (1994); Heath &amp; Heath (2007)</td><td><span class="badge b-antecedent">Earlier idea</span></td></tr>
+          <tr><td>Hard to understand</td><td>General delivery practice</td><td><span class="badge b-aust">Aust's own</span></td></tr>
+          <tr><td>Curse of knowledge</td><td>Camerer, Loewenstein &amp; Weber (1989); Newton (1990)</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>The One Thing</td><td>Heath &amp; Heath (2007); Duarte (2010)</td><td><span class="badge b-antecedent">Earlier idea</span></td></tr>
+          <tr><td>Pyramid structure</td><td>Barbara Minto, McKinsey</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>What – So What – Now What</td><td>Borton (1970); Driscoll (1994); Rolfe et al. (2001)</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>Past – Present – Future</td><td>Chronological pattern; Aristotle, <em>Rhetoric</em> I.3</td><td><span class="badge b-antecedent">Earlier idea</span></td></tr>
+          <tr><td>Story as sense-making</td><td>Bruner (1986, 1991); Fisher (1984)</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>Goal – Problem – Solution</td><td>None found (relatives: SCQA, Problem–Solution–Results)</td><td><span class="badge b-unknown">Not found</span></td></tr>
+          <tr><td>Excite – Disturb – Assure</td><td>None found (relative: Monroe's Motivated Sequence, 1935)</td><td><span class="badge b-unknown">Not found</span></td></tr>
+          <tr><td>Analogies</td><td>Gentner (1983)</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>Examples / concreteness</td><td>Paivio (1971); Heath &amp; Heath (2007)</td><td><span class="badge b-verified">Verified</span></td></tr>
+          <tr><td>Power of the pause</td><td>Attributed to Mark Twain</td><td><span class="badge b-attributed">Attributed</span></td></tr>
+          <tr><td>BBQ Test</td><td>Aust (relatives: elevator pitch, Feynman technique)</td><td><span class="badge b-antecedent">Earlier idea</span></td></tr>
+          <tr><td>Headline Test</td><td>Aust (relatives: inverted pyramid, Minto)</td><td><span class="badge b-antecedent">Earlier idea</span></td></tr>
+          <tr><td>Recording Test</td><td>Aust (background: Ericsson et al., 1993)</td><td><span class="badge b-aust">Aust's own</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="stc">
+    <div class="section-header"><h2>How STC will use it</h2><div class="section-sub">A shared checklist for explaining technical ideas</div></div>
+    <div class="section-body">
+      <p style="margin-top:0;font-size:0.92rem">The framework gives faculty and students one checklist for any explanation: a lecture, a concept page, an architecture review, a Term Project interview, or a talk to an employer. The companion page applies it to every major concept in the four BSAI courses:</p>
+      <div class="callout callout-blue"><strong><a href="bsai-concepts-clarity-framework.html">BSAI Concepts, Made Clear →</a></strong> Each AI 410, 420, 430 and 440 concept gets a headline, a BBQ version, an analogy, a concrete example and the curse-of-knowledge trap to avoid. Each module gets a What – So What – Now What story.</div>
+      <div class="callout callout-violet mt16"><strong>Citing it.</strong> Credit Oliver Aust for the framework and the three test names. When you teach a single technique, credit its source from the table above, such as Borton for What – So What – Now What or Minto for the pyramid. Don't present Goal – Problem – Solution or Excite – Disturb – Assure as established models with a named author.</div>
+    </div>
+  </section>
+
+  <section class="section" id="refs">
+    <div class="section-header"><h2>References</h2></div>
+    <div class="section-body">
+      <ol class="refs">
+        <li>Aust, O. <em>Speak Like a CEO</em> podcast, episode "How to Talk So Clearly People Assume You're a Genius" (the Clarity Code: 3 killers, 5 techniques, 3 tests). <a href="https://podcastaddict.com/speak-like-a-ceo/episode/226859949">Episode listing</a>.</li>
+        <li>Borton, T. (1970). <em>Reach, Touch, and Teach: Student Concerns and Process Education.</em> McGraw-Hill. Lineage summarized by the <a href="https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/what-so-what-now-what">University of Edinburgh Reflection Toolkit</a>.</li>
+        <li>Driscoll, J. (1994). His reflective-practice model, published in <em>Senior Nurse</em>, 13(7).</li>
+        <li>Rolfe, G., Freshwater, D., &amp; Jasper, M. (2001). <em>Critical Reflection for Nursing and the Helping Professions.</em> Palgrave.</li>
+        <li>Minto, B. <em>The Pyramid Principle: Logic in Writing and Thinking.</em> (Multiple editions.) See also <a href="https://www.monash.edu/student-academic-success/excel-at-writing/how-to-write/business-paper-using-the-minto-approach">Monash University's guide to the Minto approach</a>.</li>
+        <li>Aristotle. <em>Rhetoric</em>, Book I, ch. 3. <a href="https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0086.tlg038.perseus-eng2:1.2.22-1.3.4/text">Perseus edition</a>.</li>
+        <li>Bruner, J. (1986). <em>Actual Minds, Possible Worlds.</em> Harvard University Press. Bruner, J. (1991). The narrative construction of reality. <em>Critical Inquiry</em>, 18(1), 1–21.</li>
+        <li>Fisher, W. R. (1984). Narration as a human communication paradigm. <em>Communication Monographs</em>, 51(1), 1–22.</li>
+        <li>Monroe, A. H. (1935). <em>Principles and Types of Speech.</em> Scott, Foresman.</li>
+        <li>Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. <em>Cognitive Science</em>, 7(2), 155–170. <a href="https://groups.psych.northwestern.edu/gentner/papers/Gentner83.2b.pdf">PDF</a>.</li>
+        <li>Paivio, A. (1971). <em>Imagery and Verbal Processes.</em> Holt, Rinehart &amp; Winston.</li>
+        <li>Heath, C., &amp; Heath, D. (2007). <em>Made to Stick: Why Some Ideas Survive and Others Die.</em> Random House.</li>
+        <li>Duarte, N. (2010). <em>Resonate: Present Visual Stories that Transform Audiences.</em> Wiley.</li>
+        <li>Loewenstein, G. (1994). The psychology of curiosity: A review and reinterpretation. <em>Psychological Bulletin</em>, 116(1), 75–98.</li>
+        <li>Camerer, C., Loewenstein, G., &amp; Weber, M. (1989). The curse of knowledge in economic settings: An experimental analysis. <em>Journal of Political Economy</em>, 97(5), 1232–1254. <a href="https://ideas.repec.org/a/ucp/jpolec/v97y1989i5p1232-54.html">RePEc</a>.</li>
+        <li>Newton, E. L. (1990). <em>The rocky road from actions to intentions</em> (Doctoral dissertation). Stanford University.</li>
+        <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science</em>, 12(2), 257–285.</li>
+        <li>Ericsson, K. A., Krampe, R. T., &amp; Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. <em>Psychological Review</em>, 100(3), 363–406.</li>
+      </ol>
+    </div>
+  </section>
+
+  <p class="footer">STC Transformation Hub · Teaching Framework · Added Dec 25, 2026</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Two-Week Systems Inventory: Template and Guide</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.1);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --accent: #15803d; --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 940px; margin: 0 auto; padding: 28px 20px 100px; }
+    a { color: var(--blue); }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { text-decoration: none; font-weight: 500; }
+    .nav-row a:hover { text-decoration: underline; }
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 5px solid var(--accent); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+    .toc, .section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 26px; margin-bottom: 24px; }
+    .toc h2 { font-size: 0.78rem; font-weight: 700; color: var(--slate); margin: 0 0 10px; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; font-size: 0.9rem; }
+    .toc li { margin-bottom: 6px; break-inside: avoid; }
+    .toc a { text-decoration: none; font-weight: 500; }
+    .section > h2 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+    .section h3 { margin: 22px 0 6px; font-size: 1rem; font-weight: 800; }
+    .section p, .section li { font-size: 0.93rem; }
+    .section p { margin: 0 0 12px; }
+    .section ul, .section ol { margin: 0 0 12px; padding-left: 20px; }
+    .section li { margin-bottom: 6px; }
+    .section > :last-child { margin-bottom: 0; }
+    .scroll { overflow-x: auto; margin: 0 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    th { text-align: left; font-size: 0.8rem; font-weight: 700; color: var(--slate); padding: 0 12px 8px 0; border-bottom: 2px solid var(--border); }
+    td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { border-radius: var(--radius-sm); padding: 14px 18px; font-size: 0.9rem; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; margin: 0 0 14px; }
+    .callout.warn { background: #fefce8; border-color: #fde68a; color: #713f12; }
+    .layers { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+    .layers li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 0; }
+    .layers b { display: block; }
+    .layers li:nth-child(1) { background: #f5f3ff; }
+    .layers li:nth-child(2) { background: #eff6ff; }
+    .layers li:nth-child(3) { background: #ecfeff; }
+    .layers li:nth-child(4) { background: #f0fdf4; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+    .t-g { background: #dcfce7; color: #166534; } .t-y { background: #fef3c7; color: #854d0e; } .t-r { background: #fee2e2; color: #991b1b; }
+    .footer { text-align: center; font-size: 0.8rem; color: var(--slate); margin-top: 36px; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } .layers li { grid-template-columns: 1fr; } .doc-header, .toc, .section { padding-left: 18px; padding-right: 18px; } }
+      .btn { display: inline-block; background: #166534; color: #fff; font-weight: 700; font-size: 0.92rem; text-decoration: none; border-radius: var(--radius-sm); padding: 10px 18px; }
+    .btn:hover { background: #14532d; }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav-row" aria-label="Breadcrumb">
+    <a href="index.html">Home</a>
+    <a href="teaching-framework-hub.html">STC Teaching Framework Hub</a>
+    <a href="cityu-connected-systems-plan.html">Connected Systems Plan</a>
+  </nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Template and guide</div>
+    <h1>Two-Week Systems Inventory</h1>
+    <p class="subtitle">Find out which systems hold which records, who owns them, and where copies drift apart.</p>
+    <div class="meta-row"><span class="meta-chip">December 30, 2026</span><span class="meta-chip">Blank template</span><span class="meta-chip">For the inventory lead and sponsor</span></div>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#start">What this is</a></li>
+      <li><a href="#inside">What is in the workbook</a></li>
+      <li><a href="#schedule">The two weeks</a></li>
+      <li><a href="#ask">Questions to ask</a></li>
+      <li><a href="#done">When to stop</a></li>
+    </ol>
+  </nav>
+
+  <main>
+  <section class="section" id="start">
+    <h2>What this is</h2>
+<p><strong>A blank workbook and a two-week routine for finding out which systems hold which records, and who owns them.</strong> It is the first step of the <a href="cityu-connected-systems-plan.html">connected systems plan</a>. No CityU data is filled in.</p>
+<p>The goal is an honest map, not a perfect one. "Unknown" is a valid answer. An empty cell isn't.</p>
+<p><a class="btn" href="templates/systems-inventory-template.xlsx" download>Download the workbook (Excel)</a></p>
+<p class="callout warn"><strong>Keep the filled-in copy private.</strong> Store it in a restricted CityU folder, never on this public site or in a public repository. Don't enter passwords, security weaknesses, or any real student or employee record. Describe the kind of data only.</p>
+  </section>
+
+  <section class="section" id="inside">
+    <h2>What is in the workbook</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Workbook sheets"><table><thead><tr><th scope="col">Sheet</th><th scope="col">What goes in it</th><th scope="col">Must answer</th></tr></thead><tbody>
+<tr><td>Systems</td><td>Every tool in use, including shared folders and spreadsheets people rely on</td><td>Business owner, technical contact, highest data level</td></tr>
+<tr><td>Records</td><td>Each kind of record. Twenty common types are listed as prompts to edit</td><td>Master system, owner, data level</td></tr>
+<tr><td>Connections</td><td>How data moves today, including someone copying it by hand</td><td>Method, data level, owner</td></tr>
+<tr><td>AI tools</td><td>AI tools in use, approved or not</td><td>Account type, highest data level, approved by CityU</td></tr>
+<tr><td>Questions</td><td>Anything you could not answer</td><td>Who can answer it, and status</td></tr>
+<tr><td>Summary</td><td>Counts and gaps, updated by formulas</td><td>Nothing to type</td></tr>
+</tbody></table></div><p>The workbook also has instructions on the first sheet and made-up example rows on their own sheet. Data levels follow the draft <a href="cityu-connected-systems-plan.html#privacy">green, yellow and red rules</a>, which IT, the registrar and counsel still need to approve.</p>
+  </section>
+
+  <section class="section" id="schedule">
+    <h2>The two weeks</h2>
+<p>Plan for one lead and one partner, so the knowledge doesn't sit with one person.</p><div class="scroll" tabindex="0" role="region" aria-label="Two-week schedule"><table><thead><tr><th scope="col">Days</th><th scope="col">Do this</th><th scope="col">You have</th></tr></thead><tbody>
+<tr><td>Before day 1</td><td>Confirm a sponsor. Set the scope: STC only, or STC plus the offices it depends on. Ask the sponsor to email the people you will contact</td><td>A scope sentence and a contact list</td></tr>
+<tr><td>Days 1–2</td><td>List systems from memory, bookmarks and shared drives. Edit the list of record types</td><td>First draft of Systems and Records</td></tr>
+<tr><td>Days 3–5</td><td>Hold 30-minute conversations with IT, the registrar, advising, and two or three faculty</td><td>Owners and masters for the easy records</td></tr>
+<tr><td>Days 6–7</td><td>Trace three records from start to finish: a syllabus, a grade and a student support contact</td><td>Connections, including manual copies</td></tr>
+<tr><td>Day 8</td><td>Ask staff and faculty which AI tools they use, by role and without names</td><td>AI tools</td></tr>
+<tr><td>Day 9</td><td>Send each owner their rows to correct. Turn the remaining blanks into "Unknown" and a question</td><td>No cells marked "Not filled in"</td></tr>
+<tr><td>Day 10</td><td>Review the Summary with the sponsor. Pick the three gaps that matter most</td><td>A shared inventory, gaps included</td></tr>
+</tbody></table></div>
+  </section>
+
+  <section class="section" id="ask">
+    <h2>Questions to ask</h2>
+<p>These work better than asking people to fill in the sheet themselves.</p>
+<ul>
+<li>What did you open today to do your job?</li>
+<li>When two copies disagree, which one do you trust?</li>
+<li>Who would you call if this were wrong?</li>
+<li>What do you retype or paste from one place to another?</li>
+<li>Which spreadsheet would cause trouble if it disappeared?</li>
+<li>Who decides whether someone new gets access?</li>
+<li>Which AI tools help you, and what do you put into them?</li>
+</ul>
+<p>Say at the start that the AI question isn't about catching anyone. People will hide personal accounts if they expect trouble, and those are the ones you need to know about.</p>
+  </section>
+
+  <section class="section" id="done">
+    <h2>When to stop</h2>
+<p>Stop on day 10, even with gaps. The Summary says "Ready to publish" when Systems and Records both have rows and no needed cell is empty on any sheet.</p>
+<p>"Publish" means share it with the sponsor and the people who contributed, inside CityU.</p>
+<h3>What to look at first</h3>
+<ul>
+<li><strong>Records with no known master.</strong> Decide on one before connecting anything.</li>
+<li><strong>Copies updated by hand.</strong> These are candidates for the <a href="cityu-connected-systems-plan.html#pilots">course consistency pilot</a>.</li>
+<li><strong>AI tools given yellow or red data without confirmed approval.</strong> Take these to IT straight away. Don't wait for day 10.</li>
+</ul>
+<h3>Keeping it current</h3>
+<p>Give the file one owner and review it once a term. If nobody will own it, treat it as a snapshot and put the date on it.</p>
+  </section>
+  </main>
+
+  <p class="footer">City University of Seattle · School of Technology &amp; Computing · December 2026</p>
+</div>
+</body>
+</html>

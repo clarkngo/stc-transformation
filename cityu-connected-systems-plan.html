@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>From Scattered Tools to Connected Systems: A Transformation Plan for CityU</title>
+  <style>
+    :root {
+      --ink: #0f172a; --slate: #475569; --card: #ffffff; --bg: #f1f5f9; --border: rgba(15,23,42,0.1);
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 8px 32px rgba(15,23,42,0.07);
+      --radius: 14px; --radius-sm: 8px;
+      --accent: #15803d; --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; }
+    .shell { max-width: 940px; margin: 0 auto; padding: 28px 20px 100px; }
+    a { color: var(--blue); }
+    .nav-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 24px; font-size: 0.88rem; }
+    .nav-row a { text-decoration: none; font-weight: 500; }
+    .nav-row a:hover { text-decoration: underline; }
+    .doc-header { background: var(--card); border-radius: var(--radius); padding: 28px 32px 24px; box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 5px solid var(--accent); margin-bottom: 28px; }
+    .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { color: var(--slate); font-size: 0.95rem; margin: 0 0 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 600; }
+    .meta-chip { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; color: var(--slate); }
+    .toc, .section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 26px; margin-bottom: 24px; }
+    .toc h2 { font-size: 0.78rem; font-weight: 700; color: var(--slate); margin: 0 0 10px; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; font-size: 0.9rem; }
+    .toc li { margin-bottom: 6px; break-inside: avoid; }
+    .toc a { text-decoration: none; font-weight: 500; }
+    .section > h2 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+    .section h3 { margin: 22px 0 6px; font-size: 1rem; font-weight: 800; }
+    .section p, .section li { font-size: 0.93rem; }
+    .section p { margin: 0 0 12px; }
+    .section ul, .section ol { margin: 0 0 12px; padding-left: 20px; }
+    .section li { margin-bottom: 6px; }
+    .section > :last-child { margin-bottom: 0; }
+    .scroll { overflow-x: auto; margin: 0 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 640px; }
+    th { text-align: left; font-size: 0.8rem; font-weight: 700; color: var(--slate); padding: 0 12px 8px 0; border-bottom: 2px solid var(--border); }
+    td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { border-radius: var(--radius-sm); padding: 14px 18px; font-size: 0.9rem; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; margin: 0 0 14px; }
+    .callout.warn { background: #fefce8; border-color: #fde68a; color: #713f12; }
+    .layers { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+    .layers li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin: 0; }
+    .layers b { display: block; }
+    .layers li:nth-child(1) { background: #f5f3ff; }
+    .layers li:nth-child(2) { background: #eff6ff; }
+    .layers li:nth-child(3) { background: #ecfeff; }
+    .layers li:nth-child(4) { background: #f0fdf4; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+    .t-g { background: #dcfce7; color: #166534; } .t-y { background: #fef3c7; color: #854d0e; } .t-r { background: #fee2e2; color: #991b1b; }
+    .footer { text-align: center; font-size: 0.8rem; color: var(--slate); margin-top: 36px; }
+    @media (max-width: 640px) { .toc ol { columns: 1; } .layers li { grid-template-columns: 1fr; } .doc-header, .toc, .section { padding-left: 18px; padding-right: 18px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav-row" aria-label="Breadcrumb">
+    <a href="index.html">Home</a>
+    <a href="teaching-framework-hub.html">STC Teaching Framework Hub</a>
+  </nav>
+
+  <header class="doc-header">
+    <div class="eyebrow">Transformation proposal</div>
+    <h1>From Scattered Tools to Connected Systems: A Transformation Plan for CityU</h1>
+    <p class="subtitle">A teacher's post on r/AIEducation argues that education has a systems architecture problem, not an AI problem. This page works out what that means for City University of Seattle, and where STC could start.</p>
+    <div class="meta-row"><span class="meta-chip">December 30, 2026</span><span class="meta-chip">Draft for discussion</span><span class="meta-chip">For CityU and STC leadership, IT and faculty</span></div>
+  </header>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#post">What the post says, and what carries over</a></li>
+      <li><a href="#today">What we know about CityU today</a></li>
+      <li><a href="#model">A four-layer model</a></li>
+      <li><a href="#domains">The seven domains at CityU</a></li>
+      <li><a href="#data">A small shared data core</a></li>
+      <li><a href="#privacy">Privacy rules for AI and automation</a></li>
+      <li><a href="#connect">How to connect the tools</a></li>
+      <li><a href="#peers">What other universities have done</a></li>
+      <li><a href="#pilots">Three pilots</a></li>
+      <li><a href="#plan">A 90-day plan</a></li>
+      <li><a href="#decisions">Decisions and risks</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <main>
+  <section class="section" id="short">
+    <h2>The short version</h2>
+    <p><strong>CityU should connect the systems it has before it buys or builds another one.</strong> AI is only as useful as the information it can reach. If three copies of a syllabus disagree, an assistant will repeat the wrong one with confidence.</p>
+    <ul>
+      <li><strong>Name one master for every important record.</strong> Everything else links to it.</li>
+      <li><strong>Agree on a small set of shared definitions,</strong> so that "enrolled," "at risk" and "completed" mean the same thing in every report.</li>
+      <li><strong>Sort data by sensitivity before choosing tools.</strong> Most quick wins need no student data at all.</li>
+      <li><strong>Prove it with three small pilots in STC,</strong> then decide whether other schools should adopt it.</li>
+    </ul>
+    <p>The first step costs staff time, not software: a two-week inventory of who owns which records.</p>
+  </section>
+
+  <section class="section" id="post">
+    <h2>What the post says, and what carries over</h2>
+    <p>The author chairs a department at a Title I school serving grades 7–12. Their school runs separate tools for student records, behavior, coursework and interventions, with special-education plans in a shared drive folder. They found all-in-one suites either closed or too expensive, and want educators to build a free, shared framework together. They ask three things: how to structure the data, whether tools like Obsidian, Google Workspace and Zapier can hold it together, and how to stay within privacy law.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="How the post's points apply to CityU">
+    <table>
+      <thead><tr><th scope="col">The post's point</th><th scope="col">Does it apply to CityU?</th></tr></thead>
+      <tbody>
+        <tr><td>Every policy and dataset is its own isolated file</td><td><strong>Yes, and we have seen the cost.</strong> While building AI 410, fixes made to one copy of the syllabus never reached the master, so old errors came back. Brightspace rubrics drifted from the syllabus too (<a href="ai410-lessons-learned.html">lessons learned</a>).</td></tr>
+        <tr><td>Data can't be analyzed across the school</td><td><strong>Yes.</strong> STC's February 2026 analysis covered 324 enrollments in five courses and shaped a program design, but it was a one-time snapshot (<a href="stc-baldrige-self-assessment.html">Baldrige self-assessment</a>).</td></tr>
+        <tr><td>Educators should think like systems architects</td><td><strong>Yes, with IT as a partner.</strong> Faculty know the work. IT, the registrar and legal counsel own the records and the risk.</td></tr>
+        <tr><td>Any data should be usable by anyone, whoever entered it</td><td><strong>No.</strong> FERPA limits access to people with a legitimate educational interest. The goal is shared definitions with access by role.</td></tr>
+        <tr><td>Build one operating system for the school</td><td><strong>Not as a first move.</strong> A custom platform needs an owner, support and security for years. Our <a href="ecosystem-playbook.html">Ecosystem Playbook</a> reached the same view: start with a framework, and build a platform only when several departments hit the same bottleneck.</td></tr>
+        <tr><td>IEP/504, behavior logs and MTSS</td><td><strong>Only in part.</strong> These are K–12 structures. The closest CityU equivalents are disability accommodations, advising and early alerts.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="section" id="today">
+    <h2>What we know about CityU today</h2>
+    <p>This is based on STC's own documents and CityU's public website. It is not a full inventory, and the gaps are the reason to do one.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Known and unknown systems at CityU">
+    <table>
+      <thead><tr><th scope="col">Area</th><th scope="col">What we know</th><th scope="col">To confirm</th></tr></thead>
+      <tbody>
+        <tr><td>Courses</td><td>Brightspace is the learning management system</td><td>Which APIs, data exports and integrations are licensed and switched on</td></tr>
+        <tr><td>Course masters</td><td>For AI 410: syllabus in OneDrive, student site and instructor material in GitHub</td><td>Where masters live for every other course</td></tr>
+        <tr><td>Hands-on work</td><td>GitHub Codespaces and Classroom50 in STC's new courses</td><td>How results should flow back to the gradebook</td></tr>
+        <tr><td>Short courses</td><td>Open edX, for micro-credentials and workshops</td><td>Whether learners there should ever link to a CityU student record</td></tr>
+        <tr><td>Student records, admissions, advising, financial aid</td><td>Not documented in STC's materials</td><td>System names, owners, and who can approve access</td></tr>
+        <tr><td>AI tools</td><td>AI-use rules exist at course level</td><td>Which AI tools CityU has approved for staff, and for what data</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="section" id="model">
+    <h2>A four-layer model</h2>
+    <p>Read this from the bottom up. Each layer depends on the one beneath it, so starting at the top with an AI tool means building on records nobody has sorted out.</p>
+    <ul class="layers">
+      <li><div><b>4. Assistance</b>AI and automation</div><div>Drafts, answers, checks and reminders. A person approves anything that affects a student.</div></li>
+      <li><div><b>3. Connections</b>How systems talk</div><div>Standard integrations and supported exports, approved by IT. No copying and pasting between systems of record.</div></li>
+      <li><div><b>2. Shared meaning</b>Definitions and IDs</div><div>One course code, one term calendar, one definition of each measure.</div></li>
+      <li><div><b>1. Records</b>One master each</div><div>Every record has a named home, an owner and a sensitivity level.</div></li>
+    </ul>
+    <p>STC has already tried layer 1 on a single course. AI 410 names one master for each artifact and has Brightspace link to content instead of holding copies. This plan extends that habit.</p>
+  </section>
+
+  <section class="section" id="domains">
+    <h2>The seven domains at CityU</h2>
+    <p>The post promises four domains but lists seven. All seven translate to a university. Owners below are suggestions to confirm.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Seven domains translated to CityU">
+    <table>
+      <thead><tr><th scope="col">Domain</th><th scope="col">At CityU</th><th scope="col">Likely owner</th><th scope="col">First useful step</th></tr></thead>
+      <tbody>
+        <tr><td>1. Operations</td><td>Policies, procedures, scheduling, events, staff onboarding</td><td>Program operations</td><td>One index of current policies, each with an owner and review date</td></tr>
+        <tr><td>2. Planning</td><td>Program design, approved course descriptions, outcomes maps</td><td>Academic Affairs and program leads</td><td>One list of approved descriptions and outcomes that every syllabus draws from</td></tr>
+        <tr><td>3. Content creation</td><td>Lessons, labs, assignments, rubrics</td><td>Course leads and instructional design</td><td>Extend the AI 410 "one master" rule to a second course</td></tr>
+        <tr><td>4. Instruction and support</td><td>Teaching, accommodations, advising, early alerts</td><td>Faculty, advising, disability services</td><td>Agree what triggers an alert and who follows up. No AI needed</td></tr>
+        <tr><td>5. Assessment and feedback</td><td>Submissions, grading, feedback, outcomes evidence</td><td>Faculty and assessment lead</td><td>Check that rubric totals, assignment points and outcomes match before each term</td></tr>
+        <tr><td>6. Reflection and improvement</td><td>Term reviews, accreditation evidence, committee follow-up</td><td>Dean and program leads</td><td>A term scorecard with fewer than 15 measures</td></tr>
+        <tr><td>7. Suggestion box</td><td>Student and staff input</td><td>A neutral office, not a direct supervisor</td><td>A form that collects no names or sign-ins, with a published "you said, we did" reply</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The suggestion box needs care. In a small program, details in a comment can identify the writer, so summarize themes and don't share raw comments.</p>
+  </section>
+
+  <section class="section" id="data">
+    <h2>A small shared data core</h2>
+    <p>The post asks how to structure the data layer. Start with eight things and resist adding more until a real question needs them.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Shared data core">
+    <table>
+      <thead><tr><th scope="col">Record</th><th scope="col">Answers</th><th scope="col">Key rule</th></tr></thead>
+      <tbody>
+        <tr><td>Person</td><td>Who is this?</td><td>One internal ID. Never use an email address or name as the key</td></tr>
+        <tr><td>Program</td><td>What are they studying?</td><td>Keep the catalog year, since requirements change</td></tr>
+        <tr><td>Course</td><td>What is approved?</td><td>Description and outcomes come from the approved version only</td></tr>
+        <tr><td>Section</td><td>Which offering?</td><td>Course, term, instructor and delivery mode</td></tr>
+        <tr><td>Enrollment</td><td>Who is in it?</td><td>Status with dates, so a withdrawal doesn't erase history</td></tr>
+        <tr><td>Outcome</td><td>What should they learn?</td><td>Stable codes that survive wording changes</td></tr>
+        <tr><td>Assessment result</td><td>How did they do?</td><td>Linked to an outcome, not only to a point total</td></tr>
+        <tr><td>Support contact</td><td>Did anyone reach out?</td><td>Record that contact happened. Keep sensitive notes in the restricted system</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>There is no need to invent the vocabulary. The <a href="https://ceds.ed.gov/whatIsCEDS.aspx">Common Education Data Standards</a> (CEDS) offer shared definitions that include postsecondary education, plus free tools for mapping a local data dictionary to them.</p>
+    <p>Reports on cohort growth should use grouped data, with small groups hidden. Removing names is not enough when only two students fit a description.</p>
+  </section>
+
+  <section class="section" id="privacy">
+    <h2>Privacy rules for AI and automation</h2>
+    <p>The post asks for an easy way to tell whether a tool is "FERPA compliant." No label settles it. Compliance depends on what data is shared, the contract, and how the tool is used. This traffic-light scheme, adapted from the one in our <a href="meeting-notes-ai-strategy.html">AI strategy notes</a>, is a starting point for IT and counsel to correct.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Traffic-light data rules">
+    <table>
+      <thead><tr><th scope="col">Level</th><th scope="col">Data</th><th scope="col">Rule</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag t-g">Green</span></td><td>Public or non-personal: catalog text, published policies, syllabi, rubrics, made-up data</td><td>Any CityU-allowed AI tool. A person reviews before publishing</td></tr>
+        <tr><td><span class="tag t-y">Yellow</span></td><td>Student records: rosters, grades, submissions, advising status</td><td>Only tools CityU has reviewed and has under contract, with access by role and a log</td></tr>
+        <tr><td><span class="tag t-r">Red</span></td><td>Accommodations, health and counseling, financial aid, conduct, government IDs</td><td>Stays in its system of record. No AI or automation without written approval from the data owner and counsel</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>The laws behind it</h3>
+    <ul>
+      <li><strong>FERPA</strong> covers education records. A vendor can receive them without student consent if it performs a service the school would otherwise use employees for, is under the school's direct control over those records, and follows the limits on reuse and redisclosure (<a href="https://www.law.cornell.edu/cfr/text/34/99.31">34 CFR 99.31</a>). A personal account on a consumer AI tool is unlikely to meet that test.</li>
+      <li><strong>HIPAA</strong> applies less often than people expect. Federal guidance says student records at a campus clinic are generally covered by FERPA, as education or treatment records, and excluded from the HIPAA Privacy Rule (<a href="https://www.hhs.gov/sites/default/files/2019-hipaa-ferpa-joint-guidance.pdf">2019 joint guidance</a>).</li>
+      <li><strong>The GLBA Safeguards Rule</strong> is missing from the post. Colleges in federal student aid programs agree to follow it, which includes a written security program and vetted service providers (<a href="https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2023-02-09/updates-gramm-leach-bliley-act-cybersecurity-requirements">Federal Student Aid</a>).</li>
+      <li><strong>Students outside the US</strong> may be covered by other privacy laws. Counsel should confirm.</li>
+    </ul>
+    <p>For vendor review, EDUCAUSE's <a href="https://www.educause.edu/higher-education-community-vendor-assessment-toolkit">HECVAT 4</a> is a questionnaire made for higher education. It is free for colleges and now includes privacy and AI questions. It informs the decision but doesn't certify a product.</p>
+    <p class="callout warn">This section is planning input, not legal advice. CityU's registrar, IT security and counsel need to approve the final rules.</p>
+  </section>
+
+  <section class="section" id="connect">
+    <h2>How to connect the tools</h2>
+    <p>Prefer the first option that works. Each step down adds upkeep and risk.</p>
+    <ol>
+      <li><strong>Link.</strong> Point to the master instead of copying it. This solves most content problems.</li>
+      <li><strong>Use an education standard.</strong> <a href="https://www.1edtech.org/standards/lti">LTI 1.3</a> launches outside tools from the LMS and can return grades. <a href="https://www.1edtech.org/standards/edu-api">Edu-API</a> is designed to move data between student information systems and learning tools in higher education. Check what each vendor supports today.</li>
+      <li><strong>Use the vendor's own API or export.</strong> Brightspace has a <a href="https://docs.valence.desire2learn.com/reference.html">documented API</a>. In the AI 410 build, some features had no usable API and had to be done by hand.</li>
+      <li><strong>Use low-code automation</strong> for green data, such as reminders and form routing.</li>
+      <li><strong>Build custom software</strong> only when the need is proven and someone is funded to maintain it.</li>
+    </ol>
+    <h3>On the tools the post names</h3>
+    <ul>
+      <li><strong>Obsidian</strong> suits personal notes and planning. It should not be a shared record.</li>
+      <li><strong>Zapier and IFTTT</strong> pass data through another company, so student records need the same vendor review as any other tool.</li>
+      <li><strong>App builders such as Base44</strong> are good for prototypes with made-up data. A quick prototype tends to become a permanent system nobody owns.</li>
+      <li><strong>MCP connectors</strong> let AI assistants use other systems. Our search found community and third-party servers for Brightspace, but none published by D2L. Don't connect one to live student data without IT approval.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="peers">
+    <h2>What other universities have done</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Peer examples">
+    <table>
+      <thead><tr><th scope="col">University</th><th scope="col">What they did</th><th scope="col">Lesson for CityU</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://ai.asu.edu/">Arizona State</a></td><td>Built CreateAI, where the community can build with AI inside a governed environment, supported by an ethics committee</td><td>Give people an approved place to experiment</td></tr>
+        <tr><td><a href="https://its.umich.edu/computing/ai/faq">Michigan</a></td><td>Offers campus AI services with published limits on data sensitivity, and says user data doesn't train the models</td><td>Say in plain words which data is allowed where</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/2612.06141">USC</a></td><td>Hosts its own open-source AI service. Giving it institutional documents raised success on questions about recent ones from 14.6% to 53.1%, under provisional AI-assisted grading</td><td>Good source documents matter a lot, and about half the answers still failed. Keep a person in the loop</td></tr>
+        <tr><td><a href="https://www.highereddive.com/news/georgia-state-used-data-proactive-advising-to-close-achievement-gaps/414790/">Georgia State</a></td><td>Paired data alerts with proactive advising. Graduation rates were reported to rise from around 30% to 54% over about 15 years</td><td>Alerts work with people to act on them. The gain can't be credited to analytics alone</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>These are much larger institutions. CityU should copy the rules and habits, not the infrastructure. The timing is reasonable: EDUCAUSE's <a href="https://www.educause.edu/research-and-publications/research/top-10-it-issues-technologies-and-trends/2027">2027 Top 10</a> puts AI first and lists data governance as well.</p>
+  </section>
+
+  <section class="section" id="pilots">
+    <h2>Three pilots</h2>
+    <p>They run in order of data risk. The first two need no student records.</p>
+    <h3>Pilot 1: Course consistency check <span class="tag t-g">Green</span></h3>
+    <p>Before a term starts, an AI assistant compares the syllabus master, course site and Brightspace shell, and lists every mismatch in dates, points, rubrics and outcomes. A course lead decides each fix. This already worked for AI 410, so the test is whether it works for a course with a different lead.</p>
+    <p><strong>Measure:</strong> mismatches found before launch, mismatches reported by students after launch, and staff hours per course.</p>
+    <h3>Pilot 2: Policy and program answers <span class="tag t-g">Green</span></h3>
+    <p>A staff-only assistant answers questions from a small set of current, approved documents. It cites the source every time and says when it doesn't know. Cleaning up the documents is most of the work, and that has value even if the assistant is dropped.</p>
+    <p><strong>Measure:</strong> correct answers on 50 real questions written in advance, the share with a correct citation, and the number of outdated documents retired.</p>
+    <h3>Pilot 3: Term scorecard <span class="tag t-y">Yellow</span></h3>
+    <p>Refresh the February 2026 program analytics every term, using grouped data from an approved export. Pair it with an agreed follow-up when a course shows many students at risk. Start this only after the data owner approves it.</p>
+    <p><strong>Measure:</strong> three terms of comparable data, days from term end to report, and decisions made because of it.</p>
+    <p class="callout"><strong>Left out on purpose:</strong> AI that grades, predicts which individual students will fail, or handles accommodations. The consequences of an error are higher, and the foundations aren't in place.</p>
+  </section>
+
+  <section class="section" id="plan">
+    <h2>A 90-day plan</h2>
+    <p>This fits alongside the <a href="stc-baldrige-self-assessment.html">Baldrige 90-day roadmap</a>, which already calls for a scorecard with named owners.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="90-day plan">
+    <table>
+      <thead><tr><th scope="col">When</th><th scope="col">Work</th><th scope="col">Done when</th></tr></thead>
+      <tbody>
+        <tr><td>Weeks 1–2</td><td>Find a sponsor. Inventory systems and records with IT and the registrar</td><td>Each major record has a master, an owner and a color level, or is marked unknown</td></tr>
+        <tr><td>Weeks 3–4</td><td>Draft the data rules and the eight shared definitions</td><td>IT, the registrar and counsel have commented</td></tr>
+        <tr><td>Weeks 5–8</td><td>Run pilot 1 on one existing course. Gather documents and test questions for pilot 2</td><td>Mismatches are logged and fixed at the master</td></tr>
+        <tr><td>Weeks 9–12</td><td>Run pilot 2 with a few staff. Request approval for pilot 3</td><td>All 50 questions are scored</td></tr>
+        <tr><td>Week 13</td><td>Review the results</td><td>Each pilot is stopped, repeated or expanded</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Suggested test for expanding beyond STC: a second course lead ran pilot 1 without its creator's help, and another school has asked for it.</p>
+  </section>
+
+  <section class="section" id="decisions">
+    <h2>Decisions and risks</h2>
+    <h3>Decisions needed</h3>
+    <ol>
+      <li><strong>Who sponsors this?</strong> The inventory crosses departments, so it needs someone with authority beyond STC.</li>
+      <li><strong>Who has final say on data?</strong> Name one contact each in IT, the registrar's office and legal.</li>
+      <li><strong>Which AI tools are approved now,</strong> and for which color level?</li>
+      <li><strong>Which existing course goes first?</strong> Choose a willing course lead over the most important course.</li>
+    </ol>
+    <h3>Risks</h3>
+    <ul>
+      <li><strong>It depends on one person.</strong> STC's new-course work already has this problem. Pair a second person on every pilot.</li>
+      <li><strong>It becomes another tool to maintain.</strong> Each pilot should retire something, such as a duplicate document or manual report.</li>
+      <li><strong>It feels like surveillance.</strong> Tell faculty and students what is collected and why, and don't use the scorecard to rank instructors.</li>
+      <li><strong>The inventory stalls.</strong> Stop at two weeks and publish it with gaps showing.</li>
+    </ul>
+    <h3>A possible contribution back</h3>
+    <p>The post's author wants something free that any educator can use. If the pilots work, CityU could publish the inventory template, the data rules and the consistency checklist, with no internal details. That would also fit STC's practice of teaching in public.</p>
+  </section>
+
+  <section class="section" id="sources">
+    <h2>Sources</h2>
+    <h3>Starting point</h3>
+    <ul><li>r/AIEducation, "Education doesn't have an AI problem—it has a systems architecture problem," read from screenshots in December 2026. It is one teacher's account and was used for its questions, not as evidence about CityU.</li></ul>
+    <h3>Law and privacy</h3>
+    <ul>
+      <li><a href="https://www.law.cornell.edu/cfr/text/34/99.31">34 CFR 99.31</a>, FERPA disclosures without consent (Cornell LII)</li>
+      <li><a href="https://www.hhs.gov/sites/default/files/2019-hipaa-ferpa-joint-guidance.pdf">Joint Guidance on FERPA and HIPAA</a>, US Departments of Education and HHS, 2019 *</li>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2023-02-09/updates-gramm-leach-bliley-act-cybersecurity-requirements">GLBA cybersecurity requirements</a>, Federal Student Aid, 2023 *</li>
+      <li><a href="https://www.educause.edu/higher-education-community-vendor-assessment-toolkit">HECVAT</a>, EDUCAUSE *</li>
+    </ul>
+    <h3>Standards and systems</h3>
+    <ul>
+      <li>1EdTech: <a href="https://www.1edtech.org/standards/lti">LTI</a> and <a href="https://www.1edtech.org/standards/edu-api">Edu-API</a></li>
+      <li><a href="https://ceds.ed.gov/whatIsCEDS.aspx">Common Education Data Standards</a></li>
+      <li><a href="https://docs.valence.desire2learn.com/reference.html">Brightspace API reference</a>, D2L</li>
+      <li><a href="https://cityu.edu/student-services/">CityU Student Services</a> *</li>
+    </ul>
+    <h3>Peer examples</h3>
+    <ul>
+      <li><a href="https://ai.asu.edu/">Arizona State University AI</a></li>
+      <li><a href="https://its.umich.edu/computing/ai/faq">University of Michigan ITS AI Services FAQ</a> *</li>
+      <li><a href="https://arxiv.org/abs/2612.06141">USC AIHub</a>, arXiv preprint (abstract)</li>
+      <li><a href="https://www.highereddive.com/news/georgia-state-used-data-proactive-advising-to-close-achievement-gaps/414790/">Georgia State advising</a>, Higher Ed Dive *</li>
+      <li><a href="https://www.educause.edu/research-and-publications/research/top-10-it-issues-technologies-and-trends/2027">2027 EDUCAUSE Top 10</a> *</li>
+    </ul>
+    <p>* Read through search summaries, not the full page. Check the original before quoting it.</p>
+    <h3>STC pages used</h3>
+    <ul>
+      <li><a href="ai410-lessons-learned.html">AI 410 Lessons Learned</a></li>
+      <li><a href="stc-baldrige-self-assessment.html">Baldrige Self-Assessment</a></li>
+      <li><a href="ecosystem-playbook.html">Ecosystem Playbook</a></li>
+      <li><a href="meeting-notes-ai-strategy.html">AI Strategy Meeting Notes</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <p class="footer">City University of Seattle · School of Technology &amp; Computing · Draft for discussion, December 2026</p>
+</div>
+</body>
+</html>

@@ -1,10 +1,10 @@
 # stc-transformation
 
-Static HTML documentation hub for STC (School of Technology and Computing, City University of Seattle). Every doc is a standalone, self-contained HTML file — no build step, no backend. `index.html` is the front door.
+Static HTML documentation hub for STC (School of Technology and Computing, City University of Seattle). Every doc is a standalone, self-contained HTML file — no build step, no backend. `index.html` is the public homepage; `workroom.html` is the working index of everything else.
 
 ## Initiative Hubs
 
-As of 2026-08-20 the site is organized around dedicated **Initiative Hub** pages — each one a curated, growing index of the meeting notes, briefings, research, and plans for one active STC initiative. They're linked from the "Initiative Hubs" section near the top of `index.html`.
+As of 2026-08-20 the site is organized around dedicated **Initiative Hub** pages — each one a curated, growing index of the meeting notes, briefings, research, and plans for one active STC initiative. They're linked from the "Initiative Hubs" section near the top of `workroom.html`.
 
 | Hub file | Covers |
 |---|---|
@@ -24,17 +24,21 @@ As of 2026-08-20 the site is organized around dedicated **Initiative Hub** pages
 1. Open the hub file(s) the new doc belongs to (a doc can belong to more than one — e.g. a president briefing that touches both Blue Tech and CityUX gets a row in both).
 2. Add a `doc-row` entry inside the appropriate `<div class="group">` (or add a new group if it doesn't fit an existing one), following the existing markup pattern: title, one-line description, date.
 3. Bump the hub's document count in its `meta-row` chip (`N documents`) to match.
-4. If the new doc doesn't fit any of the initiatives, it's fine to leave it un-hubbed — not everything needs to belong to one (it can still live in `index.html`'s "Recently added" strip or an audience-band card as before).
+4. If the new doc doesn't fit any of the initiatives, it's fine to leave it un-hubbed — not everything needs to belong to one (it can still live in `workroom.html`'s "Recently added" strip or an audience-band card as before).
 
-This is separate from — and in addition to — the existing convention of adding new docs to the "Recently added" strip in `index.html`.
+This is separate from — and in addition to — the existing convention of adding new docs to the "Recently added" strip in `workroom.html`.
 
 ### Hub page template
 
 Hub pages share one lightweight visual system (see `blue-tech-maritime-hub.html` for the clearest example): a `doc-header` (eyebrow, title, subtitle, meta chips, optional "Also known as" box for naming history), an `overview` prose block, and one or more `group` sections containing `doc-row` link rows. Keep new hubs or new sections within existing hubs consistent with this pattern rather than introducing new visual styles per-hub.
 
-## Homepage structure
+## Homepage and workroom
 
-`index.html` order: header → hero (`#hubs`/`#recent-added` anchor targets) → Initiative Hubs grid → live client-side search (filters hub cards, recent-items, audience-band cards, and archive cards by title/description) → "Recently added" strip → audience-band sections (Grant Research, Blue Tech, First Responders, Academic Affairs, Leadership & Strategy, Faculty, Students) → archived program history.
+Since 2026-12-30 `index.html` is **public-facing only**: nothing internal goes on it (no meeting notes, briefings, plans, drafts, hubs or unlaunched initiatives), and it never links to `workroom.html` or to a page that does. Add an item there only when Clark asks.
+
+`workroom.html` is the former homepage. It is unlisted (`noindex`), not private. Internal pages at the repo root use it as their "Home" link, not `index.html`.
+
+`workroom.html` order: header → hero (`#hubs`/`#recent-added` anchor targets) → Initiative Hubs grid → live client-side search (filters hub cards, recent-items, audience-band cards, and archive cards by title/description) → "Recently added" strip → audience-band sections (Grant Research, Blue Tech, First Responders, Academic Affairs, Leadership & Strategy, Faculty, Students) → archived program history.
 
 The audience-band sections predate the hub system and are kept as a complementary "browse by role" view — they are not being phased out, just supplemented.
 

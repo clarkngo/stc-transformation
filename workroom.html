@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles.css">
+    <meta name="robots" content="noindex">
+    <title>STC Transformation — Initiative Hubs &amp; Strategy</title>
+    <style>
+        :root{--accent:#1e8449;--muted:#6b7280;--card:#ffffff;--bg:#f6f8fb}
+        abbr[title]{cursor:help;text-decoration:underline dotted;text-underline-offset:0.12em;text-decoration-color:rgba(71,85,105,0.4)}
+        html,body{height:100%;margin:0}
+        body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#0f1724}
+        .page{max-width:1100px;margin:32px auto;padding:28px}
+        header{display:flex;align-items:center;gap:18px}
+        .brand{display:flex;flex-direction:column}
+        h1{margin:0;font-size:1.45rem}
+        .tagline{color:var(--muted);font-size:0.95rem}
+
+        .hero{display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:linear-gradient(180deg,#ffffff,#fbfeff);padding:16px 20px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+        .hero-left{max-width:70%}
+        .hero-left h2{font-size:1.2rem}
+        .hero-left p{margin:4px 0 0;color:var(--muted);font-size:0.86rem;line-height:1.4}
+        .cta-row{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+        .btn{background:var(--accent);color:#fff;padding:6px 12px;border-radius:7px;text-decoration:none;font-weight:600;font-size:0.82rem}
+        .secondary{background:transparent;border:1px solid #d1d5db;color:var(--muted);padding:6px 12px;border-radius:7px;text-decoration:none;font-size:0.82rem}
+
+        /* Audience bands */
+        .audience-band{margin-top:36px;padding-top:24px;border-top:2px solid #e2e8f0}
+        .band-header{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+        .band-label{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;white-space:nowrap}
+        .band-label.aac{background:#dbeafe;color:#1d4ed8}
+        .band-label.leadership{background:#ede9fe;color:#6d28d9}
+        .band-label.faculty{background:#dcfce7;color:#15803d}
+        .band-label.students{background:#fef3c7;color:#b45309}
+        .band-title{margin:0;font-size:1.2rem;font-weight:700;color:#0f1724;letter-spacing:-0.02em}
+        .band-lead{margin:4px 0 18px;max-width:760px;line-height:1.5;color:var(--muted);font-size:0.95rem}
+
+        /* Card grid */
+        .grid{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+        .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 14px rgba(15,23,42,0.04);transition:transform .18s ease,box-shadow .18s ease;border:1px solid rgba(15,23,42,0.03);flex:1 1 240px;min-width:240px}
+        @media (min-width:1100px){.card{flex-basis:calc(33.333% - 12px)}}
+        .card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(15,23,42,0.12)}
+        .card h3{margin:0 0 8px 0;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+        .card .icon{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;background:#f3faf8;flex-shrink:0}
+        .muted{color:var(--muted);font-size:0.95rem}
+        .card .cta{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.88rem}
+        .card .cta.primary{background:var(--accent);color:#fff}
+        .card .cta.ghost{background:transparent;border:1px solid #e6eef0;color:var(--muted)}
+        .cta-stack{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+
+        /* Initiative Hubs */
+        .hub-section{margin-top:28px}
+        .hub-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+        .hub-flip{position:relative;flex:1 1 148px;max-width:172px;height:118px;perspective:900px}
+        .hub-flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+        .hub-flip.flipped .hub-flip-inner{transform:rotateY(180deg)}
+        .hub-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:12px 13px;box-shadow:0 6px 14px rgba(15,23,42,0.05);border:1px solid rgba(15,23,42,0.05);border-top:4px solid var(--hub-accent,#1e8449);background:var(--card);display:flex;flex-direction:column;text-decoration:none;color:#0f1724;box-sizing:border-box}
+        .hub-face-front{transition:box-shadow .15s ease}
+        .hub-face-front:hover{box-shadow:0 12px 24px rgba(15,23,42,0.1)}
+        .hub-icon{font-size:20px;margin-bottom:4px;display:block}
+        .hub-face-front h3{margin:0;font-size:0.84rem;line-height:1.25;font-weight:700}
+        .hub-count{display:block;margin-top:auto;font-size:0.68rem;font-weight:700;color:var(--hub-accent,#1e8449)}
+        .hub-face-back{transform:rotateY(180deg);background:var(--bg);justify-content:space-between}
+        .hub-face-back p{margin:0;font-size:0.72rem;color:var(--muted);line-height:1.35}
+        .hub-face-back .hub-open-link{font-size:0.7rem;font-weight:700;color:var(--hub-accent,#1e8449);text-decoration:none}
+        .hub-flip-btn{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(15,23,42,0.1);background:rgba(255,255,255,0.9);color:var(--muted);font-size:0.68rem;font-weight:700;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;padding:0}
+        .hub-flip-btn:hover{background:#fff;color:#0f1724}
+        .hub-flip.flipped .hub-flip-btn{transform:scaleX(-1)}
+
+        /* Search */
+        .search-wrap{margin-top:20px;position:relative}
+        .search-input{width:100%;box-sizing:border-box;padding:12px 44px;border-radius:10px;border:1px solid #d1d5db;font-size:0.95rem;font-family:inherit;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,0.04)}
+        .search-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+        .search-icon{position:absolute;left:14px;top:14px;color:var(--muted);pointer-events:none;font-size:1rem}
+        .search-clear{position:absolute;right:8px;top:7px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:1.05rem;padding:6px 8px;border-radius:6px;display:none}
+        .search-clear:hover{background:#f1f5f9;color:#0f1724}
+        .search-meta{margin-top:8px;font-size:0.82rem;color:var(--muted);min-height:1.2em}
+        .search-hidden{display:none !important}
+        .no-results{margin-top:20px;text-align:center;color:var(--muted);padding:40px 20px;background:#fff;border-radius:12px;border:1px dashed #d1d5db}
+        .no-results .nr-icon{font-size:2rem;margin-bottom:8px}
+
+        /* Recently added strip */
+        .recent-strip{margin-top:28px;padding:18px 22px;background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.05);border:1px solid #e2e8f0}
+        .recent-strip-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+        .recent-strip-header h2{margin:0;font-size:1rem;font-weight:700;color:#0f1724}
+        .new-badge{font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:20px}
+        .recent-list{display:flex;flex-wrap:wrap;gap:10px}
+        .recent-item{display:flex;align-items:center;gap:8px;background:#f6f8fb;border:1px solid #e2e8f0;padding:9px 14px;border-radius:8px;text-decoration:none;color:#0f1724;font-size:0.88rem;font-weight:500;transition:box-shadow .15s,border-color .15s}
+        .recent-item:hover{box-shadow:0 4px 12px rgba(15,23,42,0.08);border-color:#a7c8b8}
+        .recent-item .ri-date{font-size:0.75rem;color:var(--muted);white-space:nowrap}
+        .recent-item .ri-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+        .recent-more{margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px}
+        .recent-more .recent-list{margin-top:10px}
+
+        /* First responder band label */
+        .band-label.firstresponder { background: #fde8e8; color: #b91c1c; }
+        /* Blue Tech band label */
+        .band-label.bluetech { background: #ede9fe; color: #5b21b6; }
+        /* Grant Proposal Research band label */
+        .band-label.grant { background: #ccfbf1; color: #0f766e; }
+
+        /* Archive collapsible */
+        .archive-section{margin-top:36px;padding-top:20px;border-top:2px solid #e2e8f0}
+        details summary{cursor:pointer;font-size:0.9rem;font-weight:600;color:var(--muted);padding:6px 0;user-select:none;list-style:none;display:flex;align-items:center;gap:8px}
+        details summary::before{content:"▶";font-size:0.65rem;transition:transform .2s}
+        details[open] summary::before{transform:rotate(90deg)}
+        .archive-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+        .archive-card{background:#fafafa;border:1px solid #e2e8f0;padding:14px;border-radius:8px;flex:1 1 200px;min-width:200px}
+        .archive-card h4{margin:0 0 6px;font-size:0.9rem;color:#475569}
+        .archive-card a{font-size:0.85rem;color:var(--accent);text-decoration:none}
+        .archive-card a:hover{text-decoration:underline}
+
+        footer{margin-top:40px;color:var(--muted);font-size:0.9rem;text-align:center}
+        @media (max-width:640px){.hero{flex-direction:column;align-items:flex-start}.hero-left{max-width:100%}}
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#eafaf1,#d8f3e6);display:flex;align-items:center;justify-content:center;font-size:28px">🔄</div>
+            <div class="brand">
+                <h1><abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> Transformation</h1>
+                <div class="tagline">City University of Seattle — School of Technology and Computing</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-left">
+                <h2 style="margin:0"><abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr>'s living initiative archive</h2>
+                <p>Documentation across STC's active initiatives, kept current as new work lands.</p>
+                <div class="cta-row">
+                    <a class="btn" href="#hubs">🧭 Browse Initiative Hubs</a>
+                    <a class="btn" href="courses/index.html">📚 Course Catalog</a>
+                    <a class="btn" href="stc-strategic-alignment.html">🗺️ Strategic Alignment</a>
+                    <a class="secondary" href="#recent-added">🆕 Recently Added</a>
+                </div>
+            </div>
+            <div style="text-align:right;min-width:110px">
+                <div style="background:#f3f9f6;border-radius:8px;padding:8px 12px;display:inline-block;box-shadow:0 4px 10px rgba(16,24,40,0.03)">
+                    <div style="font-size:11px;color:var(--muted)">Last updated</div>
+                    <div style="font-weight:700;font-size:14px">Aug 20, 2026</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── INITIATIVE HUBS ─────────────────────────────────────── -->
+        <section class="hub-section" id="hubs" aria-label="Initiative hubs">
+            <div class="band-header">
+                <h2 class="band-title">Initiative Hubs</h2>
+            </div>
+            <p class="band-lead">Dedicated landing pages for STC's active initiatives. Each one is a curated, growing index — new meeting notes and pages get added and linked back here as they're created.</p>
+            <div class="hub-grid">
+                <div class="hub-flip" style="--hub-accent:#5b21b6">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="blue-tech-maritime-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🌊</span>
+                            <h3>Blue Tech &amp; Maritime</h3>
+                            <span class="hub-count">10 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>AI for maritime, port operations, and the practitioner-publisher content model.</p>
+                            <a class="hub-open-link" href="blue-tech-maritime-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for Blue Tech &amp; Maritime" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#b91c1c">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="frontline-spd-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🚔</span>
+                            <h3>Frontline Workers &amp; SPD</h3>
+                            <span class="hub-count">8 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>The CityU × Seattle PD AI partnership — research, pilots, and policy.</p>
+                            <a class="hub-open-link" href="frontline-spd-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for Frontline Workers &amp; SPD" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#7c3aed">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="cityux-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🔁</span>
+                            <h3>CityUX</h3>
+                            <span class="hub-count">31 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>The open-ecosystem funnel and Open edX platform — formerly AILI / Applied Intelligence Center.</p>
+                            <a class="hub-open-link" href="cityux-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for CityUX" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#0f766e">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="digital-twins-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🔬</span>
+                            <h3>Digital Twins</h3>
+                            <span class="hub-count">1 document</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>Feasibility and planning for a Digital Twins / Physical AI lab.</p>
+                            <a class="hub-open-link" href="digital-twins-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for Digital Twins" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#1e8449">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="bsai-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🎓</span>
+                            <h3><abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr></h3>
+                            <span class="hub-count">10 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>The AAC-approved degree program, strategy hub, and course catalog.</p>
+                            <a class="hub-open-link" href="bsai-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for BSAI" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#15803d">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="teaching-framework-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🧩</span>
+                            <h3><abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> Teaching Framework</h3>
+                            <span class="hub-count">53 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>Assessment design, grading models, student engagement, and faculty tooling.</p>
+                            <a class="hub-open-link" href="teaching-framework-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for STC Teaching Framework" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#1d4ed8">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="corporate-partnerships-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🤝</span>
+                            <h3>Corporate Partnerships &amp; <abbr title="Artificial intelligence">AI</abbr> Enablement</h3>
+                            <span class="hub-count">6 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>Employer-facing AI adoption and contract-training engagements.</p>
+                            <a class="hub-open-link" href="corporate-partnerships-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for Corporate Partnerships &amp; AI Enablement" aria-pressed="false">ⓘ</button>
+                </div>
+                <div class="hub-flip" style="--hub-accent:#b45309">
+                    <div class="hub-flip-inner">
+                        <a class="hub-face hub-face-front" href="deospheres-hub.html">
+                            <span class="hub-icon" aria-hidden="true">🏭</span>
+                            <h3>DeoSpheres &amp; <abbr title="Artificial intelligence">AI</abbr> Fluency for X</h3>
+                            <span class="hub-count">11 documents</span>
+                        </a>
+                        <div class="hub-face hub-face-back">
+                            <p>Community AI fluency, AI in the trades with Everett manufacturers, and Microsoft grants.</p>
+                            <a class="hub-open-link" href="deospheres-hub.html">Open hub →</a>
+                        </div>
+                    </div>
+                    <button type="button" class="hub-flip-btn" aria-label="Show description for DeoSpheres &amp; AI Fluency for X" aria-pressed="false">ⓘ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SEARCH ──────────────────────────────────────────────── -->
+        <section class="search-wrap" aria-label="Search documents">
+            <span class="search-icon" aria-hidden="true">🔎</span>
+            <input type="search" id="site-search" class="search-input" placeholder="Search titles — e.g. &ldquo;micro-credential&rdquo;, &ldquo;SPD&rdquo;, &ldquo;BSAI&rdquo;&hellip;" aria-label="Search document titles and descriptions on this page" autocomplete="off">
+            <button type="button" id="site-search-clear" class="search-clear" aria-label="Clear search">✕</button>
+            <div class="search-meta" id="site-search-meta" aria-live="polite"></div>
+        </section>
+        <div class="no-results search-hidden" id="site-search-empty">
+            <div class="nr-icon">🗂️</div>
+            <div>No documents match &ldquo;<span id="site-search-empty-term"></span>&rdquo;.</div>
+        </div>
+
+        <!-- ── RECENTLY ADDED ─────────────────────────────────────── -->
+        <section class="recent-strip" id="recent-added" aria-label="Recently added">
+            <div class="recent-strip-header">
+                <span class="new-badge">New</span>
+                <h2>Recently added</h2>
+            </div>
+            <div class="recent-list">
+                <a class="recent-item" href="systems-inventory-guide.html">
+                    <span class="ri-dot" style="background:#15803d"></span>
+                    <span>🗂️ Two-week systems inventory: a blank Excel template and guide for mapping which systems hold which records, and who owns them</span>
+                    <span class="ri-date">Dec 30, 2026</span>
+                </a>
+                <a class="recent-item" href="cityu-connected-systems-plan.html">
+                    <span class="ri-dot" style="background:#15803d"></span>
+                    <span>🔗 From scattered tools to connected systems: a transformation plan for CityU. One master per record, shared definitions, privacy rules for AI, three pilots and a 90-day plan</span>
+                    <span class="ri-date">Dec 30, 2026</span>
+                </a>
+                <a class="recent-item" href="bsai-concepts-clarity-framework.html">
+                    <span class="ri-dot" style="background:#a16207"></span>
+                    <span>💡 BSAI concepts, made clear: 73 AI 410–440 concepts rewritten with the Clarity Framework (headline, BBQ version, analogy, example, curse-of-knowledge trap)</span>
+                    <span class="ri-date">Dec 25, 2026</span>
+                </a>
+                <a class="recent-item" href="clarity-communication-framework.html">
+                    <span class="ri-dot" style="background:#a16207"></span>
+                    <span>🗣️ The Clarity Framework: Oliver Aust's 3 killers, 5 techniques and 3 tests, with each idea traced to its original author</span>
+                    <span class="ri-date">Dec 25, 2026</span>
+                </a>
+                <a class="recent-item" href="mcp-faculty-workshop-plan-2027-02.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🔌 MCP for faculty: plan for the Tampa AI cohort session (Feb 2027). How deep to go on MCP, the content-building process, a run-of-show, and which clarkngo.github.io projects to show</span>
+                    <span class="ri-date">Dec 18, 2026</span>
+                </a>
+                <a class="recent-item" href="ncyte-sands-jirik-call-2026-12-17.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>📞 Invitation to present: call with John Sands and Jiri Jirik (NCyTE). The Tampa faculty gathering, the MCP session they asked for, travel, and their example sites</span>
+                    <span class="ri-date">Dec 17, 2026</span>
+                </a>
+                <a class="recent-item" href="garrin-tomko-course-design-2026-12-16.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🎓 Course consolidation review with Garrin Tomko: HOS+PE merge, MP reframed, team projects by role, interview vs proctored exam, async and LDA concerns</span>
+                    <span class="ri-date">Dec 16, 2026</span>
+                </a>
+                <a class="recent-item" href="quantum-forum-learnings-cityu-positioning.html">
+                    <span class="ri-dot" style="background:#5b3fd1"></span>
+                    <span>🧭 Quantum security: what I learned and where CityU fits. Forum takeaways, the PQC migration clock (EO 14412, NIST IR 8547, 47-day certificates), Washington's quantum landscape, and phased moves for a quantum-safe workforce role</span>
+                    <span class="ri-date">Dec 16, 2026</span>
+                </a>
+                <a class="recent-item" href="quantum-security-forum-2026-11-21.html">
+                    <span class="ri-dot" style="background:#5b3fd1"></span>
+                    <span>🔐 Quantum Security and Resilience Forum (Nov 21): seven steps to prepare for post-quantum cryptography, a harvest-now-decrypt-later retention check, and terms</span>
+                    <span class="ri-date">Dec 15, 2026</span>
+                </a>
+                <a class="recent-item" href="ceau-paper-defense-guide.html">
+                    <span class="ri-dot" style="background:#0f766e"></span>
+                    <span>📘 CEAU Paper Defense Guide: ramp up on the sociomaterial CEAU paper (Charter V5 + Manuscript V2) with plain-language concepts, a draft-consistency review, tough questions and quizzes</span>
+                    <span class="ri-date">Dec 6, 2026</span>
+                </a>
+                <a class="recent-item" href="bsai-process-flow.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🔀 BSAI process flow: how a course gets built, from approved description to Brightspace, with a status board for AI 410–440</span>
+                    <span class="ri-date">Dec 5, 2026</span>
+                </a>
+                <a class="recent-item" href="https://claude.ai/artifact/7FBJVHVgiha6xLohb4XSZw" target="_blank" rel="noopener">
+                    <span class="ri-dot" style="background:#0f766e"></span>
+                    <span>📝 Paper review: Research Charter V5, section-by-section notes and flags (private page, opens on claude.ai for Clark only)</span>
+                    <span class="ri-date">Dec 4, 2026</span>
+                </a>
+                <a class="recent-item" href="https://claude.ai/artifact/LWr3qLB36NcR6udWhtdpop" target="_blank" rel="noopener">
+                    <span class="ri-dot" style="background:#0f766e"></span>
+                    <span>📝 Paper review: Conceptual Paper Master Draft V2, section-by-section notes and flags (private page, opens on claude.ai for Clark only)</span>
+                    <span class="ri-date">Dec 4, 2026</span>
+                </a>
+                <a class="recent-item" href="webinar-thinking-record-summary.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🎓 Webinar: The Thinking Record™ and academic integrity. Every cited source grouped by topic and checked against its original</span>
+                    <span class="ri-date">Dec 2, 2026</span>
+                </a>
+                <a class="recent-item" href="webinar-thinking-record-ai410-alignment.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🧭 Thinking Record vs AI 410: where we already align, the one tension (the interview), and ideas to discuss</span>
+                    <span class="ri-date">Dec 2, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-jin-feedback-discussion.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>💬 Jin's course-activity feedback vs AI 410: MP, debates, Term Project checkpoints and office hours, for the STC staff meeting</span>
+                    <span class="ri-date">Dec 1, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-plan-b-addendum.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🧩 CityUx Plan B addendum: train the trainers, workforce-funded seats and in-language cohorts, tested in Gate 0</span>
+                    <span class="ri-date">Nov 25, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-gate0-workshops.html#logistics">
+                    <span class="ri-dot" style="background:#F63E02"></span>
+                    <span>📄 CityUx Gate 0 workshop packets: printable participant handouts for the staff pilot, K-12 educators and career changers</span>
+                    <span class="ri-date">Nov 25, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-gate0-workshops.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🎓 CityUx Gate 0 workshops: draft plans for the three free 90-minute sessions (staff pilot, K-12 educators, career changers)</span>
+                    <span class="ri-date">Nov 25, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-competitor-scan.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🔎 CityUx competitor scan: free AI courses for educators and career changers, what they lack, and what it changes in Plan B</span>
+                    <span class="ri-date">Nov 25, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-gate0-demand-test.html">
+                    <span class="ri-dot" style="background:#1d4ed8"></span>
+                    <span>🚦 CityUx Gate 0 demand test: 10-week plan, $25 seat reservations, workshops and pass/stop rules for educators and career changers</span>
+                    <span class="ri-date">Nov 25, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-target-market-quadrant.html">
+                    <span class="ri-dot" style="background:#16a34a"></span>
+                    <span>🧭 CityUx target-market quadrant: 12 Washington audiences scored; lead with K-12 educators and career changers</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-short-course-plan-critique.html">
+                    <span class="ri-dot" style="background:#dc2626"></span>
+                    <span>🔍 CityUx short-course plan critique and Plan B: free curated path (Applied AI for X), paid proof, coaching and credit, validate before building</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-short-course-launch-plan.html">
+                    <span class="ri-dot" style="background:#1d4ed8"></span>
+                    <span>🚀 CityUx short-course launch plan: AI Fluency for X for higher ed, career changers and the trades (3D plumbing CE), with market study and roadmap</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-faculty-interview-guide.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🧑‍🏫 AI 410 Term Project interview: instructor guide: what to say, scoring, awkward situations</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-faculty-interview.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🎙️ AI 410 Term Project interview: run like a job interview, with rubric, question bank and prep guides</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-syllabus-v3-review.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🎯 AI 410 syllabus v3: Scott's committee rubrics vs ours, and a course outcome map for every assignment</span>
+                    <span class="ri-date">Nov 24, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-revamp-plan.html">
+                    <span class="ri-dot" style="background:#d97706"></span>
+                    <span>🧮 AI 410 revamp plan: MP removed, HOS absorbs the challenge, weekly debates and knowledge checks, Term Project 40%</span>
+                    <span class="ri-date">Nov 17, 2026</span>
+                </a>
+                <a class="recent-item" href="ai430-meeting-prep-2026-11-17.html">
+                    <span class="ri-dot" style="background:#0f766e"></span>
+                    <span>🤝 AI 430 meeting prep: agentic CI/CD, GitHub Agentic Workflows, Gemini Enterprise Agent Platform, and the tools that help students get hired</span>
+                    <span class="ri-date">Nov 17, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-content-refresh-proposal.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>✏️ AI 410 content refresh proposal: eight changes from the reading, syllabus and rubrics unchanged</span>
+                    <span class="ri-date">Nov 16, 2026</span>
+                </a>
+                <a class="recent-item" href="sociomateriality-reading-guide.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📚 Sociomateriality reading guide, all 7 clusters: 31 papers, three lenses, 66 self-checks</span>
+                    <span class="ri-date">Nov 13, 2026</span>
+                </a>
+                <a class="recent-item" href="sociomateriality-reading-guide-cluster-1.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📚 Sociomateriality reading guide (Cluster 1): four Orlikowski papers, three lenses, self-checks</span>
+                    <span class="ri-date">Nov 13, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-jim-2026-11-13.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🗒️ Meeting notes, Jim O'Farrell (Nov 13): "effective AI", five pilot tests, Charter V3 on Nov 16</span>
+                    <span class="ri-date">Nov 13, 2026</span>
+                </a>
+                <a class="recent-item" href="jim-meeting-prep-2026-11-13.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🗓️ Jim meeting prep (Nov 13): Jim's new two-paper draft, scope decision, five decisions, confirmed route, action items</span>
+                    <span class="ri-date">Nov 13, 2026</span>
+                </a>
+                <a class="recent-item" href="jim-paper-clark-workpack.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>📑 Clark's paper work pack: ACBSP deadlines verified, journal route, authorship criteria, contrasting case</span>
+                    <span class="ri-date">Nov 13, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-jim-2026-11-05.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🗒️ Meeting notes, Jim O'Farrell (Nov 5): sociomaterial CEAU paper charter, milestones to Jan 19, Baldrige in EMBA 582</span>
+                    <span class="ri-date">Nov 5, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-life-sciences-labs-plan.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🧪 CityUx Labs prototype: AI for Life-Science Professionals, four free browser labs on GitHub Pages</span>
+                    <span class="ri-date">Nov 12, 2026</span>
+                </a>
+                <a class="recent-item" href="briefing-life-sciences-panel-2026-11-11.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🧬 Quick take for Suzanne: Seattle life sciences panel, which STC programs fit, CityUx upskilling, Shenzhen Poly partner ideas</span>
+                    <span class="ri-date">Nov 11, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-sam-clark-2026-11-09.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🗒️ Meeting notes, Sam &amp; Clark: AI agents, data centers, open-source models, AI 410/420 updates</span>
+                    <span class="ri-date">Nov 9, 2026</span>
+                </a>
+                <a class="recent-item" href="stc-baldrige-self-assessment.html">
+                    <span class="ri-dot" style="background:#6d28d9"></span>
+                    <span>🏆 Baldrige Excellence Framework applied to STC: Organizational Profile, maturity by category, results scorecard, 90-day plan</span>
+                    <span class="ri-date">Nov 6, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-420.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤖 AI 420 moves to Google Antigravity + an ADK-first build (course page, syllabus, comparison; earlier design archived)</span>
+                    <span class="ri-date">Nov 4, 2026</span>
+                </a>
+                <a class="recent-item" href="ai440-twin-lab-plan.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤖 AI 440 Twin Lab: plan and working prototype for a browser-based physical AI lab</span>
+                    <span class="ri-date">Nov 4, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-marketing-video-process.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🎬 How the AI 410 marketing video was made: the work process and lessons</span>
+                    <span class="ri-date">Oct 30, 2026</span>
+                </a>
+                <a class="recent-item" href="jim-ofarrell-collaboration.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤝 Jim O'Farrell collaboration: every interaction, status, and open items</span>
+                    <span class="ri-date">Oct 30, 2026</span>
+                </a>
+                <a class="recent-item" href="jim-research-paper-collab-2026-10-30.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>📝 Research paper collaboration with Jim O'Farrell: Beyond Bloom's, ACBSP AI Forum</span>
+                    <span class="ri-date">Oct 30, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-marketing-video-plan.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🎬 AI 410 marketing video: the draft video, plan and storyboard</span>
+                    <span class="ri-date">Oct 29, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-staff-meeting-2026-10-29-slides.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🖥️ AI 410 staff briefing slides (Oct 29): the deck, with speaker notes</span>
+                    <span class="ri-date">Oct 29, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-staff-meeting-2026-10-29.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🗣️ AI 410 staff briefing (Oct 29): how we built it, and why</span>
+                    <span class="ri-date">Oct 29, 2026</span>
+                </a>
+                <a class="recent-item" href="ai410-lessons-learned.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🧭 AI 410 Lessons Learned: how the course was built, from plan to delivery</span>
+                    <span class="ri-date">Oct 26, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/new-course-syllabi-review.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>📑 New BSAI course syllabi (AI 251, AI 320, CS 352, AI 371): Word files and source comparisons</span>
+                    <span class="ri-date">Oct 16, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-320-syllabus.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤖 AI 320 — Fundamentals of AI syllabus (draft)</span>
+                    <span class="ri-date">Oct 14, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/CS-352-syllabus.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🧮 CS 352 — Discrete Mathematics and Data Structures syllabus (draft)</span>
+                    <span class="ri-date">Oct 14, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-371-syllabus.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>⚖️ AI 371 — Cyber and AI Ethics syllabus (draft)</span>
+                    <span class="ri-date">Oct 14, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-251-syllabus.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>📐 AI 251 — Statistical Computing and AI Math syllabus (draft)</span>
+                    <span class="ri-date">Oct 14, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-deospheres-2026-10-14.html">
+                    <span class="ri-dot" style="background:#b45309"></span>
+                    <span>🏭 Meeting Notes — DeoSpheres: AI Fluency for X, Trades &amp; Microsoft Grants</span>
+                    <span class="ri-date">Oct 14, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/ai-410-guides/index.html#application-challenges">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🧩 AI 410 — Application Challenges, reworked (spec, build, defend)</span>
+                    <span class="ri-date">Oct 8, 2026</span>
+                </a>
+                <a class="recent-item" href="jim-followup-discussion-guide-2026-10-05.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🗂 Jim Follow-up — Discussion Guide (Oct 5)</span>
+                    <span class="ri-date">Sep 30, 2026</span>
+                </a>
+                <a class="recent-item" href="deans-discussion-guide-stc-input-2026-09-30.html">
+                    <span class="ri-dot" style="background:#1d4ed8"></span>
+                    <span>💬 STC Input: Deans &amp; Program Leadership Discussion Guide</span>
+                    <span class="ri-date">Sep 30, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-430.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>⚙️ AI 430: MLOps and AgentOps — Course Outline</span>
+                    <span class="ri-date">Sep 28, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-440.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🌐 AI 440: Digital Twins and Physical AI — Course Outline</span>
+                    <span class="ri-date">Sep 28, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-habitat-emba-ai-2026-09-28.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🏠 Meeting Notes: Habitat Tech, AI Fluency &amp; EMBA Design</span>
+                    <span class="ri-date">Sep 28, 2026</span>
+                </a>
+                <a class="recent-item" href="agentic-ai-pilot-discussion-2026-09-28.html">
+                    <span class="ri-dot" style="background:#0d9488"></span>
+                    <span>🧪 Agentic AI Pilot — 1-1 Prep with Jim</span>
+                    <span class="ri-date">Sep 28, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/ai-420-guides/index.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤖 AI 420: Agentic AI — Hands-On Guides</span>
+                    <span class="ri-date">Sep 24, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-410-vs-AI-420.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>⚖️ AI 410 vs. AI 420 — Course Comparison</span>
+                    <span class="ri-date">Sep 24, 2026</span>
+                </a>
+                <a class="recent-item" href="bsai-course-design-constraints.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>📌 BSAI Course Design Constraints</span>
+                    <span class="ri-date">Sep 23, 2026</span>
+                </a>
+                <a class="recent-item" href="courses/AI-420.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🤖 AI 420: Agentic AI — Course Design</span>
+                    <span class="ri-date">Sep 23, 2026</span>
+                </a>
+                <a class="recent-item" href="bsai-course-tech-stack-brainstorm.html">
+                    <span class="ri-dot" style="background:#1e8449"></span>
+                    <span>🗂️ AI 420 / 430 / 440 — Technology Stack Brainstorm</span>
+                    <span class="ri-date">Sep 22, 2026</span>
+                </a>
+                <a class="recent-item" href="antigravity-curriculum-plan.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🚀 Antigravity in the STC Curriculum — Synthesis &amp; Plan</span>
+                    <span class="ri-date">Sep 16, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-spencer-liu-2026-09-16.html">
+                    <span class="ri-dot" style="background:#1d4ed8"></span>
+                    <span>📝 Meeting Notes — Spencer Liu (Google), Sep 16 2026</span>
+                    <span class="ri-date">Sep 16, 2026</span>
+                </a>
+                <a class="recent-item" href="is201-revamp-design-brief.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🧗 IS 201 Revamp — Design Brief, Bloom's-Taxonomy-Driven Assessment</span>
+                    <span class="ri-date">Sep 1, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-tooling-curriculum-2026-09-01.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🛠️ Meeting Notes — Tooling, Curriculum &amp; Staffing, Sep 1 2026</span>
+                    <span class="ri-date">Sep 1, 2026</span>
+                </a>
+                <a class="recent-item" href="briefing-ot-academy-stc-2026-08-19.html">
+                    <span class="ri-dot" style="background:#d97706"></span>
+                    <span>🧩 Teaching Operational Technologies — Briefing for the STC Dean</span>
+                    <span class="ri-date">Aug 19, 2026</span>
+                </a>
+                <a class="recent-item" href="ai-assisted-development-credential.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🏷️ AI-Assisted (Spec-First) Development Credential — the "Vibe Coding" On-Ramp</span>
+                    <span class="ri-date">Aug 13, 2026</span>
+                </a>
+                <a class="recent-item" href="assessment-infrastructure-playbook.html">
+                    <span class="ri-dot" style="background:#0891b2"></span>
+                    <span>📐 Assessment Infrastructure Playbook — CityU Micro-Credentials</span>
+                    <span class="ri-date">Aug 13, 2026</span>
+                </a>
+                <a class="recent-item" href="microcredentialing-relevance-research.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🔬 Micro-Credentialing as a Relevance Strategy — CityU Evidence Review</span>
+                    <span class="ri-date">Aug 13, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-leo-ann-2026-08-13.html">
+                    <span class="ri-dot" style="background:#1d4ed8"></span>
+                    <span>📝 Meeting Notes — Corporate Partnership &amp; AI Enablement (Leo &amp; Ann)</span>
+                    <span class="ri-date">Aug 13, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-user-journey.html">
+                    <span class="ri-dot" style="background:#3BBABD"></span>
+                    <span>🧭 CityUX — The Learner Journey (TOFU · MOFU · BOFU · Conversion)</span>
+                    <span class="ri-date">Aug 13, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-cityux-2026-08-04.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📝 Meeting Notes — CityUx Naming &amp; Curriculum, Aug 4 2026</span>
+                    <span class="ri-date">Aug 4, 2026</span>
+                </a>
+                <a class="recent-item" href="schmidt-sciences-ai-safety-brainstorm.html">
+                    <span class="ri-dot" style="background:#0f766e"></span>
+                    <span>🧠 Scaling AI Safety for a Multi-Agent World — Grant Brainstorm</span>
+                    <span class="ri-date">Jul 29, 2026</span>
+                </a>
+            </div>
+            <details class="recent-more">
+                <summary>Show 27 more</summary>
+            <div class="recent-list">
+                <a class="recent-item" href="cityux-aili-board-briefing.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📋 CityUX / AILI — Board Meeting Briefing</span>
+                    <span class="ri-date">Jul 24, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-aili-2026-07-24.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📝 Meeting Notes — AILI / CityU X, July 24 2026</span>
+                    <span class="ri-date">Jul 24, 2026</span>
+                </a>
+                <a class="recent-item" href="briefing-cityu-president-2026-07-24.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📋 President Briefing — July 24, 2026</span>
+                    <span class="ri-date">Jul 24, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-aili-2026-07-23.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📝 Meeting Notes — AILI Prep, July 23 2026</span>
+                    <span class="ri-date">Jul 23, 2026</span>
+                </a>
+                <a class="recent-item" href="aili-governance-options.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🧭 AILI — Governance, Scope &amp; Revenue Model</span>
+                    <span class="ri-date">Jul 23, 2026</span>
+                </a>
+                <a class="recent-item" href="cityux-open-ecosystem-execution-plan.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🔁 CityUX Open Ecosystem — Execution Plan</span>
+                    <span class="ri-date">Jul 21, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-ai-institute-2026-07-21.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📝 Meeting Notes — AI Institute: Curriculum, Strategy &amp; Deliverables</span>
+                    <span class="ri-date">Jul 21, 2026</span>
+                </a>
+                <a class="recent-item" href="ecosystem-playbook.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🍳 Ecosystem Playbook — Pluggable Framework &amp; Cooking-Show Briefing Template</span>
+                    <span class="ri-date">Jul 9, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-jen-wells-2026-07-09.html">
+                    <span class="ri-dot" style="background:#16a34a"></span>
+                    <span>📝 Meeting Notes — Follow-up with Jen Wells</span>
+                    <span class="ri-date">Jul 9, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-strategic-leadership-roundtable-2026-07-01.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>📝 Meeting Summary — Strategic Leadership Roundtable</span>
+                    <span class="ri-date">Jul 1, 2026</span>
+                </a>
+                <a class="recent-item" href="roundtable-presentation.html">
+                    <span class="ri-dot" style="background:#7c3aed"></span>
+                    <span>🎤 Blue Tech &amp; AI for Frontline Workers — Roundtable Presentation</span>
+                    <span class="ri-date">Jun 30, 2026</span>
+                </a>
+                <a class="recent-item" href="cityu-spd-research-action-plan.html">
+                    <span class="ri-dot"></span>
+                    <span>📋 Action &amp; Research Plan — CityU × SPD</span>
+                    <span class="ri-date">Jun 16, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-cityu-spd-2026-06-16.html">
+                    <span class="ri-dot"></span>
+                    <span>📝 Meeting Minutes — CityU × Seattle PD</span>
+                    <span class="ri-date">Jun 16, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-open-edx-prototype.html">
+                    <span class="ri-dot"></span>
+                    <span>🎓 Meeting Notes — Open edX Demo Prototype</span>
+                    <span class="ri-date">Jun 16, 2026</span>
+                </a>
+                <a class="recent-item" href="aic-center-structure.html">
+                    <span class="ri-dot"></span>
+                    <span>🏛️ Applied Intelligence Center — Structure &amp; Roadmap</span>
+                    <span class="ri-date">Jun 10, 2026</span>
+                </a>
+                <a class="recent-item" href="spd-ai-pilot-plan.html">
+                    <span class="ri-dot"></span>
+                    <span>🚔 SPD AI Pilot — Audience Roadmaps &amp; Vendor Landscape</span>
+                    <span class="ri-date">Jun 10, 2026</span>
+                </a>
+                <a class="recent-item" href="meeting-notes-ai-strategy.html">
+                    <span class="ri-dot"></span>
+                    <span>📋 Meeting Notes — AI Strategy &amp; Partnerships</span>
+                    <span class="ri-date">Jun 10, 2026</span>
+                </a>
+                <a class="recent-item" href="stc-content-engine-talking-points.html">
+                    <span class="ri-dot"></span>
+                    <span>🎤 5-Min Talking Points: Content Engine &amp; STC Survival</span>
+                    <span class="ri-date">Jun 8, 2026</span>
+                </a>
+                <a class="recent-item" href="stc-open-ecosystem-funnel.html">
+                    <span class="ri-dot"></span>
+                    <span>📣 STC Content Engine: Open Ecosystem Funnel</span>
+                    <span class="ri-date">Jun 4, 2026</span>
+                </a>
+                <a class="recent-item" href="ai-rollout-first-responders.html">
+                    <span class="ri-dot"></span>
+                    <span>🚔 AI Rollout for First Responders (SPD/SFD/EMS)</span>
+                    <span class="ri-date">Jun 4, 2026</span>
+                </a>
+                <a class="recent-item" href="peer-instruction-cats-ai-age.html">
+                    <span class="ri-dot"></span>
+                    <span>🧠 Peer Instruction &amp; CATs in the AI Age</span>
+                    <span class="ri-date">May 30, 2026</span>
+                </a>
+                <a class="recent-item" href="stc-brand-enrollment-initiative.html">
+                    <span class="ri-dot"></span>
+                    <span>🚀 Brand &amp; Enrollment Initiative</span>
+                    <span class="ri-date">May 28, 2026</span>
+                </a>
+                <a class="recent-item" href="feasibility-study-digital-twins.html">
+                    <span class="ri-dot"></span>
+                    <span>🔬 Digital Twins Lab Feasibility Study</span>
+                    <span class="ri-date">May 19, 2026</span>
+                </a>
+                <a class="recent-item" href="stc-strategic-alignment.html">
+                    <span class="ri-dot"></span>
+                    <span>🗺️ STC Strategic Alignment</span>
+                    <span class="ri-date">Apr 18, 2026</span>
+                </a>
+                <a class="recent-item" href="bs-ai-aac-04142026.html">
+                    <span class="ri-dot"></span>
+                    <span>🎓 BSAI — AAC Approved</span>
+                    <span class="ri-date">Apr 14, 2026</span>
+                </a>
+            </div>
+            </details>
+        </section>
+
+        <!-- ── GRANT PROPOSAL RESEARCH ───────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-grant-heading">
+            <div class="band-header">
+                <span class="band-label grant">Grant Proposal Research</span>
+                <h2 id="band-grant-heading" class="band-title">External funding opportunities &amp; brainstorms</h2>
+            </div>
+            <p class="band-lead">Working notes on external research grant opportunities for STC — program fit analysis, supporting literature, and readiness assessments before committing to a proposal.</p>
+            <div class="grid">
+
+                <article class="card" aria-labelledby="card-schmidt-ai-safety-title">
+                    <h3><span class="icon" aria-hidden="true">🧠</span><span id="card-schmidt-ai-safety-title">Scaling AI Safety for a Multi-Agent World</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#0f766e;margin-top:-4px">Schmidt Sciences · Google DeepMind · ARIA · Cooperative AI Foundation · Google.org</p>
+                    <p class="muted">Grant brainstorm — program fit across the four research clusters, 7 supporting papers reviewed (MPAC, Delegation Games, principal-agent framing), a recommended research angle, resource needs, and a sprint-vs-prep plan against the Aug 8, 2026 deadline.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="schmidt-sciences-ai-safety-brainstorm.html" aria-label="Open Schmidt Sciences AI safety grant brainstorm">Open brainstorm →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ── BLUE TECH & AI ROUNDTABLE ────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-bluetech-heading">
+            <div class="band-header">
+                <span class="band-label bluetech">Blue Tech &amp; Frontline AI</span>
+                <h2 id="band-bluetech-heading" class="band-title">Strategic Leadership Roundtable — July 2026</h2>
+            </div>
+            <p class="band-lead">Presentation and speaker prep for the CityU President's Strategic Leadership Roundtable — covering AI for First Responders, the Maritime Blue Shift, AILI, and the Open edX micro-credential platform.</p>
+            <div class="grid">
+
+                <article class="card" aria-labelledby="card-president-briefing-title">
+                    <h3><span class="icon" aria-hidden="true">📋</span><span id="card-president-briefing-title">President Briefing — July 24, 2026</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#5b21b6;margin-top:-4px">3-part update · First Responders · AILI · CityUX Open Ecosystem</p>
+                    <p class="muted">The live briefing for today's meeting with President Walsh — SPD partnership status, the confirmed AILI decision and resource ask, and the CityUX funnel demo.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="briefing-cityu-president-2026-07-24.html">Open briefing →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-aili-governance-title">
+                    <h3><span class="icon" aria-hidden="true">🧭</span><span id="card-aili-governance-title">AILI — Governance, Scope &amp; Revenue Model</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#5b21b6;margin-top:-4px">Decided: Option A · President's Office · cross-school scope</p>
+                    <p class="muted">The full implementation plan — confirmed governance, roles, content licensing, services/revenue model, phasing, and a resolved-vs-open research tracker.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="aili-governance-options.html">Open governance options →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-roundtable-pres-title">
+                    <h3><span class="icon" aria-hidden="true">🎤</span><span id="card-roundtable-pres-title">Roundtable Presentation</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#5b21b6;margin-top:-4px">Blue Tech · First Responders · Maritime · AILI · Open edX</p>
+                    <p class="muted">Single-page presentation with floating side nav and mobile bottom nav — 11 sections pulled from research across all Blue Tech tracks. Built for live, unscripted navigation during the Roundtable.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="roundtable-presentation.html">Open presentation →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-roundtable-summary-title">
+                    <h3><span class="icon" aria-hidden="true">📝</span><span id="card-roundtable-summary-title">Meeting Summary — July 1</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#5b21b6;margin-top:-4px">Lessons Learned · Risk mitigation · Program discovery</p>
+                    <p class="muted">Summary of the July 1, 2026 Roundtable session — seven lessons learned on "yes, and" risk mitigation, anchoring innovation in community need, the practitioner-publisher outreach model, and more.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="meeting-notes-strategic-leadership-roundtable-2026-07-01.html">Open meeting summary →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-maritime-title">
+                    <h3><span class="icon" aria-hidden="true">⚓</span><span id="card-maritime-title">Maritime Blue Shift — Research Assets</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#5b21b6;margin-top:-4px">Industry primer · Physical AI · Course prototypes</p>
+                    <p class="muted">Maritime industry primer, Physical AI maritime module, and a 5-module course prototype covering autonomous vessels, sensor fusion, port intelligence, OT security, and compliance.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="https://clarkngo.github.io/courses/physical-ai-maritime/" target="_blank" rel="noopener">Physical AI Maritime Course →</a>
+                        <a class="cta ghost" href="https://clarkngo.github.io/playground/primer/industry/maritime/index.html" target="_blank" rel="noopener">Industry Primer →</a>
+                        <a class="cta ghost" href="https://clarkngo.github.io/courses/ai-first-responders/" target="_blank" rel="noopener">AI for First Responders Course →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-opendx-title">
+                    <h3><span class="icon" aria-hidden="true">🎓</span><span id="card-opendx-title">Open edX — Live Platform</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#0d9488;margin-top:-4px">learn.smartandsecurecomputing.com · 13 Korean students enrolled</p>
+                    <p class="muted">Cloud-deployed Open edX instance serving the first CityU STC Summer Program. WGU uses the same platform at scale — the infrastructure for AILI micro-credentials and professional certificates.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="https://learn.smartandsecurecomputing.com/" target="_blank" rel="noopener">Open platform →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ── AI FOR FIRST RESPONDERS ───────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-firstresponder-heading">
+            <div class="band-header">
+                <span class="band-label firstresponder">AI for First Responders</span>
+                <h2 id="band-firstresponder-heading" class="band-title">CityU × SPD — Research, Evaluation &amp; Partnership</h2>
+            </div>
+            <p class="band-lead">Everything from the CityU–Seattle PD AI partnership: meeting notes, research brief, action plan, pilot roadmap, talking points, and WA State policy context.</p>
+            <div class="grid">
+
+                <article class="card" aria-labelledby="card-spd-action-title">
+                    <h3><span class="icon" aria-hidden="true">📋</span><span id="card-spd-action-title">Action &amp; Research Plan</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">Year-1 roadmap · Evaluator role · Research guardrails</p>
+                    <p class="muted">Four workstreams, a crawl-walk-run roadmap, prosecutor strategy, and a 3-tier evidence framework so the team never gets caught by a vendor number again.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="cityu-spd-research-action-plan.html">Open plan →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-spd-minutes-title">
+                    <h3><span class="icon" aria-hidden="true">📝</span><span id="card-spd-minutes-title">Meeting Minutes — Jun 16, 2026</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">SPD leadership · Crime &amp; Community Harm Reduction · Performance Analytics &amp; Research</p>
+                    <p class="muted">Full minutes from the CityU × SPD planning call — prosecutor AI prohibition, SPD's in-progress Claude instance, Axon counter-study, and next steps.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="meeting-notes-cityu-spd-2026-06-16.html">View minutes →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-spd-research-title">
+                    <h3><span class="icon" aria-hidden="true">🚔</span><span id="card-spd-research-title">Research Brief — AI Impact on First Responders</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">Police · Fire · EMS · Traffic light framework</p>
+                    <p class="muted">Evidence review covering efficiency gains, legal risks, hallucination cases, and governance gaps — updated with the Adams et al. (2024) RCT counter-evidence and SPD's real in-progress tooling.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="ai-rollout-first-responders.html">Open brief →</a>
+                        <a class="cta ghost" href="ai-first-responders-talking-points.html">🎙 Talking points →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-spd-pilot-title">
+                    <h3><span class="icon" aria-hidden="true">🗺️</span><span id="card-spd-pilot-title">SPD AI Pilot Plan</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">Audience roadmaps · Vendor landscape · Use-case tiers</p>
+                    <p class="muted">Phased pilot roadmap for SPD — audience-specific rollout tracks, vendor comparison, and use-case classification by risk tier.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="spd-ai-pilot-plan.html">Open pilot plan →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-wa-taskforce-title">
+                    <h3><span class="icon" aria-hidden="true">⚖️</span><span id="card-wa-taskforce-title">WA State AI Task Force</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">Rec 3 · Officer attestation · July 1, 2026 deadline</p>
+                    <p class="muted">Policy context for first responder AI use — WA State Task Force recommendations, NIST RMF adoption, and the July 1 officer-attestation requirement.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="wa-ai-taskforce-first-responders.html">View policy brief →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-aic-title">
+                    <h3><span class="icon" aria-hidden="true">🏛️</span><span id="card-aic-title">Applied Intelligence Center</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#b91c1c;margin-top:-4px">Structure · Roadmap · SPD evaluator role</p>
+                    <p class="muted">The institutional home for CityU's AI research and consulting work — including the first-responder evaluation and education partnerships.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="aic-center-structure.html">Open AIC structure →</a>
+                        <a class="cta ghost" href="meeting-notes-ai-strategy.html">Strategy meeting notes →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ── FOR ACADEMIC AFFAIRS ─────────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-aac-heading">
+            <div class="band-header">
+                <span class="band-label aac">Academic Affairs (<abbr title="Academic Affairs Committee">AAC</abbr>)</span>
+                <h2 id="band-aac-heading" class="band-title">Program review &amp; submission</h2>
+            </div>
+            <p class="band-lead">Official program documents, proposal process guidance, and reviewer feedback — everything needed for <abbr title="Academic Affairs Committee">AAC</abbr> evaluation and follow-up.</p>
+            <div class="grid">
+                <article class="card" aria-labelledby="card-bsai-aac-title">
+                    <h3><span class="icon" aria-hidden="true">🎓</span><span id="card-bsai-aac-title"><abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr> — <abbr title="Academic Affairs Committee">AAC</abbr> Approved</span></h3>
+                    <p class="muted">Official program submission approved by the Academic Affairs Committee on April 14, 2026. Full program structure, 8 new course descriptions, and 6 program outcomes.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="bs-ai-aac-04142026.html" aria-label="View AAC-approved BSAI program">View approved program →</a>
+                        <a class="cta ghost" href="bsai-feedback-synthesis.html" aria-label="View AAC reviewer feedback synthesis"><abbr title="Academic Affairs Committee">AAC</abbr> Feedback Synthesis →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-courses-title">
+                    <h3><span class="icon" aria-hidden="true">📚</span><span id="card-courses-title">Course Catalog</span></h3>
+                    <p class="muted">Full catalog of AI, CS, and DS courses — including the 8 new courses proposed for the <abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr> program with assessment breakdowns and learning outcomes.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="courses/index.html" aria-label="Browse the full course catalog">Browse catalog →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ── FOR LEADERSHIP & STRATEGY ──────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-leadership-heading">
+            <div class="band-header">
+                <span class="band-label leadership">Leadership &amp; Strategy</span>
+                <h2 id="band-leadership-heading" class="band-title">Positioning, alignment &amp; growth</h2>
+            </div>
+            <p class="band-lead">Strategic maps, market analysis, and enrollment strategy — for dean-level briefings, partner decks, and external storytelling.</p>
+            <div class="grid">
+                <article class="card" aria-labelledby="card-alignment-title">
+                    <h3><span class="icon" aria-hidden="true">🗺️</span><span id="card-alignment-title"><abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> Strategic Alignment</span></h3>
+                    <p class="muted">Visual diagram mapping CityU's university priorities to <abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> school initiatives, academic programs, and the five strategic pillars — Career-Ready, Innovation, Equity, Industry, and Faculty Excellence.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="stc-strategic-alignment.html" aria-label="View STC strategic alignment diagram">View diagram →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-baldrige-title">
+                    <h3><span class="icon" aria-hidden="true">🏆</span><span id="card-baldrige-title">Baldrige Self-Assessment</span></h3>
+                    <p class="muted">The 2026 Baldrige Excellence Framework applied to <abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr>: Organizational Profile, a maturity level for each of the six categories, a results scorecard starter, and a 90-day plan to move up one level.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="stc-baldrige-self-assessment.html" aria-label="Open the STC Baldrige self-assessment">Open assessment →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-strategy-title">
+                    <h3><span class="icon" aria-hidden="true">📊</span><span id="card-strategy-title">2026 Strategy &amp; Analysis</span></h3>
+                    <p class="muted"><abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr> strategy working hub — curriculum specs, analytics, math bridge, and executive narrative for internal alignment and external storytelling.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="strategy/index.html" aria-label="Open BSAI 2026 strategy hub">Open strategy hub →</a>
+                        <a class="cta ghost" href="strategy/program-analytics.html" aria-label="Open program analytics">Program analytics →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-marketing-title">
+                    <h3><span class="icon" aria-hidden="true">🧭</span><span id="card-marketing-title">Marketing 101 (<abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr>)</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#0369a1;margin-top:-4px">Internal alignment → pitch → external campaigns</p>
+                    <p class="muted">What marketing means in a tech school, why internal alignment and disciplined pitches come first, and how that hands off to public content and campaigns.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="marketing-101-stc.html" aria-label="Open Marketing 101 for STC">Open Marketing 101 →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-content-engine-title">
+                    <h3><span class="icon" aria-hidden="true">📣</span><span id="card-content-engine-title">Strategic Growth: The <abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> Content Engine</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#4338ca;margin-top:-4px">Thought Leadership &amp; Enrollment Strategy</p>
+                    <p class="muted">Technical bridge content, <abbr title="Open online learning platform (MIT/Harvard roots)">edX</abbr> micro-credentials, and an attribution model (<abbr title="Urchin Tracking Module — URL campaign tags">UTM</abbr>, lead magnets, <abbr title="Customer relationship management (e.g. Salesforce, Slate)">CRM</abbr>).</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="strategic-growth-stc-content-engine.html" aria-label="Open STC Content Engine strategy page">Open strategy brief →</a>
+                        <a class="cta ghost" href="stc-open-ecosystem-funnel.html" aria-label="Open Open Ecosystem Funnel executive briefing">Open Ecosystem Funnel →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-brand-initiative-title">
+                    <h3><span class="icon" aria-hidden="true">🚀</span><span id="card-brand-initiative-title">Brand &amp; Enrollment Initiative</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#7c3aed;margin-top:-4px">Skills-first · Incubator · Co-branding · Ecosystem funnel</p>
+                    <p class="muted">Four interdependent pillars to grow the <abbr title="School of Technology and Computing">STC</abbr> brand and convert learners to enrolled students — with supporting research, frameworks, and honest pros &amp; cons per pillar.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="stc-brand-enrollment-initiative.html" aria-label="Open Brand and Enrollment Initiative">Open initiative →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-meeting-notes-title">
+                    <h3><span class="icon" aria-hidden="true">📋</span><span id="card-meeting-notes-title">Meeting Notes — AI Strategy &amp; Partnerships</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#7c3aed;margin-top:-4px">Applied Intelligence Center · SPD · Maritime · Sports</p>
+                    <p class="muted">Key points from a leadership meeting covering AI for first responders, the practitioner-publisher ecosystem, future consulting opportunities, and institutional restructuring.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="meeting-notes-ai-strategy.html" aria-label="View AI strategy meeting notes">View meeting notes →</a>
+                        <a class="cta ghost" href="spd-ai-pilot-plan.html" aria-label="Open SPD AI pilot plan">SPD Pilot Plan →</a>
+                        <a class="cta ghost" href="aic-center-structure.html" aria-label="Open Applied Intelligence Center structure">AIC Structure →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-spd-jun16-title">
+                    <h3><span class="icon" aria-hidden="true">🚔</span><span id="card-spd-jun16-title">CityU × Seattle PD — Jun 16 Meeting</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#1d4ed8;margin-top:-4px">Minutes · Action Plan · Updated Research Brief</p>
+                    <p class="muted">Full meeting transcript, minutes, and a year-1 research &amp; action plan based on what we learned directly from SPD leadership — including the Axon RCT counter-evidence and SPD's real in-progress AI tooling.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="cityu-spd-research-action-plan.html" aria-label="Open CityU SPD research action plan">Action &amp; Research Plan →</a>
+                        <a class="cta ghost" href="meeting-notes-cityu-spd-2026-06-16.html" aria-label="Open SPD meeting minutes">Meeting Minutes →</a>
+                        <a class="cta ghost" href="ai-rollout-first-responders.html" aria-label="Open updated first responders research brief">Research Brief (updated) →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-dt-feasibility-title">
+                    <h3><span class="icon" aria-hidden="true">🔬</span><span id="card-dt-feasibility-title">Digital Twins Lab — Feasibility Study</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#0f766e;margin-top:-4px">6 implementation variations · cost analysis · phased roadmap</p>
+                    <p class="muted">Feasibility assessment for establishing a Digital Twins and Physical AI lab at STC — evaluating NVIDIA, Azure, open-source, Unity, XMPro, and AMD stacks against STC's space, budget, and student-accessibility constraints.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="feasibility-study-digital-twins.html" aria-label="Open Digital Twins lab feasibility study">Open study →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-ai-agents-title">
+                    <h3><span class="icon" aria-hidden="true">🎥</span><span id="card-ai-agents-title">AI Agents, Explained</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#4f46e5;margin-top:-4px">Lecture 0 + Episode 1 · lecture hall, Vox, TED, screen-demo</p>
+                    <p class="muted"><strong>Lecture 0</strong> (live hall, whiteboard, envelopes) or <strong>Episode 1</strong> v1.0: &ldquo;What Is an AI Agent?&rdquo; &mdash; <strong>Vox / Kurzgesagt</strong>, <strong>TED</strong>, or <strong>creator-style</strong> screen demo. Same core arc; different room and pacing.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="ai-agents-explained-lecture-00-cs50.html" aria-label="Open Lecture 0 CS50-style script">Lecture 0 · CS50-style →</a>
+                        <a class="cta ghost" href="ai-agents-explained-episode-01.html" aria-label="Open Episode 1 Vox style script">Episode 1 · Explainer →</a>
+                        <a class="cta ghost" href="ai-agents-explained-episode-01-ted.html" aria-label="Open Episode 1 TED script">Episode 1 · TED →</a>
+                        <a class="cta ghost" href="ai-agents-explained-episode-01-brandon.html" aria-label="Open Episode 1 Brandon Hancock style script">Episode 1 · Screen demo →</a>
+                        <a class="cta ghost" href="ai-agents-format-synthesis.html" aria-label="Open format comparison and learning science synthesis">Format Synthesis &amp; Learning Science →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-dec-signals-title">
+                    <h3><span class="icon" aria-hidden="true">📈</span><span id="card-dec-signals-title">Student &amp; Market Signals</span></h3>
+                    <p class="muted">Digital Education Council surveys — how students use <abbr title="Artificial intelligence">AI</abbr> in higher ed, for prospect messaging and curriculum claims.</p>
+                    <div class="cta-stack">
+                        <a class="cta ghost" href="global-ai-student-survey-2024.pdf">Global <abbr title="Artificial intelligence">AI</abbr> Student Survey 2024 (<abbr title="Portable Document Format">PDF</abbr>) →</a>
+                        <a class="cta ghost" href="ai-meets-academia-survey-2025.pdf"><abbr title="Artificial intelligence">AI</abbr> Meets Academia Survey 2025 (<abbr title="Portable Document Format">PDF</abbr>) →</a>
+                        <a class="cta ghost" href="https://www.digitaleducationcouncil.com/post/how-students-are-using-and-misusing-ai-in-higher-education" target="_blank" rel="noopener noreferrer"><abbr title="Digital Education Council">DEC</abbr>: How Students Use &amp; Misuse AI →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ── FOR FACULTY ─────────────────────────────────────────── -->
+        <section class="audience-band" aria-labelledby="band-faculty-heading">
+            <div class="band-header">
+                <span class="band-label faculty">Faculty</span>
+                <h2 id="band-faculty-heading" class="band-title">Curriculum design &amp; operations</h2>
+            </div>
+            <p class="band-lead">Course specs, assessment frameworks, grading models, retention tools, and technical resources for running AI infrastructure.</p>
+            <div class="grid">
+                <article class="card" aria-labelledby="card-grading-title">
+                    <h3><span class="icon" aria-hidden="true">📘</span><span id="card-grading-title">Current Grading Breakdown</span></h3>
+                    <p class="muted">Overview of the traditional high-activity model, including risks and <abbr title="Quality assurance">QA</abbr> challenges.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="current-grading-breakdown.html" aria-label="Read current grading breakdown">Read current grading breakdown →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-proposed-title">
+                    <h3><span class="icon" aria-hidden="true">💡</span><span id="card-proposed-title">Proposed Model</span></h3>
+                    <p class="muted"><abbr title="Artificial intelligence">AI</abbr>‑Empowered Portfolio approach with <abbr title="Artificial intelligence">AI</abbr>-resistant assessments and streamlined <abbr title="Quality assurance">QA</abbr>.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="ai-empowered-curriculum.html" aria-label="Read proposed model">Read proposed model →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-team-title">
+                    <h3><span class="icon" aria-hidden="true">🧩</span><span id="card-team-title">Team Project</span></h3>
+                    <p class="muted">Details and expectations for team-based capstone projects.</p>
+                    <div class="cta-stack">
+                        <a class="cta ghost" href="team-project.html" aria-label="Open team project">Open team project →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-guild-title">
+                    <h3><span class="icon" aria-hidden="true">🔰</span><span id="card-guild-title">The <abbr title="School of Technology and Computing (City University of Seattle)">STC</abbr> Guild</span></h3>
+                    <p class="muted">Club format proposal aimed at solving the turnover trap — sustained student engagement and belonging beyond the first term.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="stc-guild-proposal.html" aria-label="Read the STC Guild proposal">Guild proposal →</a>
+                        <a class="cta ghost" href="stc-guild-framework.html" aria-label="Read the STC Guild framework">Guild framework →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-tooling-title">
+                    <h3><span class="icon" aria-hidden="true">🛠️</span><span id="card-tooling-title"><abbr title="Artificial intelligence">AI</abbr> Dev Tooling Comparison</span></h3>
+                    <p class="muted">Stakeholder briefing comparing Claude Desktop, VS Code + Claude, and Cursor IDE — context, capability, and <abbr title="Return on investment">ROI</abbr>.</p>
+                    <div class="cta-stack">
+                        <a class="cta ghost" href="ai-dev-tooling-comparison.html" aria-label="View AI dev tooling comparison">View comparison →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-proposal-title">
+                    <h3><span class="icon" aria-hidden="true">⚙️</span><span id="card-proposal-title">gpt-oss via Ollama</span></h3>
+                    <p class="muted">Technical proposal: hardware, architectures, ops checklist, and cost comparisons for running open-source <abbr title="Large language models">LLMs</abbr> locally.</p>
+                    <div class="cta-stack">
+                        <a class="cta ghost" href="gpt-oss-ollama-proposal.html" aria-label="Open gpt-oss Ollama proposal">Open proposal →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-pi-cats-title">
+                    <h3><span class="icon" aria-hidden="true">🧠</span><span id="card-pi-cats-title">Peer Instruction &amp; <abbr title="Classroom Assessment Techniques">CATs</abbr> in the AI Age</span></h3>
+                    <p class="muted" style="font-size:0.88rem;font-weight:600;color:#0369a1;margin-top:-4px">AI-resistant formative assessment for online &amp; async classes</p>
+                    <p class="muted">How to adapt Mazur's Peer Instruction and Angelo &amp; Cross's CATs so generative AI can't short-circuit the cognitive work — "Debug the AI," voice notes, prompt sandboxes, and roleplay feedback loops.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="peer-instruction-cats-ai-age.html" aria-label="Open Peer Instruction and CATs initiative">Open initiative →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="card-adk-video-title">
+                    <h3><span class="icon" aria-hidden="true">🎬</span><span id="card-adk-video-title"><abbr title="Agent Development Kit">ADK</abbr> Masterclass · Example #1 video plan</span></h3>
+                    <p class="muted">Production pack for Google's <strong>Building Your First Agent</strong> (greeting agent; Agent / Session / Runner): chapter map, strategy frame, shot list, script beats, and YouTube description template.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="adk-basic-agent-video-plan.html" aria-label="Open ADK video plan page">Production plan →</a>
+                        <a class="cta ghost" href="adk-basic-agent-concepts-interplay.html" aria-label="Open concepts interplay page">Concepts &amp; interplay →</a>
+                        <a class="cta ghost" href="docs/video-plan-basic-agent.md" aria-label="View markdown source">Markdown source →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ── FOR STUDENTS & PROSPECTIVE LEARNERS ────────────────── -->
+        <section class="audience-band" aria-labelledby="band-students-heading">
+            <div class="band-header">
+                <span class="band-label students">Students &amp; Prospective Learners</span>
+                <h2 id="band-students-heading" class="band-title">Program overview &amp; enrollment</h2>
+            </div>
+            <p class="band-lead">What the <abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr> program involves, what you'll build, and research on how students are already using AI in higher ed.</p>
+            <div class="grid">
+                <article class="card" aria-labelledby="growth-bsai-title">
+                    <h3><span class="icon" aria-hidden="true">🎯</span><span id="growth-bsai-title">Flagship Program (<abbr title="Bachelor of Science in Artificial Intelligence">BSAI</abbr>)</span></h3>
+                    <p class="muted"><abbr title="Academic Affairs Committee">AAC</abbr>-approved Bachelor of Science in Artificial Intelligence — outcomes, structure, and course stack for prospective students, advisors, and employer conversations.</p>
+                    <div class="cta-stack">
+                        <a class="cta primary" href="bs-ai-aac-04142026.html" aria-label="View the BSAI program overview">View program →</a>
+                        <a class="cta ghost" href="courses/index.html" aria-label="Browse individual course specs">Browse courses →</a>
+                    </div>
+                </article>
+
+                <article class="card" aria-labelledby="growth-deced-title">
+                    <h3><span class="icon" aria-hidden="true">📚</span><span id="growth-deced-title">Digital Education Council Resources</span></h3>
+                    <p class="muted">Supporting research on student <abbr title="Artificial intelligence">AI</abbr> adoption, integration patterns, and best practices in higher education.</p>
+                    <div class="cta-stack">
+                        <a class="cta ghost" href="global-ai-student-survey-2024.pdf">Global <abbr title="Artificial intelligence">AI</abbr> Student Survey 2024 (<abbr title="Portable Document Format">PDF</abbr>) →</a>
+                        <a class="cta ghost" href="ai-meets-academia-survey-2025.pdf"><abbr title="Artificial intelligence">AI</abbr> Meets Academia Survey 2025 (<abbr title="Portable Document Format">PDF</abbr>) →</a>
+                        <a class="cta ghost" href="https://www.digitaleducationcouncil.com/post/how-students-are-using-and-misusing-ai-in-higher-education" target="_blank" rel="noopener noreferrer">How Students Are Using and Misusing AI →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ── PROGRAM HISTORY (ARCHIVED VERSIONS) ────────────────── -->
+        <section class="archive-section" aria-label="Program history and archived versions">
+            <details>
+                <summary>📁 Program History — prior versions &amp; working documents</summary>
+                <p style="font-size:0.88rem;color:var(--muted);margin:8px 0 14px">These documents are preserved for reference. The <a href="bs-ai-aac-04142026.html" style="color:var(--accent)">AAC-approved April 2026 version</a> is the current authoritative document.</p>
+                <div class="archive-grid">
+                    <div class="archive-card">
+                        <h4>BSAI v2 — January 28, 2026</h4>
+                        <a href="bs-ai-for-acc-01282026.html">View proposal →</a>
+                    </div>
+                    <div class="archive-card">
+                        <h4>BSAI v1 — January 8, 2026</h4>
+                        <a href="bs-ai-01082026.html">View proposal →</a>
+                    </div>
+                    <div class="archive-card">
+                        <h4>Curriculum Model — January 6, 2026</h4>
+                        <a href="ai-curriculum-development-01062026.html">View model →</a>
+                    </div>
+                    <div class="archive-card">
+                        <h4>Curriculum Model — October 28, 2025</h4>
+                        <a href="ai-empowered-curriculum.html">View model →</a>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <footer>
+            Built for City University of Seattle — School of Technology and Computing • Maintained by Clark Ngo
+        </footer>
+    </div>
+    <script src="assets/nav.js"></script>
+    <script>
+    (function(){
+        var input = document.getElementById('site-search');
+        var clearBtn = document.getElementById('site-search-clear');
+        var meta = document.getElementById('site-search-meta');
+        var emptyState = document.getElementById('site-search-empty');
+        var emptyTerm = document.getElementById('site-search-empty-term');
+        if(!input) return;
+
+        var hubSection = document.querySelector('.hub-section');
+        var hubCards = Array.prototype.slice.call(document.querySelectorAll('.hub-flip'));
+        var recentStrip = document.querySelector('.recent-strip');
+        var recentItems = Array.prototype.slice.call(document.querySelectorAll('.recent-item'));
+        var recentMoreDetails = document.querySelector('.recent-more');
+        var bands = Array.prototype.slice.call(document.querySelectorAll('.audience-band'));
+        var archiveSection = document.querySelector('.archive-section');
+        var archiveDetails = archiveSection ? archiveSection.querySelector('details') : null;
+        var archiveCards = Array.prototype.slice.call(document.querySelectorAll('.archive-card'));
+
+        function norm(s){ return (s || '').toLowerCase(); }
+
+        function resetAll(){
+            hubCards.forEach(function(el){ el.classList.remove('search-hidden'); });
+            if(hubSection) hubSection.classList.remove('search-hidden');
+            recentItems.forEach(function(el){ el.classList.remove('search-hidden'); });
+            if(recentStrip) recentStrip.classList.remove('search-hidden');
+            if(recentMoreDetails) recentMoreDetails.open = false;
+            bands.forEach(function(band){
+                band.classList.remove('search-hidden');
+                Array.prototype.slice.call(band.querySelectorAll('.card')).forEach(function(c){ c.classList.remove('search-hidden'); });
+            });
+            archiveCards.forEach(function(el){ el.classList.remove('search-hidden'); });
+            if(archiveSection) archiveSection.classList.remove('search-hidden');
+            meta.textContent = '';
+            emptyState.classList.add('search-hidden');
+        }
+
+        function runSearch(){
+            var term = norm(input.value.trim());
+            clearBtn.style.display = term ? 'block' : 'none';
+
+            if(!term){ resetAll(); return; }
+
+            var totalMatches = 0;
+
+            var hubMatches = 0;
+            hubCards.forEach(function(el){
+                var hit = norm(el.textContent).indexOf(term) !== -1;
+                el.classList.toggle('search-hidden', !hit);
+                if(hit) hubMatches++;
+            });
+            if(hubSection) hubSection.classList.toggle('search-hidden', hubMatches === 0);
+            totalMatches += hubMatches;
+
+            var recentMatches = 0;
+            var recentMoreMatches = 0;
+            recentItems.forEach(function(el){
+                var hit = norm(el.textContent).indexOf(term) !== -1;
+                el.classList.toggle('search-hidden', !hit);
+                if(hit){
+                    recentMatches++;
+                    if(recentMoreDetails && recentMoreDetails.contains(el)) recentMoreMatches++;
+                }
+            });
+            if(recentStrip) recentStrip.classList.toggle('search-hidden', recentMatches === 0);
+            if(recentMoreDetails && recentMoreMatches > 0) recentMoreDetails.open = true;
+            totalMatches += recentMatches;
+
+            bands.forEach(function(band){
+                var cards = Array.prototype.slice.call(band.querySelectorAll('.card'));
+                var bandMatches = 0;
+                cards.forEach(function(card){
+                    var hit = norm(card.textContent).indexOf(term) !== -1;
+                    card.classList.toggle('search-hidden', !hit);
+                    if(hit) bandMatches++;
+                });
+                band.classList.toggle('search-hidden', cards.length > 0 && bandMatches === 0);
+                totalMatches += bandMatches;
+            });
+
+            var archiveMatches = 0;
+            archiveCards.forEach(function(el){
+                var hit = norm(el.textContent).indexOf(term) !== -1;
+                el.classList.toggle('search-hidden', !hit);
+                if(hit) archiveMatches++;
+            });
+            if(archiveSection){
+                archiveSection.classList.toggle('search-hidden', archiveMatches === 0);
+                if(archiveMatches > 0 && archiveDetails) archiveDetails.open = true;
+            }
+            totalMatches += archiveMatches;
+
+            meta.textContent = totalMatches === 0 ? '' : (totalMatches + (totalMatches === 1 ? ' match' : ' matches'));
+            emptyTerm.textContent = input.value.trim();
+            emptyState.classList.toggle('search-hidden', totalMatches !== 0);
+        }
+
+        input.addEventListener('input', runSearch);
+        input.addEventListener('keydown', function(e){
+            if(e.key === 'Escape'){ input.value = ''; runSearch(); input.blur(); }
+        });
+        clearBtn.addEventListener('click', function(){ input.value = ''; runSearch(); input.focus(); });
+
+        document.addEventListener('keydown', function(e){
+            var active = document.activeElement;
+            var typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+            if(e.key === '/' && !typing){
+                e.preventDefault();
+                input.focus();
+            }
+        });
+    })();
+    </script>
+    <script>
+    (function(){
+        Array.prototype.slice.call(document.querySelectorAll('.hub-flip-btn')).forEach(function(btn){
+            btn.addEventListener('click', function(e){
+                e.preventDefault();
+                var card = btn.closest('.hub-flip');
+                if(!card) return;
+                var flipped = card.classList.toggle('flipped');
+                btn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

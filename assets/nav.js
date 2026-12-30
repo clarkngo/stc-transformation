@@ -41,7 +41,7 @@
   var sepStyle = 'color:#d1d5db;padding:0 2px';
 
   nav.innerHTML = [
-    '<a href="' + root + 'index.html" style="' + linkStyle + '">🔄 STC Hub</a>',
+    '<a href="' + root + 'workroom.html" style="' + linkStyle + '">🔄 STC Hub</a>',
     '<span style="' + sepStyle + '">|</span>',
     '<a href="' + root + 'bs-ai-aac-04142026.html" style="' + linkStyle + '">🎓 BSAI Program</a>',
     '<span style="' + sepStyle + '">|</span>',
